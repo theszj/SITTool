@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WordInfo xtwVersion="0">
+    <TemplateFilePath></TemplateFilePath>
+    <FilePath>E://HealthCheckResult_15：42：41.docx</FilePath>
+    <FileBaseInfo pageMargin="2880" createPdf="0"></FileBaseInfo>
+    <Paragraph bold="0" parAlignment="1" lineSpacing="1.5" spaceBefore="0" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="0" underline="0" firstLineIndent="2" fontSize="16" italic="0">健康管理测试报告</Paragraph>
+    <Heading bold="1" parAlignment="0" lineSpacing="1.5" level="1" spaceBefore="6" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="6" underline="0" firstLineIndent="0" fontSize="20" italic="0">1.软件运行环境检查</Heading>
+    <Table>
+        <CaptionInfo bold="0" parAlignment="0" lineSpacing="1.5" captionLoc="1" spaceBefore="0" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="0" underline="0" firstLineIndent="0" fontSize="12" italic="0"></CaptionInfo>
+        <TableInfo columnCount="2" rowCount="7">
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">电脑名称</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">CQXX-PC</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="1" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">电脑IP</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="1" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">192.168.1.112</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="2" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">处理器</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="2" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="3" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">显卡</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="3" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">Intel(R) HD Graphics 630</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="4" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">内存</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="4" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">可用 25.00 GB / 共 31.00 GB</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="5" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">操作系统</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="5" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">Windows 7 Version 6.1 (Build 7601: SP 1) 32位</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="6" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">磁盘空间</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="6" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">C: 139.4G可用; 共238.5G 
+D: 886.5G可用; 共931.0G 
+E: 918.3G可用; 共932.0G 
+</Cell>
+        </TableInfo>
+    </Table>
+    <Heading bold="1" parAlignment="0" lineSpacing="1.5" level="1" spaceBefore="6" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="6" underline="0" firstLineIndent="0" fontSize="20" italic="0">2.板卡连通性检查</Heading>
+    <Table>
+        <CaptionInfo bold="0" parAlignment="0" lineSpacing="1.5" captionLoc="1" spaceBefore="0" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="0" underline="0" firstLineIndent="0" fontSize="12" italic="0"></CaptionInfo>
+        <TableInfo columnCount="2" rowCount="2">
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">串口卡检测</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">success</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="1" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">离散量卡检测</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="1" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">success</Cell>
+        </TableInfo>
+    </Table>
+    <Heading bold="1" parAlignment="0" lineSpacing="1.5" level="1" spaceBefore="6" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="6" underline="0" firstLineIndent="0" fontSize="20" italic="0">3.网络连通性检查</Heading>
+    <Table>
+        <CaptionInfo bold="0" parAlignment="0" lineSpacing="1.5" captionLoc="1" spaceBefore="0" strike="0" shadow="0" fontColor="(0,0,0)" fontName="宋体" spaceAfter="0" underline="0" firstLineIndent="0" fontSize="12" italic="0"></CaptionInfo>
+        <TableInfo columnCount="2" rowCount="1">
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="0" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">网络连通性</Cell>
+            <Cell bold="0" verticalAlignment="1" strike="0" shadow="0" row="0" fontColor="(0,0,0)" mergeStartCol="0" alignment="1" col="1" fontName="宋体" cellMerge="0" mergeEndRow="0" mergeEndCol="0" underline="0" fontSize="12" italic="0" mergeStartRow="0">success</Cell>
+        </TableInfo>
+    </Table>
+</WordInfo>
