@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConfigInfo>
+    <LocalPortCTL localPortCTL="20033"/>
+    <LocalPortVMC localPortVMC="20031"/>
+    <LocalPortAIR localPortAIR="21020"/>
+	<LocalPortSENSOR localPortSENSOR="20032"/>
+    <LocalPortC localPortC="11020"/>
+    <LocalPortU localPortU="11021"/>
+    <LocalPortK localPortK="11022"/>
+    <RemotePortCTL remotePortCTL="11047"/>
+    <RemotePortVMC remotePortVMC="11035"/>
+    <MulticastIP multicastIP="225.0.1.7"/>
+    <HydLowTime hydLowTime="60"/>
+    <Language language="zh"/>
+    <AppVersion appVersion="V2.03"/>
+</ConfigInfo>

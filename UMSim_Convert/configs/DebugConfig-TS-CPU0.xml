@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DebugConfig-TS-CPU0.xml —— 目标机仿真联调用的示例运行配置（CPU0）
+
+  与 TargetSim.xml 的变量表逐项对齐：
+    g_pitch_cmd   0x00401000 f32  —— 波形注入目标（PP0 注入，PP1 回读）
+    g_counter     0x0040101C u32  —— 每拍自增，曲线应连续
+    g_sine        0x00401020 f32  —— 每拍正弦，曲线应为正弦
+    g_integral    0x00401008 f64  —— 跨 2 槽
+    g_surface[0..3] 0x00401014 i16×4 8B —— 按元素采集（数组只允许单个元素）
+    g_pitch_rate  0x00401004 i16  —— 控制律计算后采集
+    g_gain_scale  0x00401006 u16  —— 写回目标（80~140 拍写 2000，之后恢复 1000）；
+                                     已加进采集表（PP3），曲线上是 1000→2000→1000 的方波
+
+  走查用的两处调整（2026-11-11，仅为让曲线可读，不涉及协议）：
+    · 阶跃幅值 0x00010000(1.0) → 0x00640000(100.0)：g_pitch_rate 是 i16，
+      每拍增量 0.1×err，幅值 1.0 时取整后恒为 0，曲线会是一条平线；
+    · 采集表新增 g_gain_scale（PP3）：写回效果直接可见，不必靠 rate 斜率推断。
+
+  程序点地址与 PlatformProfile.local-test.xml 的 0x1000 段一致。
+
+  数组规则（2026-11-12）：数组只支持单个元素，不允许整块操作。
+  要观测全部元素就逐个添加（g_surface[0]、g_surface[1]…），每个元素各占 1 槽；
+  整块数组在配置块里只有 type=ARRAY + width、没有元素类型，上位机解不出值。
+-->
+<DebugConfig schema="1" name="DebugConfig-TS-CPU0" cpuId="0">
+  <Points>
+    <Point ppId="0" addr="0x00001000" enable="1" prio="4" triggerCycle="0" dutyMask="4"/>
+    <Point ppId="1" addr="0x00001010" enable="1" prio="3" triggerCycle="0" dutyMask="1"/>
+    <Point ppId="2" addr="0x00001020" enable="1" prio="4" triggerCycle="0" dutyMask="2"/>
+    <Point ppId="3" addr="0x00001030" enable="1" prio="3" triggerCycle="0" dutyMask="1"/>
+    <Point ppId="4" addr="0x00001040" enable="1" prio="1" triggerCycle="0" dutyMask="0"/>
+  </Points>
+
+  <Samples>
+    <Sample varId="1" addr="0x00401000" varName="g_pitch_cmd"  type="6" width="4" cpuId="0" ppId="1"/>
+    <Sample varId="2" addr="0x0040101C" varName="g_counter"    type="2" width="4" cpuId="0" ppId="1"/>
+    <Sample varId="3" addr="0x00401020" varName="g_sine"       type="6" width="4" cpuId="0" ppId="3"/>
+    <Sample varId="4" addr="0x00401008" varName="g_integral"   type="7" width="8" cpuId="0" ppId="3"/>
+    <Sample varId="5" addr="0x00401014" varName="g_surface[0]" type="4" width="2" cpuId="0" ppId="3"/>
+    <Sample varId="6" addr="0x00401016" varName="g_surface[1]" type="4" width="2" cpuId="0" ppId="3"/>
+    <Sample varId="7" addr="0x00401004" varName="g_pitch_rate" type="4" width="2" cpuId="0" ppId="3"/>
+    <Sample varId="8" addr="0x00401006" varName="g_gain_scale" type="1" width="2" cpuId="0" ppId="3"/>
+  </Samples>
+
+  <Writes>
+    <Write addr="0x00401006" varName="g_gain_scale" type="1" width="2"
+           targetValue="0x000007D0" startCycle="80" endCycle="140" ppId="2"/>
+  </Writes>
+
+  <Waves>
+    <Wave waveType="1" targetType="6" targetWidth="4"
+          amp="0x00640000" freq="1" freqEnd="0"
+          startCycle="60" endCycle="160"
+          targetAddr="0x00401000" injectMode="0" ppId="0"/>
+  </Waves>
+
+  <Go mode="0" autoGoCycle="0"/>
+</DebugConfig>

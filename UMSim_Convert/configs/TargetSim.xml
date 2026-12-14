@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TargetSim.xml —— 目标机仿真程序的工程配置（TS03）
+
+  回答"这套设备怎么接"：
+    · 6 个实例的 CPU 号 / 端口 / NVM 目录；
+    · 5 个程序点地址（与 PlatformProfile.local-test.xml 的 0x1000 段一致）；
+    · 内存变量表与初始值（与 DebugConfig-TS-CPU0.xml 的地址逐项对齐）；
+    · 控制周期。
+
+  注意：程序点地址是**本地验证假地址**（0x1000/1010/1020/1030/1040），
+  只用于无实机联调；真地址到了以后只改本文件与 PlatformProfile，不改代码。
+-->
+<TargetSim version="1">
+
+  <!--
+    TS13 构型（0x08）：每个 Instance 可选 <ExpectedElf> 期望名单，可多行。
+      · 不写 = 全接受（默认；一键构型永远回 OK）；
+      · 写了 = 只接受名单里的 ELF 名（大小写不敏感），对不上回
+        "ELFStructure:<坏名>,FAILED"，上位机标红并列出坏名。
+    例：
+      <Instance cpuId="0" name="FCC1CPU1" port="20001" nvmDir="nvm/cpu0" enable="true">
+        <ExpectedElf>FCC1CPU1.elf</ExpectedElf>
+      </Instance>
+
+    TS14 固化：实例可选 flashDir（默认 flash/cpuN）。0x09 的镜像写到该目录下的
+    flash_cpuN.bin，旁边 flash_cpuN.meta 记基址/总长/CRC32；**与 nvmDir 分开**，
+    清 NVM 不会清掉镜像。基址与容量是仿真约定的提案值（0x00100000 / 4 MB）。
+  -->
+  <Instances>
+    <Instance cpuId="0" name="FCC1CPU1" port="20001" nvmDir="nvm/cpu0" enable="true"/>
+    <Instance cpuId="1" name="FCC1CPU2" port="20002" nvmDir="nvm/cpu1" enable="true"/>
+    <Instance cpuId="2" name="FCC2CPU1" port="20003" nvmDir="nvm/cpu2" enable="true"/>
+    <Instance cpuId="3" name="FCC2CPU2" port="20004" nvmDir="nvm/cpu3" enable="true"/>
+    <Instance cpuId="4" name="FCC3CPU1" port="20005" nvmDir="nvm/cpu4" enable="true"/>
+    <Instance cpuId="5" name="FCC3CPU2" port="20006" nvmDir="nvm/cpu5" enable="true"/>
+  </Instances>
+
+  <Timing cycleMs="10" jitterUs="0"/>
+
+  <Points>
+    <Point id="0" addr="0x00001000" role="inject"/>
+    <Point id="1" addr="0x00001010" role="sample"/>
+    <Point id="2" addr="0x00001020" role="write"/>
+    <Point id="3" addr="0x00001030" role="sample"/>
+    <Point id="4" addr="0x00001040" role="observe"/>
+  </Points>
+
+  <!--
+    变量表：
+      type  = sit_var_type_t（0 u8 / 1 u16 / 2 u32 / 3 i8 / 4 i16 / 5 i32 /
+                               6 f32 / 7 f64 / 8 bool / 9 array / 10 struct）
+      width = 字节宽度；标量必须与 type 一致，array/struct 显式给
+      behavior = const（常量，可被写回/注入改） / counter（每拍自增） /
+                 sine（每拍正弦） / derived（由控制律桩计算后写入）
+  -->
+  <Memory>
+    <Var name="g_pitch_cmd"   addr="0x00401000" type="6"  width="4" behavior="const"   init="0"/>
+    <Var name="g_pitch_rate"  addr="0x00401004" type="4"  width="2" behavior="derived" init="0"/>
+    <Var name="g_gain_scale"  addr="0x00401006" type="1"  width="2" behavior="const"   init="1000"/>
+    <Var name="g_integral"    addr="0x00401008" type="7"  width="8" behavior="derived" init="0"/>
+    <Var name="g_status_word" addr="0x00401010" type="2"  width="4" behavior="const"   init="0"/>
+    <Var name="g_surface"     addr="0x00401014" type="9"  width="8" behavior="derived" init="0"/>
+    <Var name="g_counter"     addr="0x0040101C" type="2"  width="4" behavior="counter" init="0"/>
+    <Var name="g_sine"        addr="0x00401020" type="6"  width="4" behavior="sine"    init="0" amp="10000" period="200"/>
+  </Memory>
+
+</TargetSim>

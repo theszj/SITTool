@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Multicast>
+	<LocalIP>192.168.1.8</LocalIP>
+    <MulticastIP>225.0.1.7</MulticastIP>
+    <MulticastPort>
+        <!-- CC1 CPU1 -->
+        <PortInfo>
+            <PortNumber>20001</PortNumber>
+            <DataType>FCC1CPU1</DataType>
+        </PortInfo>
+        
+        <!-- CC1 CPU2 -->
+        <PortInfo>
+            <PortNumber>20002</PortNumber>
+            <DataType>FCC1CPU2</DataType>
+        </PortInfo>
+        
+        <!-- CC2 CPU1 -->
+        <PortInfo>
+            <PortNumber>20003</PortNumber>
+            <DataType>FCC2CPU1</DataType>
+        </PortInfo>
+        
+        <!-- CC2 CPU2 -->
+        <PortInfo>
+            <PortNumber>20004</PortNumber>
+            <DataType>FCC2CPU2</DataType>
+        </PortInfo>
+        
+        <!-- CC3 CPU1 -->
+        <PortInfo>
+            <PortNumber>20005</PortNumber>
+            <DataType>FCC3CPU1</DataType>
+        </PortInfo>
+        
+        <!-- CC3 CPU2 -->
+        <PortInfo>
+            <PortNumber>20006</PortNumber>
+            <DataType>FCC3CPU2</DataType>
+        </PortInfo>
+        
+        <!-- CC4 CPU1 -->
+        <PortInfo>
+            <PortNumber>20007</PortNumber>
+            <DataType>BFCCCPU1</DataType>
+        </PortInfo>
+        
+        <!-- CC4 CPU2 -->
+        <PortInfo>
+            <PortNumber>20008</PortNumber>
+            <DataType>BFCCCPU2</DataType>
+        </PortInfo>
+    </MulticastPort>
+</Multicast>

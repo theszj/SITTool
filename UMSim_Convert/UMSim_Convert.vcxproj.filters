@@ -1,0 +1,405 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;cxx;c;def</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{D9D6E242-F8AF-46E4-B9FD-80ECBC20BA3E}</UniqueIdentifier>
+      <Extensions>qrc;*</Extensions>
+      <ParseFiles>false</ParseFiles>
+    </Filter>
+    <Filter Include="Generated Files">
+      <UniqueIdentifier>{71ED8ED8-ACB9-4CE9-BBE1-E00B30144E11}</UniqueIdentifier>
+      <Extensions>moc;h;cpp</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Generated Files\Debug">
+      <UniqueIdentifier>{28c7d4a0-9e71-4f1f-9749-6f1e5fe219db}</UniqueIdentifier>
+      <Extensions>cpp;moc</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Generated Files\Release">
+      <UniqueIdentifier>{bc94905d-2072-41a0-97c7-dc3967e5b90c}</UniqueIdentifier>
+      <Extensions>cpp;moc</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Header Files\common">
+      <UniqueIdentifier>{93dbdc20-f0d5-4bec-98ba-7dd06ee20d83}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common">
+      <UniqueIdentifier>{bcbe3ca8-08ea-4c30-a1d1-2f28f183a2a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Regedit">
+      <UniqueIdentifier>{d51a2b16-8d4e-4086-af66-f2f7dc17ac08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Regedit">
+      <UniqueIdentifier>{f996e7fe-cdf6-4993-8ba7-87c74947aed6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\log">
+      <UniqueIdentifier>{5f049dcc-b0ca-462e-8bf6-83f90887d4c6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\log">
+      <UniqueIdentifier>{fd8e72ce-0493-4f8d-be6a-b9f2bfd56abd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\qcustomcontrols">
+      <UniqueIdentifier>{e3eb6dfa-e07b-4fe0-bfa2-4a194a050a72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\tool">
+      <UniqueIdentifier>{d498c6a9-001d-4c52-b497-a37f258266d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\tool\QtAwesome">
+      <UniqueIdentifier>{885f8ca4-0afb-42ba-9fb6-65c6eded3d7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\tool">
+      <UniqueIdentifier>{ef357f19-65d2-4add-be46-984dd656faeb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\qcustomcontrols">
+      <UniqueIdentifier>{ebc0aa06-cda2-4bf6-8068-7abfb20ea6a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\Regedit">
+      <UniqueIdentifier>{225e638a-ec29-4d89-bf3e-a3a36af21934}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\qcustomcontrols\progressbar">
+      <UniqueIdentifier>{a5c72b4b-e18f-46aa-bbe9-2b07d7e86203}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\qcustomcontrols\progressbar">
+      <UniqueIdentifier>{fd5c0dcb-3bbb-42a8-85a8-e65391773280}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\tool\QtAwesome">
+      <UniqueIdentifier>{9bd0f2be-57f6-41e0-8221-1faccadd61d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\TargetSim">
+      <UniqueIdentifier>{EFA6EC0B-55B7-4C71-A1F0-5C8B5C0B18D2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\TargetSim">
+      <UniqueIdentifier>{35AD8650-2B5E-4301-B25A-DC44A691E549}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\shared\proto\crc16.c">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsProtocol.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsSelfTest.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsMemory.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsSimConfig.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsInstance.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsNvm.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsRuntimeConfig.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsConfigRx.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsRuntime.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsControlLaw.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsSampling.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsWriteback.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsWave.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsTxStream.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsStatus.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsStructure.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsSolidify.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsDiscrete.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="TargetSim\TsFaults.cpp">
+      <Filter>Source Files\TargetSim</Filter>
+    </ClCompile>
+    <ClCompile Include="UMSim_Convert.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TsDiPanel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TsFaultPanel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_UMSim_Convert.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_TsInstance.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_TsDiPanel.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_TsFaultPanel.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_UMSim_Convert.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_TsInstance.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_TsDiPanel.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_TsFaultPanel.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\qrc_UMSim_Convert.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="APITools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UMSimConvertTools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UMSimConvertSetting.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StyleTools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\log\Log.cpp">
+      <Filter>Source Files\common\log</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\ApplicationTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\ArithmeticFourOper.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\SerialPortTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\StringTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\SystemTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\WidgetTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_QtWaitProgressBar.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_QtWaitProgressBar.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\qcustomcontrols\progressbar\QtWaitProgressBar.cpp">
+      <Filter>Source Files\common\qcustomcontrols\progressbar</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_RegeditUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_RegeditUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Regedit\RegeditUI.cpp">
+      <Filter>Source Files\Regedit</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_QtAwesome.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_QtAwesome.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_QtAwesomeAnim.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_QtAwesomeAnim.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\QtAwesome\QtAwesome.cpp">
+      <Filter>Source Files\common\tool\QtAwesome</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\QtAwesome\QtAwesomeAnim.cpp">
+      <Filter>Source Files\common\tool\QtAwesome</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DataManager.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DataManager.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="UMSim_Convert.ui">
+      <Filter>Form Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UMSim_Convert.qrc">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="APITools.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="StyleTools.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UMSim_Convert.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UMSimConvertForward.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UMSimConvertSetting.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UMSimConvertTools.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\qcustomcontrols\progressbar\QtWaitProgressBar.h">
+      <Filter>Header Files\common\qcustomcontrols\progressbar</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Regedit\RegeditUI.ui">
+      <Filter>Form Files\Regedit</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Regedit\RegeditUI.h">
+      <Filter>Header Files\Regedit</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\tool\QtAwesome\QtAwesome.h">
+      <Filter>Header Files\common\tool\QtAwesome</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\tool\QtAwesome\QtAwesomeAnim.h">
+      <Filter>Header Files\common\tool\QtAwesome</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="GeneratedFiles\ui_UMSim_Convert.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\log\Log.h">
+      <Filter>Header Files\common\log</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\ApplicationTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\ArithmeticFourOper.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\SerialPortTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\StringTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\SystemTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\WidgetTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\CircularQueue.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_RegeditUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsTypes.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsProtocol.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsSelfTest.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsMemory.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsSimConfig.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsNvm.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsRuntimeConfig.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsConfigRx.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsRuntime.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsControlLaw.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsSampling.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsWriteback.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsWave.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsTxStream.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsStatus.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsStructure.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsSolidify.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsDiscrete.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <ClInclude Include="TargetSim\TsFaults.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </ClInclude>
+    <!-- TsInstance.h 带 Q_OBJECT：只登记 CustomBuild(moc)，不登记 ClInclude
+         （同一文件 ClInclude + CustomBuild 会让 VS 拒绝加载整个工程） -->
+    <CustomBuild Include="TargetSim\TsInstance.h">
+      <Filter>Header Files\TargetSim</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TsDiPanel.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TsFaultPanel.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

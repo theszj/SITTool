@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/UMSim_Convert"/>
+    <qresource prefix="/">
+        <file>Resources/fonts/fontawesome-4.7.0.ttf</file>
+    </qresource>
+</RCC>
