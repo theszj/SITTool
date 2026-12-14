@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.6 变量绘图模块</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">27</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">变量绘图模块</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 613.00 416.83" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 136.43 169.37 L 749.43 169.37 L 749.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">变量绘图模块与测试控制模块的动态分析功能联</text><text x="146.03" y="223.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">动。</text><text x="146.03" y="252.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 动态分析阶段勾选的变量集合，经指令下发模块</text><text x="146.03" y="280.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">的周期读取内存指令持续轮询；</text><text x="146.03" y="309.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 查询值作为绘图数据源传入绘图模块，</text><text x="146.03" y="338.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">二者通过变量选取集合保持一致；</text><text x="146.03" y="367.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 绘图控件以时间为横轴建立数据点索引，</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">支持游标定位，可在图中移动查看任意历史时刻的</text><text x="146.03" y="424.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">变量值；</text><text x="146.03" y="453.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 支持滚轮放大缩小以及拖动绘图等操作；</text><text x="146.03" y="482.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 绘图方式：普通绘图以单变量时间序列呈现；</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">比较绘图把多个变量叠加于同一时间轴，</text><text x="146.03" y="540.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">用于横向对比演化趋势；</text><text x="146.03" y="568.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 绘图布局支持自定义行列数，把多变量绘图区组</text><text x="146.03" y="597.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">织为网格排列；变量数量超过单页显示范围时，</text><text x="146.03" y="626.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">以分页机制组织绘图区；</text><text x="146.03" y="655.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 维护并显示本次参与绘图的变量列表，</text><text x="146.03" y="684.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">提供变量名称和目标CPU的可追溯视图。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="770.00 220.00 340.00 223.00" data-pptx-source-ref="slide:6">
+<image data-pptx-object="picture" data-pptx-frame="770.00 220.00 340.00 223.00" href="../images/sw_plot_ui.png" x="770.00" y="220.00" width="340.00" height="223.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;宋体&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-46" data-pptx-object="group" data-pptx-frame="70.33 163.38 1197.15 513.45" data-pptx-source-ref="slide:46">
+<g id="shape-47" data-pptx-object="shape" data-pptx-frame="70.33 218.05 1137.43 458.78" data-pptx-prst="roundRect" data-pptx-source-ref="slide:47" data-pptx-semantic-object="shape">
+<path d="M 70.33 294.52 A 76.46 76.46 0 0 1 146.8 218.05 L 1131.3 218.05 A 76.46 76.46 0 0 1 1207.76 294.52 L 1207.76 600.37 A 76.46 76.46 0 0 1 1131.3 676.83 L 146.8 676.83 A 76.46 76.46 0 0 1 70.33 600.37 Z" fill="none" stroke-width="4" stroke-dasharray="8 4" stroke="#3A414B" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-48" data-pptx-object="shape" data-pptx-frame="114.72 229.71 1093.05 358.67" data-pptx-prst="rect" data-pptx-source-ref="slide:48">
+
+<path d="M 114.72 229.71 L 1207.76 229.71 L 1207.76 588.37 L 114.72 588.37 Z" fill="none" />
+
+
+<text x="124.32" y="254.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>1.</tspan><tspan>测试功能 </tspan></text>
+<text x="124.32" y="283.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>支持对 </tspan><tspan>2 </tspan><tspan>台产品的试验测试；</tspan></text>
+<text x="124.32" y="312.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>支持测试结果的显示；</tspan></text>
+<text x="124.32" y="341.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>具备电源拉偏测试及过压过流保护功能；</tspan></text>
+<text x="124.32" y="370.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>被测整机在测试设备中要能够拔插稳定，防止拔插过程中损坏连接器；</tspan></text>
+<text x="124.32" y="398.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>提供被测</tspan><tspan>CPAE</tspan><tspan>的</tspan><tspan>LRU</tspan><tspan>单元</tspan><tspan>CPAC</tspan><tspan>共</tspan><tspan>2</tspan><tspan>台的</tspan><tspan>2</tspan><tspan>路</tspan><tspan>28V</tspan><tspan>电源输入功能，功耗不小于</tspan><tspan>160W</tspan><tspan>；</tspan></text>
+<text x="124.32" y="427.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>提供被测</tspan><tspan>CPAE</tspan><tspan>的</tspan><tspan>LRU</tspan><tspan>单元</tspan><tspan>CPAA</tspan><tspan>共</tspan><tspan>2</tspan><tspan>台</tspan><tspan>2</tspan><tspan>路</tspan><tspan>12V</tspan><tspan>电源输入功能，功耗不小于</tspan><tspan>60W</tspan><tspan>；</tspan></text>
+<text x="124.32" y="456.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>提供被测</tspan><tspan>CPAE</tspan><tspan>的</tspan><tspan>LRU</tspan><tspan>单元</tspan><tspan>CPAC</tspan><tspan>共</tspan><tspan>2</tspan><tspan>台的</tspan><tspan>16</tspan><tspan>路</tspan><tspan>12V</tspan><tspan>地</tspan><tspan>/</tspan><tspan>开离散输出接口调试验证功能；</tspan></text>
+<text x="124.32" y="485.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>提供被测</tspan><tspan>CPAE</tspan><tspan>的</tspan><tspan>LRU</tspan><tspan>单元</tspan><tspan>CPAC</tspan><tspan>共</tspan><tspan>2</tspan><tspan>台的</tspan><tspan>2 </tspan><tspan>路</tspan><tspan>1394B</tspan><tspan>总线、</tspan><tspan>6</tspan><tspan>路</tspan><tspan>CAN</tspan><tspan>总线、</tspan><tspan>2</tspan><tspan>路</tspan><tspan>ARINC818</tspan><tspan>、</tspan><tspan>6</tspan><tspan>路</tspan><tspan>RS422</tspan><tspan>总线</tspan><tspan x="124.32" dy="28.8">接口调试验证功能；</tspan></text>
+<text x="124.32" y="542.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>●  </tspan><tspan>提供被测</tspan><tspan>CPAE</tspan><tspan>的</tspan><tspan>LRU</tspan><tspan>单元</tspan><tspan>CPAA</tspan><tspan>共</tspan><tspan>2</tspan><tspan>台的</tspan><tspan>6</tspan><tspan>路</tspan><tspan>CAN</tspan><tspan>总线接口调试验证功能。</tspan></text>
+
+</g>
+<g id="shape-49" data-pptx-object="shape" data-pptx-frame="94.07 163.38 1173.41 54.74" data-pptx-prst="rect" data-pptx-source-ref="slide:49" data-pptx-semantic-object="shape">
+<path d="M 94.07 163.38 L 1267.48 163.38 L 1267.48 218.13 L 94.07 218.13 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="103.67" y="188.58" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="24" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan>硬件技术要求</tspan></text>
+</g>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>2 </tspan><tspan>技术要求</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">6</text>
+</g></svg>

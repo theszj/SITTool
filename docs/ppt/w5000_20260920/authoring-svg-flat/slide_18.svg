@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2 </tspan><tspan>机柜布局</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">18</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="134.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 134.43 112.9 L 1123.33 112.9 L 1123.33 164.31 L 134.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="144.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">机柜</tspan><tspan fill="#000000">布局</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="134.43 165.53 400.65 271.42" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 134.43 165.53 L 535.08 165.53 L 535.08 436.96 L 134.43 436.96 Z" fill="none" />
+
+
+<text x="144.03" y="190.73" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>滑行避撞感知设备测试验证设备主</tspan><tspan x="144.03" dy="24">要机柜布局从上至下分别为</tspan><tspan>：</tspan></text>
+<text x="144.03" y="238.73" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>铭牌标识板</tspan></text>
+<text x="144.03" y="267.53" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>KVM</tspan><tspan>切换器</tspan></text>
+<text x="144.03" y="296.33" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>电源时序器</tspan></text>
+<text x="144.03" y="320.33" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>可编程直流电源</tspan></text>
+<text x="144.03" y="344.33" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>信号激励及控制设备</tspan></text>
+<text x="144.03" y="368.33" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>信号调理</tspan><tspan>设备</tspan></text>
+<text x="144.03" y="392.33" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>盲板</tspan></text>
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="780 220.43 1955.87 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 780 220.43 L 2735.87 220.43 L 2735.87 225.23 L 780 225.23 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="696.67 125.5 866.3 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 696.67 125.5 L 1562.96 125.5 L 1562.96 130.3 L 696.67 130.3 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<image id="shape-9" data-pptx-object="graphic-frame" data-pptx-frame="642.83 112.9 566.67 523.63" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" href="../images/source-object-previews/source-object-0bf1f6ff9247268687baf6f036e978f3597ca2c03c2eca9bef491ca4863c7194.svg" data-pptx-source-ref="slide:9" data-pptx-source-proxy="native-restore" /></svg>

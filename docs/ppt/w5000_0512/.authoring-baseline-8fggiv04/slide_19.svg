@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.1 </tspan><tspan>机柜</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">19</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">机柜</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 499.69 474.99" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 132.55 164.31 L 632.24 164.31 L 632.24 639.31 L 132.55 639.31 Z" fill="none" />
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>机柜选用定制</tspan><tspan>18U</tspan><tspan>机柜。机柜采用优质冷轧钢</tspan><tspan x="142.15" dy="24">制造，具有较强的承重能力和耐用性。机柜机</tspan><tspan x="142.15" dy="24">身由后面板、左右侧面板、顶盖板和底盖板组</tspan><tspan x="142.15" dy="24">成，外部由机柜把手、线缆挂钩等部分组成</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif">。</tspan></text>
+<text x="142.15" y="285.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">机柜主要性能指标为：</text>
+<text x="142.15" y="309.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>尺寸：</tspan><tspan>600mm*800mm*1100mm</tspan><tspan>；</tspan></text>
+<text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>容量：</tspan><tspan>18U</tspan><tspan>；</tspan></text>
+<text x="142.15" y="357.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>单开无通风孔钣金后门；</tspan></text>
+<text x="142.15" y="381.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>无锐边方孔条</tspan><tspan>4</tspan><tspan>根，</tspan><tspan>2.0mm</tspan><tspan>耐指纹镀铝锌板</tspan><tspan x="142.15" dy="24">；</tspan></text>
+<text x="142.15" y="429.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>2</tspan><tspan>个可刹车万向后脚轮：可</tspan><tspan>360°</tspan><tspan>旋转；</tspan><tspan>2</tspan><tspan>个</tspan><tspan x="142.15" dy="24">可刹车定向轮；</tspan></text>
+<text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>颜色：黑色喷塑（色号</tspan><tspan>RAL9005</tspan><tspan>）；</tspan></text>
+<text x="142.15" y="501.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>散热通风处设计有空气过滤装置，安装位</tspan><tspan x="142.15" dy="24">置宜便于清洗和更换；</tspan></text>
+<text x="142.15" y="549.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>侧门安装</tspan><tspan>4</tspan><tspan>个线缆挂钩。</tspan></text>
+
+</g></svg>

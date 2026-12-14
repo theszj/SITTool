@@ -1,0 +1,4441 @@
+{
+  "schema": "ppt-master.native-structure.v1",
+  "source": {
+    "name": "source_clean.pptx",
+    "templateFile": "sources/source.pptx",
+    "sha256": "d8f3c8dd3b3f6a568362c895cd02f3086e6476af97904e1b163ca1936e7d72e2"
+  },
+  "slideSize": {
+    "width_emu": 12192000,
+    "height_emu": 6858000,
+    "width_px": 1280.0,
+    "height_px": 720.0
+  },
+  "strategy": {
+    "preservationEligible": true,
+    "reusableStructureDetected": true,
+    "recommendedMode": "preserve",
+    "recommendationScope": "source-structure-assessment",
+    "templateOutputMode": "template",
+    "downstreamTemplateAdherence": "strategist-confirmed-explicit-structure",
+    "hasMultipleMasters": false,
+    "reasonCodes": [
+      "source-master-layout-contract-is-reusable"
+    ]
+  },
+  "masters": [
+    {
+      "key": "master_01",
+      "name": "slideMaster1",
+      "packagePart": "ppt/slideMasters/slideMaster1.xml",
+      "themePart": null,
+      "theme": {
+        "colors": {},
+        "fonts": {}
+      },
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 3,
+      "placeholders": [],
+      "layoutKeys": [
+        "layout_01",
+        "layout_02",
+        "layout_03",
+        "layout_04",
+        "layout_05",
+        "layout_06",
+        "layout_07"
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "key": "layout_01",
+      "name": "标题幻灯片",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout1.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": false,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 1,
+      "placeholders": [
+        {
+          "type": "subTitle",
+          "idx": "1",
+          "size": null,
+          "orient": null,
+          "semanticRole": "subtitle",
+          "shapeId": "10",
+          "shapeName": "副标题 2",
+          "geometry": {
+            "x": 70,
+            "y": 302,
+            "width": 1139,
+            "height": 47
+          },
+          "textSamples": [
+            "Click to edit Master subtitle style"
+          ]
+        },
+        {
+          "type": "ctrTitle",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "11",
+          "shapeName": "标题 1",
+          "geometry": {
+            "x": 70,
+            "y": 188,
+            "width": 1139,
+            "height": 113
+          },
+          "textSamples": [
+            "Click to edit Master title style"
+          ]
+        },
+        {
+          "type": "body",
+          "idx": "10",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "14",
+          "shapeName": "文本占位符 13",
+          "geometry": {
+            "x": 70,
+            "y": 425,
+            "width": 1139,
+            "height": 31
+          },
+          "textSamples": [
+            "Signature"
+          ]
+        },
+        {
+          "type": "body",
+          "idx": "11",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "15",
+          "shapeName": "文本占位符 13",
+          "geometry": {
+            "x": 70,
+            "y": 457,
+            "width": 1139,
+            "height": 31
+          },
+          "textSamples": [
+            "Date"
+          ]
+        }
+      ],
+      "usedBySlides": [
+        1
+      ],
+      "svgFile": null
+    },
+    {
+      "key": "layout_02",
+      "name": "节标题",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout2.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": false,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 1,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 1",
+          "geometry": {
+            "x": 505,
+            "y": 221,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "Click to edit Master title style"
+          ]
+        },
+        {
+          "type": "body",
+          "idx": "1",
+          "size": null,
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "6",
+          "shapeName": "文本占位符 2",
+          "geometry": {
+            "x": 505,
+            "y": 315,
+            "width": 569,
+            "height": 107
+          },
+          "textSamples": [
+            "Edit Master text styles"
+          ]
+        }
+      ],
+      "usedBySlides": [
+        3,
+        5,
+        16,
+        57,
+        83,
+        86
+      ],
+      "svgFile": null
+    },
+    {
+      "key": "layout_03",
+      "name": "标题和内容",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout3.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": true,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 0,
+      "placeholders": [
+        {
+          "type": "dt",
+          "idx": "10",
+          "size": "half",
+          "orient": null,
+          "semanticRole": "date",
+          "shapeId": "13",
+          "shapeName": "日期占位符 2",
+          "geometry": {
+            "x": 567,
+            "y": 655,
+            "width": 146,
+            "height": 22
+          },
+          "textSamples": [
+            "2024/7/12"
+          ]
+        },
+        {
+          "type": "ftr",
+          "idx": "11",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "footer",
+          "shapeId": "14",
+          "shapeName": "页脚占位符 3",
+          "geometry": {
+            "x": 70,
+            "y": 655,
+            "width": 435,
+            "height": 22
+          },
+          "textSamples": [
+            "www.islide.cc"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "15",
+          "shapeName": "灯片编号占位符 4",
+          "geometry": {
+            "x": 904,
+            "y": 655,
+            "width": 306,
+            "height": 22
+          },
+          "textSamples": [
+            "‹#›"
+          ]
+        },
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "16",
+          "shapeName": "标题 5",
+          "geometry": {
+            "x": 70,
+            "y": 0,
+            "width": 1139,
+            "height": 108
+          },
+          "textSamples": [
+            "Click to edit Master title style"
+          ]
+        },
+        {
+          "type": null,
+          "idx": "13",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "object",
+          "shapeId": "17",
+          "shapeName": "内容占位符 7",
+          "geometry": {
+            "x": 70,
+            "y": 119,
+            "width": 1139,
+            "height": 526
+          },
+          "textSamples": [
+            "Edit Master text styles",
+            "Second level"
+          ]
+        }
+      ],
+      "usedBySlides": [],
+      "svgFile": null
+    },
+    {
+      "key": "layout_04",
+      "name": "空白",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout4.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": false,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 0,
+      "placeholders": [],
+      "usedBySlides": [
+        2
+      ],
+      "svgFile": null
+    },
+    {
+      "key": "layout_05",
+      "name": "1_仅标题",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout5.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": true,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 0,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "6",
+          "shapeName": "Title 1",
+          "geometry": {
+            "x": 70,
+            "y": 0,
+            "width": 1139,
+            "height": 108
+          },
+          "textSamples": [
+            "Click to edit Master title style"
+          ]
+        },
+        {
+          "type": "dt",
+          "idx": "10",
+          "size": "half",
+          "orient": null,
+          "semanticRole": "date",
+          "shapeId": "7",
+          "shapeName": "Date Placeholder 2",
+          "geometry": {
+            "x": 567,
+            "y": 655,
+            "width": 146,
+            "height": 22
+          },
+          "textSamples": [
+            "2024/7/12"
+          ]
+        },
+        {
+          "type": "ftr",
+          "idx": "11",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "footer",
+          "shapeId": "8",
+          "shapeName": "Footer Placeholder 3",
+          "geometry": {
+            "x": 70,
+            "y": 655,
+            "width": 435,
+            "height": 22
+          },
+          "textSamples": [
+            "www.islide.cc"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "9",
+          "shapeName": "Slide Number Placeholder 4",
+          "geometry": {
+            "x": 904,
+            "y": 655,
+            "width": 306,
+            "height": 22
+          },
+          "textSamples": [
+            "‹#›"
+          ]
+        }
+      ],
+      "usedBySlides": [],
+      "svgFile": null
+    },
+    {
+      "key": "layout_06",
+      "name": "末尾幻灯片",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout6.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": false,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 1,
+      "placeholders": [
+        {
+          "type": "ctrTitle",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "6",
+          "shapeName": "标题 1",
+          "geometry": {
+            "x": 500,
+            "y": 190,
+            "width": 570,
+            "height": 170
+          },
+          "textSamples": [
+            "Conclusion"
+          ]
+        },
+        {
+          "type": "body",
+          "idx": "18",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "7",
+          "shapeName": "文本占位符 62",
+          "geometry": {
+            "x": 500,
+            "y": 432,
+            "width": 570,
+            "height": 33
+          },
+          "textSamples": [
+            "Data"
+          ]
+        },
+        {
+          "type": "body",
+          "idx": "10",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "8",
+          "shapeName": "文本占位符 13",
+          "geometry": {
+            "x": 500,
+            "y": 401,
+            "width": 570,
+            "height": 31
+          },
+          "textSamples": [
+            "Signature"
+          ]
+        }
+      ],
+      "usedBySlides": [
+        88
+      ],
+      "svgFile": null
+    },
+    {
+      "key": "layout_07",
+      "name": "仅标题",
+      "type": null,
+      "packagePart": "ppt/slideLayouts/slideLayout7.xml",
+      "masterKey": "master_01",
+      "showMasterShapes": true,
+      "backgroundAsset": null,
+      "imageAssets": [],
+      "shapeImageAssets": [],
+      "drawableShapeCount": 0,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "Click to edit Master title style"
+          ]
+        },
+        {
+          "type": "dt",
+          "idx": "10",
+          "size": "half",
+          "orient": null,
+          "semanticRole": "date",
+          "shapeId": "3",
+          "shapeName": "日期占位符 2",
+          "geometry": null,
+          "textSamples": [
+            "2024/7/12"
+          ]
+        },
+        {
+          "type": "ftr",
+          "idx": "11",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "footer",
+          "shapeId": "4",
+          "shapeName": "页脚占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "www.islide.cc"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "5",
+          "shapeName": "灯片编号占位符 4",
+          "geometry": null,
+          "textSamples": [
+            "‹#›"
+          ]
+        }
+      ],
+      "usedBySlides": [
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        87
+      ],
+      "svgFile": null
+    }
+  ],
+  "slides": [
+    {
+      "index": 1,
+      "packagePart": "ppt/slides/slide1.xml",
+      "pageType": null,
+      "layoutKey": "layout_01",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "subTitle",
+          "idx": "1",
+          "size": null,
+          "orient": null,
+          "semanticRole": "subtitle",
+          "shapeId": "5",
+          "shapeName": "副标题 4",
+          "geometry": {
+            "x": 70,
+            "y": 317,
+            "width": 1139,
+            "height": 86
+          },
+          "textSamples": [
+            "方案评审"
+          ],
+          "textStyle": {
+            "fontSizePx": 80.0,
+            "bold": true,
+            "fill": "#E76D51"
+          }
+        },
+        {
+          "type": "ctrTitle",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "4",
+          "shapeName": "标题 3",
+          "geometry": null,
+          "textSamples": [
+            "滑行避撞感知设备测试验证设备"
+          ],
+          "textStyle": {
+            "fontSizePx": 64.0,
+            "fill": "#75B9F7"
+          }
+        },
+        {
+          "type": "body",
+          "idx": "10",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "6",
+          "shapeName": "文本占位符 5",
+          "geometry": {
+            "x": 70,
+            "y": 544,
+            "width": 1139,
+            "height": 31
+          },
+          "textSamples": [
+            "2024",
+            "年"
+          ],
+          "textStyle": {
+            "fontSizePx": 32.0
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_01.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 2,
+      "packagePart": "ppt/slides/slide2.xml",
+      "pageType": null,
+      "layoutKey": "layout_04",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [],
+      "layeredSvgFile": "slide_02.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 3,
+      "packagePart": "ppt/slides/slide3.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "项目概述"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_03.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 4,
+      "packagePart": "ppt/slides/slide4.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "1",
+            "项目概述"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "4"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_04.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 5,
+      "packagePart": "ppt/slides/slide5.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "技术要求"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_05.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 6,
+      "packagePart": "ppt/slides/slide6.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "6"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_06.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 7,
+      "packagePart": "ppt/slides/slide7.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "7"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_07.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 8,
+      "packagePart": "ppt/slides/slide8.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "8"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_08.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 9,
+      "packagePart": "ppt/slides/slide9.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "9"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_09.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 10,
+      "packagePart": "ppt/slides/slide10.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "10"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_10.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 11,
+      "packagePart": "ppt/slides/slide11.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "11"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_11.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 12,
+      "packagePart": "ppt/slides/slide12.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "12"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_12.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 13,
+      "packagePart": "ppt/slides/slide13.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "13"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_13.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 14,
+      "packagePart": "ppt/slides/slide14.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "14"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_14.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 15,
+      "packagePart": "ppt/slides/slide15.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "2",
+            "技术要求"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "15"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_15.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 16,
+      "packagePart": "ppt/slides/slide16.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "硬件设计"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_16.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 17,
+      "packagePart": "ppt/slides/slide17.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.1",
+            "硬件组成及原理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "17"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_17.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 18,
+      "packagePart": "ppt/slides/slide18.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2",
+            "机柜布局"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "18"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_18.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 19,
+      "packagePart": "ppt/slides/slide19.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.1",
+            "机柜"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "19"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_19.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 20,
+      "packagePart": "ppt/slides/slide20.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.1.1",
+            "机柜标识丝印"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "20"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_20.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 21,
+      "packagePart": "ppt/slides/slide21.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.1.1",
+            "机柜标识丝印"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "21"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_21.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 22,
+      "packagePart": "ppt/slides/slide22.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.1.2",
+            "线缆挂钩"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "22"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_22.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 23,
+      "packagePart": "ppt/slides/slide23.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.2 KVM",
+            "切换器"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "23"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_23.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 24,
+      "packagePart": "ppt/slides/slide24.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.3",
+            "电源时序器"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "24"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_24.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 25,
+      "packagePart": "ppt/slides/slide25.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.4",
+            "可编程直流电源"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "25"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_25.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 26,
+      "packagePart": "ppt/slides/slide26.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5",
+            "信号激励及控制设备"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "26"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_26.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 27,
+      "packagePart": "ppt/slides/slide27.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.1",
+            "工控机"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "27"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_27.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 28,
+      "packagePart": "ppt/slides/slide28.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.1.1",
+            "主板"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "28"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_28.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 29,
+      "packagePart": "ppt/slides/slide29.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.1.2",
+            "背板"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "29"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_29.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 30,
+      "packagePart": "ppt/slides/slide30.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.2 1394",
+            "总线仿真卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "30"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_30.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 31,
+      "packagePart": "ppt/slides/slide31.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.2 1394",
+            "总线仿真卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "31"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_31.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 32,
+      "packagePart": "ppt/slides/slide32.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.3 CAN",
+            "总线仿真卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "32"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_32.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 33,
+      "packagePart": "ppt/slides/slide33.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.4",
+            "串口卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "33"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_33.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 34,
+      "packagePart": "ppt/slides/slide34.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.5 ARINC818",
+            "数据卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "34"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_34.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 35,
+      "packagePart": "ppt/slides/slide35.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.5.5 ARINC818",
+            "数据卡"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "35"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_35.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 36,
+      "packagePart": "ppt/slides/slide36.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6",
+            "信号调理设备"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "36"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_36.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 37,
+      "packagePart": "ppt/slides/slide37.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6",
+            "信号调理设备"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "37"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_37.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 38,
+      "packagePart": "ppt/slides/slide38.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.1 CAN",
+            "调理模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "38"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_38.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 39,
+      "packagePart": "ppt/slides/slide39.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.2",
+            "串口调理模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "39"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_39.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 40,
+      "packagePart": "ppt/slides/slide40.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.3 VME",
+            "背板模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "40"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_40.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 41,
+      "packagePart": "ppt/slides/slide41.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4",
+            "开关切换模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "41"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_41.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 42,
+      "packagePart": "ppt/slides/slide42.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.1",
+            "串口通讯电路"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "42"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_42.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 43,
+      "packagePart": "ppt/slides/slide43.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.2",
+            "主控核心处理电路"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "43"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_43.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 44,
+      "packagePart": "ppt/slides/slide44.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.2",
+            "主控核心处理电路"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "44"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_44.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 45,
+      "packagePart": "ppt/slides/slide45.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.3",
+            "继电器驱动电路"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "45"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_45.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 46,
+      "packagePart": "ppt/slides/slide46.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.4",
+            "继电器队列"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "46"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_46.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 47,
+      "packagePart": "ppt/slides/slide47.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.4",
+            "继电器队列"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "47"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_47.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 48,
+      "packagePart": "ppt/slides/slide48.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.4",
+            "继电器队列"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "48"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_48.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 49,
+      "packagePart": "ppt/slides/slide49.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.4",
+            "继电器队列"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "49"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_49.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 50,
+      "packagePart": "ppt/slides/slide50.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.6.4.4",
+            "继电器队列"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "50"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_50.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 51,
+      "packagePart": "ppt/slides/slide51.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.7",
+            "配套线缆"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "51"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_51.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 52,
+      "packagePart": "ppt/slides/slide52.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.7",
+            "配套线缆"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "52"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_52.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 53,
+      "packagePart": "ppt/slides/slide53.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.7",
+            "配套线缆"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "53"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_53.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 54,
+      "packagePart": "ppt/slides/slide54.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.7",
+            "配套线缆"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "54"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_54.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 55,
+      "packagePart": "ppt/slides/slide55.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.7",
+            "配套线缆"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "55"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_55.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 56,
+      "packagePart": "ppt/slides/slide56.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "3.2.8",
+            "接地设计"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "56"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_56.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 57,
+      "packagePart": "ppt/slides/slide57.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "软件",
+            "设计"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_57.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 58,
+      "packagePart": "ppt/slides/slide58.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "软件设计整体框架"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "58"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_58.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 59,
+      "packagePart": "ppt/slides/slide59.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.1",
+            "通信接口管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "59"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_59.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 60,
+      "packagePart": "ppt/slides/slide60.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.1.1 1394",
+            "板卡管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "60"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_60.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 61,
+      "packagePart": "ppt/slides/slide61.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.1.2 CAN",
+            "板卡管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "61"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_61.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 62,
+      "packagePart": "ppt/slides/slide62.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.1.3 818",
+            "板卡管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "62"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_62.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 63,
+      "packagePart": "ppt/slides/slide63.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.1.4 RS422",
+            "板卡管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "63"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_63.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 64,
+      "packagePart": "ppt/slides/slide64.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.2 ICD",
+            "管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "64"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_64.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 65,
+      "packagePart": "ppt/slides/slide65.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.3",
+            "构型管理模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "65"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_65.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 66,
+      "packagePart": "ppt/slides/slide66.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.4",
+            "测试运行控制模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "66"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_66.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 67,
+      "packagePart": "ppt/slides/slide67.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.4.1",
+            "任务及脚本的增删改查"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "67"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_67.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 68,
+      "packagePart": "ppt/slides/slide68.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.4.2",
+            "指示灯"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "68"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_68.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 69,
+      "packagePart": "ppt/slides/slide69.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.4.3",
+            "脚本信息界面设计"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "69"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_69.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 70,
+      "packagePart": "ppt/slides/slide70.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.4.4",
+            "测试报告生成"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "70"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_70.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 71,
+      "packagePart": "ppt/slides/slide71.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.5",
+            "监控模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "71"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_71.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 72,
+      "packagePart": "ppt/slides/slide72.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "72"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        },
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "15",
+          "shapeName": "标题 14",
+          "geometry": null,
+          "textSamples": [
+            "4.6",
+            "平台健康管理"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_72.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 73,
+      "packagePart": "ppt/slides/slide73.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7",
+            "配置及文件功能"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "73"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_73.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 74,
+      "packagePart": "ppt/slides/slide74.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7.1 XML",
+            "文件管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "74"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_74.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 75,
+      "packagePart": "ppt/slides/slide75.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7.2",
+            "日志管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "75"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_75.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 76,
+      "packagePart": "ppt/slides/slide76.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7.3",
+            "用户管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "76"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_76.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 77,
+      "packagePart": "ppt/slides/slide77.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7.4",
+            "配电管理"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "77"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_77.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 78,
+      "packagePart": "ppt/slides/slide78.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.7.5",
+            "报告生成"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "78"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_78.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 79,
+      "packagePart": "ppt/slides/slide79.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.8",
+            "视频处理模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "79"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_79.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 80,
+      "packagePart": "ppt/slides/slide80.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.9",
+            "嵌入式串口解析模块"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "80"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_80.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 81,
+      "packagePart": "ppt/slides/slide81.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.9.1",
+            "功能概述"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "81"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_81.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 82,
+      "packagePart": "ppt/slides/slide82.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "4.9.2",
+            "模块执行流程"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "82"
+          ],
+          "textStyle": {
+            "fontSizePx": 13.33,
+            "latinFont": "Arial",
+            "eastAsiaFont": "微软雅黑",
+            "fill": "#000000"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_82.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 83,
+      "packagePart": "ppt/slides/slide83.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "产品交付"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_83.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 84,
+      "packagePart": "ppt/slides/slide84.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "产品交付清单"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "84"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_84.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 85,
+      "packagePart": "ppt/slides/slide85.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "资料交付清单"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "85"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_85.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 86,
+      "packagePart": "ppt/slides/slide86.xml",
+      "pageType": null,
+      "layoutKey": "layout_02",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 505,
+            "y": 256,
+            "width": 569,
+            "height": 94
+          },
+          "textSamples": [
+            "质保及售后"
+          ],
+          "textStyle": {
+            "fontSizePx": 42.67
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_86.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 87,
+      "packagePart": "ppt/slides/slide87.xml",
+      "pageType": null,
+      "layoutKey": "layout_07",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "title",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "2",
+          "shapeName": "标题 1",
+          "geometry": null,
+          "textSamples": [
+            "质保及售后"
+          ]
+        },
+        {
+          "type": "sldNum",
+          "idx": "12",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "slide-number",
+          "shapeId": "4",
+          "shapeName": "灯片编号占位符 3",
+          "geometry": null,
+          "textSamples": [
+            "87"
+          ]
+        }
+      ],
+      "layeredSvgFile": "slide_87.svg",
+      "flatSvgFile": null
+    },
+    {
+      "index": 88,
+      "packagePart": "ppt/slides/slide88.xml",
+      "pageType": null,
+      "layoutKey": "layout_06",
+      "masterKey": "master_01",
+      "showInheritedShapes": true,
+      "placeholders": [
+        {
+          "type": "ctrTitle",
+          "idx": null,
+          "size": null,
+          "orient": null,
+          "semanticRole": "title",
+          "shapeId": "5",
+          "shapeName": "标题 4",
+          "geometry": {
+            "x": 500,
+            "y": 190,
+            "width": 570,
+            "height": 170
+          },
+          "textSamples": [
+            "谢 谢"
+          ],
+          "textStyle": {
+            "fontSizePx": 64.0,
+            "fill": "#75B9F7"
+          }
+        },
+        {
+          "type": "body",
+          "idx": "10",
+          "size": "quarter",
+          "orient": null,
+          "semanticRole": "body",
+          "shapeId": "3",
+          "shapeName": "文本占位符 2",
+          "geometry": null,
+          "textSamples": [
+            "THANKS!"
+          ],
+          "textStyle": {
+            "fontSizePx": 32.0,
+            "bold": true,
+            "latinFont": "Times New Roman",
+            "fill": "#75B9F7"
+          }
+        }
+      ],
+      "layeredSvgFile": "slide_88.svg",
+      "flatSvgFile": null
+    }
+  ]
+}

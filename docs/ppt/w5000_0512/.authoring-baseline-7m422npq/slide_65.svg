@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.3 </tspan><tspan>构型管理模块</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">65</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="53.19 137.12 833.75 95.93" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 53.19 137.12 L 886.94 137.12 L 886.94 233.05 L 53.19 233.05 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="110.79" y="162.32" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#36A9AC" data-pptx-text-model="paragraphs" data-paragraph-line-height="36"><tspan><tspan>Ø  </tspan><tspan fill="#000000">构型管理界面用于对软硬件等相关参数</tspan><tspan fill="#000000">以及检查结果</tspan><tspan fill="#000000">进行显示</tspan><tspan fill="#000000">；</tspan></tspan><tspan><tspan>Ø  </tspan><tspan fill="#000000">其界面初始设计以及具体功能如下所示：</tspan></tspan></text>
+</g>
+<g id="shape-5" data-pptx-object="picture" data-pptx-frame="154.64 262.17 893.49 322.73" data-pptx-source-ref="slide:5">
+<image data-pptx-object="picture" data-pptx-frame="154.64 262.17 893.49 322.73" href="../images/image46.png" x="154.64" y="262.17" width="893.49" height="322.73" preserveAspectRatio="none" />
+</g></svg>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  W5000 控制律集成测试验证设备 · 平台参数配置文件（工程侧）
+  文档标识：PL34-SJ-02
+  承制方：成都蒲莱科技有限公司
+  版本：v2（对应 03 号文修订版；新增断点恢复策略、程序点指令性质、波形编码、GO 门控、配置序号校验）
+
+  ============================ 使用说明 ============================
+  1. 本文件是【工程配置】，不是下发给目标机的运行配置。
+     - 工程配置（本文件）：回答"这台设备 / 这套飞控怎么接"，编译部署期修改。
+     - 运行配置（NvmConfigBlock，见 02 号文 5.1）：回答"这次试验观测什么"，
+       经 UDP 下发、写非易失存储器、两次上电生效。
+  2. 所有 provisional="true" 的数值均为【拟定值】，未与飞控方确认，
+     不得作为验收依据。
+  3. addrSource 三态：
+        placeholder — 占位地址，绝不可用于实机登记断点
+        from-vendor — 飞控方已给出地址，尚未现场核对
+        verified    — 已现场核对（含指令长度 / PC 语义确认）
+  4. 目标机模式下，任一程序点 addrSource != "verified" 时，调试任务拒绝登记断点
+     并进入安全模式；上位机显示"程序点地址未确认"。见 03 号文 2.5.4。
+  ==================================================================
+-->
+<PlatformProfile schemaVersion="2" status="draft">
+
+  <!-- ============================================================
+       控制周期与时间预算
+       只拟"比例关系 + 默认基准"，绝对微秒数不可信。
+       ============================================================ -->
+  <Timing cycleUs="10000" provisional="true"
+          note="B 版未给控制周期数值，10 ms（100 Hz）为承制方工程假设，待飞控方确认">
+
+    <HookBudget  ratioOfCycle="0.05" provisional="true"
+                 note="单次钩子回调上限，按周期的 5% 拟定；须与飞控方预算比对后回填绝对值"/>
+    <PreSegment  ratioOfCycle="0.10" provisional="true"
+                 note="前置段可用时间，按周期的 10% 拟定"/>
+    <PostSegment ratioOfCycle="0.15" provisional="true"
+                 note="后置段可用时间，按周期的 15% 拟定"/>
+    <BootBudgetUs value="0" provisional="true"
+                  note="T_boot，待飞控方给出；0 表示未测定"/>
+
+  </Timing>
+
+  <!-- ============================================================
+       断点异常注册方式（能力，不是参数）
+       取值：os_api / vector_patch / trampoline / unresolved
+       ============================================================ -->
+  <HookInstall mode="unresolved"
+               note="待飞控方答'是否支持注册断点异常处理程序'；PC 脱机模式忽略">
+    <Api apiName="" apiHeader="" provisional="true"/>
+    <PcSemantics mode="unresolved"
+                 note="points_to_hit_insn / points_to_next_insn / points_to_return_addr">
+      <PcBiasBytes value="0" provisional="true"/>
+    </PcSemantics>
+  </HookInstall>
+
+  <!-- ============================================================
+       断点恢复策略（越过命中指令，避免无限重入）
+       取值：
+         nop_skip          — 命中点为专用 NOP 锚点，PC 前移一条指令后返回
+                             【前提】该点 insnKind 必须为 nop_anchor
+         single_step_rearm — 关断点 → 单步执行一条 → 重新使能断点 → 返回
+                             适用于 insnKind=business_insn，开销较高
+         os_managed        — 由操作系统在异常返回时处理，调用方不做任何推进
+                             【前提】飞控方确认 OS 具备该能力
+       约束：insnKind=business_insn 时禁止选 nop_skip（跳过业务指令会改变控制律行为）
+       ============================================================ -->
+  <ResumeStrategy mode="unresolved" provisional="true"
+                  note="待飞控方给出 PC 语义与断点类型后确定；PC 脱机模式无需此项"/>
+
+  <!-- ============================================================
+       程序点与地址映射表
+       insnKind：nop_anchor（专用锚点，可安全跳过）/ business_insn（业务指令，不可跳过）
+       role：inject / write / sample / observe
+       ============================================================ -->
+  <Points count="5" provisional="true"
+          note="B 版暂按 5 个程序点（0~4），实际数量受 CPU 硬件断点数量限制">
+
+    <Point id="0" role="inject" insnKind="nop_anchor"
+           desc="控制律读取俯仰指令变量之前"
+           addr="0x00000000" addrSource="placeholder"
+           prio="4" enable="true"
+           note="必须早于该变量的任何读取；注入先于读取的判据由紧随其后的 Point 1 验证"/>
+
+    <Point id="1" role="sample" insnKind="nop_anchor"
+           desc="控制律读取俯仰指令变量之后"
+           addr="0x00000000" addrSource="placeholder"
+           prio="3" enable="true"
+           note="同周期回读验证注入先于读取"/>
+
+    <Point id="2" role="write" insnKind="nop_anchor"
+           desc="控制律读取增益变量之前"
+           addr="0x00000000" addrSource="placeholder"
+           prio="4" enable="true"
+           note="写回须在读取前生效；区间结束由前置段直接恢复原值"/>
+
+    <Point id="3" role="sample" insnKind="nop_anchor"
+           desc="控制律完成本周期计算之后"
+           addr="0x00000000" addrSource="placeholder"
+           prio="3" enable="true"
+           note="采集计算后的状态量，含跨字变量"/>
+
+    <Point id="4" role="observe" insnKind="nop_anchor"
+           desc="控制律输出之前"
+           addr="0x00000000" addrSource="placeholder"
+           prio="1" enable="true"
+           note="纯观测，无副作用；断点资源不足时优先舍弃"/>
+  </Points>
+
+  <!-- ============================================================
+       周期心跳点（自同步用，见 03 号文 4.5.2）
+       回调在这些点推进 cycle_counter 与 cycle_done，不依赖 OS 空档语义。
+       约束：心跳点每周期必须命中，不受 trigger_cycle 约束。
+       ============================================================ -->
+  <CycleHeartbeat entryPpId="1" exitPpId="2"
+                  note="入口点应位于周期最早处、出口点位于周期最晚处；由飞控方按实际控制律结构调整"/>
+
+  <!-- ============================================================
+       波形编码
+       waveEncoding：
+         fixed_q       — 定点 Q 格式（默认，精度受小数位限制）
+         soft_float    — 定点运算模拟的 IEEE754（纯整数位操作，精度高、指令多）
+         offline_table — 上位机离线生成样本表随配置下发，回调仅查表输出位模式
+                         （精度最高、实时开销最低，代价是配置体积增大）
+       ============================================================ -->
+  <WaveEncoding mode="fixed_q" qFormat="Q16.16" provisional="true"
+                note="Q16.16 分辨率为 1.5e-5；若目标变量为小信号（1e-5 量级）须改用 Q8.24 或 offline_table"/>
+
+  <!-- ============================================================
+       GO 门控（对齐 B 版 5.2.2.4：GO 是调试链路的放行信号，不改变控制律启动）
+
+       重要：周期计数从上电起算，GO 只控制"调试功能是否生效"，不重置计数。
+       ============================================================ -->
+  <Go mode="auto" autoGoCycle="0" provisional="true"
+      note="mode=auto：上电后第 autoGoCycle 个控制周期自动放行（0 表示立即放行）；
+            mode=manual：等待上位机 0x01 命令，界面给出手动触发开关；
+            GO 作用域＝变量采集 / 故障注入 / 数据回传，不作用于控制律运行"/>
+
+  <!-- ============================================================
+       回传帧配置序号校验
+       用于发现"配置已改但设备未重新上电"的错位回填。
+       ============================================================ -->
+  <ConfigSeqCheck statusFrameCarriesFull="true" txFrameFlagBit="7"
+                  note="StatusFrame 上报完整 config_seq；TxFrame 用 flags 的 bit7 携带 seq 最低位做快速校验"/>
+  <TxFrame>
+    <Flags bit0="incomplete" bit1="degraded" bit2="seqlockDrop" bit7="configSeqLsb"/>
+  </TxFrame>
+
+  <!-- ============================================================
+       预留段：调试寄存器定义（待飞控方给出）
+       ============================================================ -->
+  <DbgRegisters status="pending">
+    <!--
+    <Register name="DBG_ADDR0" addr="0x00000000" role="addr" ch="0"/>
+    <Register name="DBG_CTRL"  addr="0x00000000" role="ctrl"/>
+    <EnableBit  register="DBG_CTRL" ch="0" bit="0"/>
+    -->
+  </DbgRegisters>
+
+  <Breakpoint limit="0" provisional="true"
+              note="硬件断点数量上限待飞控方给出；0 表示未测定"/>
+  <DegradePolicy onInsufficientBp="byPrio" onMissThreshold="8" provisional="true"/>
+
+</PlatformProfile>

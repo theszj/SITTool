@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>3.2.5.4 </tspan><tspan>串口卡</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">33</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">串口卡</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="745.87 176.54 477.17 440.19" data-pptx-source-ref="slide:6">
+<svg data-pptx-object="picture" data-pptx-frame="745.87 176.54 477.17 440.19" x="745.87" y="176.54" width="477.17" height="440.19" viewBox="0.13372 0.15107 0.76588 0.70663" preserveAspectRatio="none" overflow="hidden"><image href="../images/image20.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" /></svg>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 162.87 707.21 533.16" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 136.43 162.87 L 843.64 162.87 L 843.64 696.02 L 136.43 696.02 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="188.07" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="24" fill="#000000" data-pptx-text-model="paragraphs" data-paragraph-line-height="24"><tspan><tspan>8</tspan><tspan>路串口卡选用</tspan><tspan>MOXA</tspan><tspan>的</tspan><tspan>CP-118EL-A</tspan><tspan>。技术指标如下：</tspan></tspan><tspan><tspan>u  </tspan><tspan>通信控制器：兼容</tspan><tspan>16C550C</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>总线：</tspan><tspan>PCI Express1.0</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>接头：</tspan><tspan>VHDCI 68</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>FIFO</tspan><tspan>：</tspan><tspan>128 bytes</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>每台</tspan><tspan>PC</tspan><tspan>最多卡数：</tspan><tspan>8</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>端口数量：</tspan><tspan>8</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>串口标准：</tspan><tspan>RS-232</tspan><tspan>、</tspan><tspan>RS-422</tspan><tspan>、</tspan><tspan>RS-485</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>波特率：</tspan><tspan>50 bps</tspan><tspan>至</tspan><tspan>921.6 kbps</tspan><tspan>（支持非标准波特率）；</tspan></tspan><tspan><tspan>u  </tspan><tspan>数据位：</tspan><tspan>5</tspan><tspan>、</tspan><tspan>6</tspan><tspan>、</tspan><tspan>7</tspan><tspan>、</tspan><tspan>8</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>停止位：</tspan><tspan>1</tspan><tspan>、</tspan><tspan>1.5</tspan><tspan>、</tspan><tspan>2</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>校验位：无、偶、奇、</tspan><tspan>Space</tspan><tspan>、</tspan><tspan>Mark</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>流量控制：无、</tspan><tspan>RTS/CTS</tspan><tspan>、</tspan><tspan>XON/XOFF</tspan><tspan>；</tspan></tspan><tspan><tspan>u  </tspan><tspan>串口信号：</tspan></tspan><tspan data-paragraph-space-before="0"><tspan>      RS-232</tspan><tspan>：</tspan><tspan>TxD</tspan><tspan>、</tspan><tspan>RxD</tspan><tspan>、</tspan><tspan>RTS</tspan><tspan>、</tspan><tspan>CTS</tspan><tspan>、</tspan><tspan>DTR</tspan><tspan>、</tspan><tspan>DSR</tspan><tspan>、</tspan><tspan>DCD</tspan><tspan>、</tspan><tspan>GND</tspan><tspan>；</tspan></tspan><tspan><tspan>      RS-422</tspan><tspan>：</tspan><tspan>Tx+</tspan><tspan>、</tspan><tspan>Tx-</tspan><tspan>、</tspan><tspan>Rx+</tspan><tspan>、</tspan><tspan>Rx-</tspan><tspan>、</tspan><tspan>GND</tspan><tspan>；</tspan></tspan><tspan><tspan>      RS-485-4w</tspan><tspan>：</tspan><tspan>Tx+</tspan><tspan>、</tspan><tspan>Tx-</tspan><tspan>、</tspan><tspan>Rx+</tspan><tspan>、</tspan><tspan>Rx-</tspan><tspan>、</tspan><tspan>GND</tspan><tspan>；</tspan></tspan><tspan><tspan>      RS-485-2w</tspan><tspan>：</tspan><tspan>Data+</tspan><tspan>、</tspan><tspan>Data-</tspan><tspan>、</tspan><tspan>GND</tspan><tspan>。</tspan></tspan></text>
+</g></svg>

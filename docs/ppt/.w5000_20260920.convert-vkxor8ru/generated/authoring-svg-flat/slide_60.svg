@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.1.1 1394</tspan><tspan>板卡管理</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">60</text>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="281.7 157.62 44.9 388.1" data-pptx-prst="leftBrace" transform="rotate(180 304.15 351.67) translate(304.15 351.67) scale(-1 1) translate(-304.15 -351.67)" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 326.6 545.72 A 22.45 3.74 0 0 1 304.15 541.98 L 304.15 355.41 A 22.45 3.74 0 0 0 281.7 351.67 A 22.45 3.74 0 0 0 304.15 347.93 L 304.15 161.36 A 22.45 3.74 0 0 1 326.6 157.62 Z M 326.6 545.72 A 22.45 3.74 0 0 1 304.15 541.98 L 304.15 355.41 A 22.45 3.74 0 0 0 281.7 351.67 A 22.45 3.74 0 0 0 304.15 347.93 L 304.15 161.36 A 22.45 3.74 0 0 1 326.6 157.62" stroke="#768394" stroke-width="1" fill="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="342.22 138.54 234.87 423.02" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 342.22 138.54 L 577.09 138.54 L 577.09 561.56 L 342.22 561.56 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="351.82" y="163.74" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394" data-pptx-text-model="paragraphs" data-paragraph-line-height="36"><tspan><tspan>u   </tspan><tspan fill="#404040">节点类型设置</tspan></tspan><tspan data-paragraph-space-before="76"><tspan>u   </tspan><tspan fill="#404040">节点</tspan><tspan fill="#404040">ID</tspan><tspan fill="#404040">设置</tspan></tspan><tspan data-paragraph-space-before="76"><tspan>u   </tspan><tspan fill="#404040">通道号设置</tspan></tspan><tspan data-paragraph-space-before="76"><tspan>u   </tspan><tspan fill="#404040">通信速率设置</tspan></tspan></text>
+
+
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="83.67 332.97 227.27 51.84" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 83.67 332.97 L 310.94 332.97 L 310.94 384.8 L 83.67 384.8 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="93.27" y="358.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394"><tspan>u   </tspan><tspan fill="#404040">1394</tspan><tspan fill="#404040">板卡</tspan><tspan fill="#404040">管理</tspan></text>
+</g>
+<g id="shape-8" data-pptx-object="picture" data-pptx-frame="676.03 140.03 455.94 219.97" data-pptx-source-ref="slide:8">
+<image data-pptx-object="picture" data-pptx-frame="676.03 140.03 455.94 219.97" href="../images/image41.png" x="676.03" y="140.03" width="455.94" height="219.97" preserveAspectRatio="none" />
+</g></svg>

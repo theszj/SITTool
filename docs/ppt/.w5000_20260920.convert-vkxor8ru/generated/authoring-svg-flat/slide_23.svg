@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.2 KVM</tspan><tspan>切换器</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">23</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="130.61 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 130.61 112.9 L 1119.52 112.9 L 1119.52 164.31 L 130.61 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="140.21" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">KVM</tspan><tspan fill="#000000">切换器</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="130.61 165.71 400.65 329.59" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 130.61 165.71 L 531.26 165.71 L 531.26 495.29 L 130.61 495.29 Z" fill="none" />
+
+
+<text x="140.21" y="190.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>KVM</tspan><tspan>选用大唐保镖的双滑轨</tspan><tspan>KVM</tspan><tspan>切换</tspan><tspan x="140.21" dy="24">器，型号为</tspan><tspan>HL-5908</tspan><tspan>。其技术参数如</tspan><tspan x="140.21" dy="24">下：</tspan></text>
+<text x="140.21" y="262.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>19</tspan><tspan>英寸屏幕；</tspan></text>
+<text x="140.21" y="286.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>接口：</tspan><tspan>VGA</tspan><tspan>接口；</tspan></text>
+<text x="140.21" y="310.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>分辨率：不低于</tspan><tspan>1280*1024</tspan><tspan>；</tspan></text>
+<text x="140.21" y="334.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持系统：各种操作系统；</tspan></text>
+<text x="140.21" y="358.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>尺寸：</tspan><tspan>600mm*450mm*44.5mm</tspan><tspan x="140.21" dy="24">；</tspan></text>
+<text x="140.21" y="406.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>功率：</tspan><tspan>36W</tspan><tspan>；</tspan></text>
+<text x="140.21" y="430.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>切换方式：</tspan><tspan>OSD</tspan><tspan>热键、按键。</tspan></text>
+
+</g>
+<g id="shape-5" data-pptx-object="picture" data-pptx-frame="710.13 173.03 431.44 373.94" data-pptx-source-ref="slide:5">
+<image data-pptx-object="picture" data-pptx-frame="710.13 173.03 431.44 373.94" href="../images/image11.png" x="710.13" y="173.03" width="431.44" height="373.94" preserveAspectRatio="none" />
+</g></svg>

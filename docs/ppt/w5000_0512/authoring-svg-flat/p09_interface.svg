@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-46" data-pptx-object="group" data-pptx-frame="70.33 163.38 1197.15 491.78" data-pptx-source-ref="slide:46">
+<g id="shape-47" data-pptx-object="shape" data-pptx-frame="70.33 215.75 1137.43 439.42" data-pptx-prst="roundRect" data-pptx-source-ref="slide:47" data-pptx-semantic-object="shape">
+<path d="M 70.33 288.99 A 73.24 73.24 0 0 1 143.57 215.75 L 1134.53 215.75 A 73.24 73.24 0 0 1 1207.76 288.99 L 1207.76 581.93 A 73.24 73.24 0 0 1 1134.53 655.17 L 143.57 655.17 A 73.24 73.24 0 0 1 70.33 581.93 Z" fill="none" stroke-width="4" stroke-dasharray="8 4" stroke="#3A414B" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-48" data-pptx-object="shape" data-pptx-frame="114.72 226.91 1093.05 213.26" data-pptx-prst="rect" data-pptx-source-ref="slide:48" data-pptx-semantic-object="shape">
+<path d="M 114.72 226.91 L 1207.76 226.91 L 1207.76 440.17 L 114.72 440.17 Z" fill="none" data-pptx-part="geometry" />
+
+
+
+<text x="124.32" y="252.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 被测对象为4台飞控计算机——FCC1、FCC2、FCC3和BFCC，每台各使用4路RS422、5路<tspan x="124.32" dy="28.80">离散量和4路以太网；</tspan><tspan x="124.32" dy="28.80">◆ 四台合计需16路RS422、20路离散量、16路以太网；</tspan><tspan x="124.32" dy="28.80">◆ 本设备配置：16路串口、32路离散量、24口千兆加2个光口，通道数量均有余量；</tspan><tspan x="124.32" dy="28.80">◆ 每台飞控计算机使用5路离散量：GSE（地面支持）、DIF_RESET（复位）、DIF_ATT</tspan><tspan x="124.32" dy="28.80">（停止）、DIF_FAIL_RESET（故障复位）、DIF_FLASH_WR_EN（固化写使能）；</tspan><tspan x="124.32" dy="28.80">◆ 5路均为地开信号，不需要外接电源，通过离散量板卡软件控制开关通断即可实现地开动</tspan><tspan x="124.32" dy="28.80">作；</tspan><tspan x="124.32" dy="28.80">◆ 设备与飞控计算机之间通过以太网UDP通信完成指令下发与数据交互。</tspan></text></g>
+<g id="shape-49" data-pptx-object="shape" data-pptx-frame="94.07 163.38 1173.41 52.43" data-pptx-prst="rect" data-pptx-source-ref="slide:49" data-pptx-semantic-object="shape">
+<path d="M 94.07 163.38 L 1267.48 163.38 L 1267.48 215.82 L 94.07 215.82 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="103.67" y="188.58" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="24" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan>接口数量配置</tspan></text>
+</g>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">2 技术要求</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">8</text>
+</g></svg>

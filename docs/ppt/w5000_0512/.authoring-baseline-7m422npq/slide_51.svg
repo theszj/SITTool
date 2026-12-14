@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.7 </tspan><tspan>配套线缆</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">51</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">配套线缆</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="graphic-frame" data-pptx-frame="239.35 452.83 853.33 194.67" data-pptx-import-source="pptx" data-pptx-replace-with="table" data-pptx-native-authority="json" data-pptx-source-ref="slide:6" data-pptx-semantic-object="table">
+<metadata type="application/json">{"schema":"ppt-master.semantic-table.v2","x":239.346,"y":452.831,"width":853.333,"height":194.667,"strict_grid":true,"header_rows":1,"column_widths":[129.667,373,137.333,213.333],"row_heights":[38.933,38.933,38.933,38.933,38.933],"style":{"band_row":true,"table_style_id":"{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}"},"defaults":{"cell":{"align":"ctr","valign":"middle","padding_left":7.2,"padding_right":7.2,"padding_top":0,"padding_bottom":0},"paragraph":{"align":"ctr"},"run":{"bold":false,"italic":false,"font_size":18.667,"lang":"zh-CN"}},"rows":[[{"paragraphs":[{"runs":[{"text":"序号"}]}]},{"paragraphs":[{"runs":[{"text":"测试线缆名称"}]}]},{"paragraphs":[{"runs":[{"text":"数量"}]}]},{"paragraphs":[{"runs":[{"text":"备注"}]}]}],[{"paragraphs":[{"runs":[{"text":"1","lang":"en-US"}]}]},{"paragraphs":[{"runs":[{"text":"环境试验线缆"}]}]},{"paragraphs":[{"runs":[{"text":"2","lang":"en-US"},{"text":"套"}]}]},{"paragraphs":[{"runs":[{"text":"长度不小于"},{"text":"3","lang":"en-US"},{"text":"米"}]}]}],[{"paragraphs":[{"runs":[{"text":"2","lang":"en-US"}]}]},{"paragraphs":[{"runs":[{"text":"加速度试验线缆"}]}]},{"paragraphs":[{"runs":[{"text":"1","lang":"en-US"},{"text":"套"}]}]},{"paragraphs":[{"runs":[{"text":"长度不小于"},{"text":"2","lang":"en-US"},{"text":"米"}]}]}],[{"paragraphs":[{"runs":[{"text":"3","lang":"en-US"}]}]},{"paragraphs":[{"runs":[{"text":"供电兼容性试验线缆"}]}]},{"paragraphs":[{"runs":[{"text":"1","lang":"en-US"},{"text":"套"}]}]},{"paragraphs":[{"runs":[{"text":"长度不小于"},{"text":"0.5","lang":"en-US"},{"text":"米"}]}]}],[{"paragraphs":[{"runs":[{"text":"4","lang":"en-US"}]}]},{"paragraphs":[{"runs":[{"text":"电磁兼容性试验线缆"}]}]},{"paragraphs":[{"runs":[{"text":"1","lang":"en-US"},{"text":"套"}]}]},{"paragraphs":[{"runs":[{"text":"长度不小于"},{"text":"10","lang":"en-US"},{"text":"米"}]}]}]],"name":"表格 5"}</metadata><image x="0" y="0" width="1280" height="720" preserveAspectRatio="none" href="../images/source-object-previews/semantic-table-preview-57b5cfea3bfc8df61e95a4fe0bc2326ed9e16fcbd8cb3d04d103aba7fc34c1a1.svg" data-pptx-part="authoring-preview" /></g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="136.43 169.84 1059.17 268.87" data-pptx-prst="rect" data-pptx-source-ref="slide:7">
+
+<path d="M 136.43 169.84 L 1195.6 169.84 L 1195.6 438.7 L 136.43 438.7 Z" fill="none" />
+
+
+<text x="146.03" y="195.04" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>环境试验线缆包含</tspan><tspan>1394</tspan><tspan>线缆、</tspan><tspan>RAINC818</tspan><tspan>光纤线缆、测试线缆（</tspan><tspan>28V</tspan><tspan>电源、</tspan><tspan>CAN</tspan><tspan>、</tspan><tspan>RS422</tspan><tspan>、</tspan><tspan>ETH</tspan><tspan>、</tspan><tspan x="146.03" dy="28.8">12</tspan><tspan>地</tspan><tspan>/</tspan><tspan>开离散量信号）。</tspan></text>
+<text x="146.03" y="260.64" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>加速度试验线缆含测试线缆（</tspan><tspan>28V</tspan><tspan>电源、</tspan><tspan>CAN</tspan><tspan>、</tspan><tspan>RS422</tspan><tspan>、</tspan><tspan>ETH</tspan><tspan>、</tspan><tspan>12</tspan><tspan>地</tspan><tspan>/</tspan><tspan>开离散量信号）且预留电源</tspan><tspan x="146.03" dy="28.8">、串口信号不接入测试设备。</tspan></text>
+<text x="146.03" y="326.24" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>供电兼容性试验线缆含测试线缆（</tspan><tspan>28V</tspan><tspan>电源、</tspan><tspan>CAN</tspan><tspan>、</tspan><tspan>RS422</tspan><tspan>、</tspan><tspan>ETH</tspan><tspan>、</tspan><tspan>12</tspan><tspan>地</tspan><tspan>/</tspan><tspan>开离散量信号）且预留</tspan><tspan x="146.03" dy="28.8">串口信号不接入测试设备。</tspan></text>
+<text x="146.03" y="391.84" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>电磁兼容性试验线缆含测试线缆（</tspan><tspan>28V</tspan><tspan>电源、</tspan><tspan>CAN</tspan><tspan>、</tspan><tspan>RS422</tspan><tspan>、</tspan><tspan>ETH</tspan><tspan>、</tspan><tspan>12</tspan><tspan>地</tspan><tspan>/</tspan><tspan>开离散量信号）且电源</tspan><tspan x="146.03" dy="28.8">线不做屏蔽，信号线缆以及维护线缆加屏蔽层。</tspan></text>
+</g></svg>

@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="1280" height="720" viewBox="0 0 1280 720"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-shape-id="10" data-pptx-shape-scope="master" data-pptx-frame="70.33322835 108 1139.16671916 0" data-pptx-shape-name="直接连接符 9" data-name="直接连接符 9" data-pptx-prst="line" data-pptx-preview-sha256="38c9be01107941cf72f16ae4cbad54b2cb875843e5fe9c011183a804cfa63e4f">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-prst="line" data-pptx-object="connector" data-pptx-shape-id="10" data-pptx-shape-scope="master" data-pptx-frame="70.33322835 108 1139.16671916 0" data-pptx-shape-name="直接连接符 9" data-pptx-shape-style="PHA6c3R5bGUgeG1sbnM6YT0iaHR0cDovL3NjaGVtYXMub3BlbnhtbGZvcm1hdHMub3JnL2RyYXdpbmdtbC8yMDA2L21haW4iIHhtbG5zOnA9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9wcmVzZW50YXRpb25tbC8yMDA2L21haW4iPjxhOmxuUmVmIGlkeD0iMSI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIgLz48L2E6bG5SZWY+PGE6ZmlsbFJlZiBpZHg9IjAiPjxhOnNjaGVtZUNsciB2YWw9ImFjY2VudDEiIC8+PC9hOmZpbGxSZWY+PGE6ZWZmZWN0UmVmIGlkeD0iMCI+PGE6c2NoZW1lQ2xyIHZhbD0iYWNjZW50MSIgLz48L2E6ZWZmZWN0UmVmPjxhOmZvbnRSZWYgaWR4PSJtaW5vciI+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpmb250UmVmPjwvcDpzdHlsZT4=" data-pptx-preview-sha256="38c9be01107941cf72f16ae4cbad54b2cb875843e5fe9c011183a804cfa63e4f" data-pptx-part="geometry" visibility="hidden" pointer-events="none"/>
+<g data-pptx-part="geometry-preview">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry-detail"/>
+</g>
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-shape-id="14" data-pptx-shape-scope="master" data-pptx-frame="1124.06666667 37.86666667 85.46666667 85.46666667" data-pptx-shape-name="图片 13" data-name="图片 13">
+<image data-pptx-object="picture" data-pptx-shape-id="14" data-pptx-shape-scope="master" data-pptx-frame="1124.06666667 37.86666667 85.46666667 85.46666667" data-pptx-shape-name="图片 13" href="../../../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none"/>
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-shape-id="15" data-pptx-shape-scope="master" data-pptx-frame="790.06666667 74.33333333 341.26666667 25.73333333" data-pptx-shape-name="文本框 14" data-name="文本框 14" data-pptx-prst="rect" data-pptx-preview-sha256="c3de4eb8ef38ba0e871dd8ef5ac56f7defbc2db88eb4be8837a3545329e22dcd">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-prst="rect" data-pptx-object="shape" data-pptx-shape-id="15" data-pptx-shape-scope="master" data-pptx-frame="790.06666667 74.33333333 341.26666667 25.73333333" data-pptx-shape-name="文本框 14" data-pptx-preview-sha256="c3de4eb8ef38ba0e871dd8ef5ac56f7defbc2db88eb4be8837a3545329e22dcd" data-pptx-part="geometry" visibility="hidden" pointer-events="none"/>
+<g data-pptx-part="geometry-preview">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry-detail"/>
+</g>
+<metadata data-pptx-part="txbody" data-pptx-encoding="base64" data-pptx-text-sha256="7d45faa6995ad00cccf21c2118ffd3b0040ee203d079e4dc45ed80b513e50e51">PHA6dHhCb2R5IHhtbG5zOmE9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9kcmF3aW5nbWwvMjAwNi9tYWluIiB4bWxuczpwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcHJlc2VudGF0aW9ubWwvMjAwNi9tYWluIj48YTpib2R5UHIgd3JhcD0ic3F1YXJlIiBydGxDb2w9IjAiPjxhOnNwQXV0b0ZpdCAvPjwvYTpib2R5UHI+PGE6bHN0U3R5bGUgLz48YTpwPjxhOnBQciBhbGduPSJyIiAvPjxhOnI+PGE6clByIGxhbmc9InpoLUNOIiBhbHRMYW5nPSJlbi1VUyIgc3o9IjEwMDAiIGRpcnR5PSIwIiAvPjxhOnQ+Q2hlbmdkdSBQbGFuZSBUZWNobm9sb2d5IENvLixMdGQ8L2E6dD48L2E6cj48L2E6cD48L3A6dHhCb2R5Pg==</metadata>
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000"><tspan fill="#000000" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33">Chengdu Plane Technology Co.,Ltd</tspan></text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-frame="70.33322835 0.00010499 1139.16671916 107.99989501" data-pptx-shape-name="标题 1" data-ph-type="title" data-name="标题 1" data-pptx-prst="rect" data-pptx-preview-sha256="28c63acf20cb4cef5da78c72caa3bcc40bee0b471cc244db278eb966e7ad98a7">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-pptx-prst="rect" data-pptx-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-frame="70.33322835 0.00010499 1139.16671916 107.99989501" data-pptx-shape-name="标题 1" data-ph-type="title" data-pptx-preview-sha256="28c63acf20cb4cef5da78c72caa3bcc40bee0b471cc244db278eb966e7ad98a7" data-pptx-part="geometry" visibility="hidden" pointer-events="none"/>
+<g data-pptx-part="geometry-preview">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-pptx-part="geometry-detail"/>
+</g>
+<metadata data-pptx-part="txbody" data-pptx-encoding="base64" data-pptx-text-sha256="bf09d0db7c5394d0609f8badf1dd1a0647eaf1318246849f31ec516853207740">PHA6dHhCb2R5IHhtbG5zOmE9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9kcmF3aW5nbWwvMjAwNi9tYWluIiB4bWxuczpwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcHJlc2VudGF0aW9ubWwvMjAwNi9tYWluIj48YTpib2R5UHIgdmVydD0iaG9yeiIgbElucz0iOTE0NDAiIHRJbnM9IjQ1NzIwIiBySW5zPSI5MTQ0MCIgYklucz0iNDU3MjAiIHJ0bENvbD0iMCIgYW5jaG9yPSJiIj48YTpub3JtQXV0b2ZpdCAvPjwvYTpib2R5UHI+PGE6bHN0U3R5bGU+PGE6bHZsMXBQciBhbGduPSJsIiBkZWZUYWJTej0iOTE0NDAwIiBydGw9IjAiIGVhTG5Ccms9IjEiIGxhdGluTG5Ccms9IjAiIGhhbmdpbmdQdW5jdD0iMSI+PGE6bG5TcGM+PGE6c3BjUGN0IHZhbD0iOTAwMDAiIC8+PC9hOmxuU3BjPjxhOnNwY0JlZj48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNCZWY+PGE6YnVOb25lIC8+PGE6ZGVmUlByIHN6PSIyODAwIiBiPSIxIiBrZXJuPSIxMjAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9Iittai1sdCIgLz48YTplYSB0eXBlZmFjZT0iK21qLWVhIiAvPjxhOmNzIHR5cGVmYWNlPSIrbWotY3MiIC8+PC9hOmRlZlJQcj48L2E6bHZsMXBQcj48L2E6bHN0U3R5bGU+PGE6cD48YTpyPjxhOnJQciBsYW5nPSJ6aC1DTiIgYWx0TGFuZz0iZW4tVVMiIGRpcnR5PSIwIiAvPjxhOnQ+5Lqn5ZOB5Lqk5LuY5riF5Y2VPC9hOnQ+PC9hOnI+PC9hOnA+PC9wOnR4Qm9keT4=</metadata>
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan fill="#000000" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24">产品交付清单</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-shape-id="4" data-pptx-shape-scope="slide" data-pptx-frame="903.99989501 655.16671916 305.50005249 21.66729659" data-pptx-shape-name="灯片编号占位符 3" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-name="灯片编号占位符 3" data-pptx-prst="rect" data-pptx-preview-sha256="fc3da52a44de8122404e46bb9281afc051b8b7ece14024b021a7c4fd2c83d470">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-pptx-prst="rect" data-pptx-object="shape" data-pptx-shape-id="4" data-pptx-shape-scope="slide" data-pptx-frame="903.99989501 655.16671916 305.50005249 21.66729659" data-pptx-shape-name="灯片编号占位符 3" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-preview-sha256="fc3da52a44de8122404e46bb9281afc051b8b7ece14024b021a7c4fd2c83d470" data-pptx-part="geometry" visibility="hidden" pointer-events="none"/>
+<g data-pptx-part="geometry-preview">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-pptx-part="geometry-detail"/>
+</g>
+<metadata data-pptx-part="txbody" data-pptx-encoding="base64" data-pptx-text-sha256="470d64fc5787c15c058076e90289d4293c3cde14ba741c1c2d65b9d363fc8909">PHA6dHhCb2R5IHhtbG5zOmE9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9kcmF3aW5nbWwvMjAwNi9tYWluIiB4bWxuczpwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcHJlc2VudGF0aW9ubWwvMjAwNi9tYWluIj48YTpib2R5UHIgLz48YTpsc3RTdHlsZT48YTpsdmwxcFByIG1hckw9IjAiIGFsZ249InIiIGRlZlRhYlN6PSI5MTQ0MDAiIHJ0bD0iMCIgZWFMbkJyaz0iMSIgbGF0aW5MbkJyaz0iMCIgaGFuZ2luZ1B1bmN0PSIxIj48YTpkZWZSUHIgc3o9IjEwMDAiIGtlcm49IjEyMDAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiPjxhOmx1bU1vZCB2YWw9IjUwMDAwIiAvPjxhOmx1bU9mZiB2YWw9IjUwMDAwIiAvPjwvYTpzY2hlbWVDbHI+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iK21uLWx0IiAvPjxhOmVhIHR5cGVmYWNlPSIrbW4tZWEiIC8+PGE6Y3MgdHlwZWZhY2U9Iittbi1jcyIgLz48L2E6ZGVmUlByPjwvYTpsdmwxcFByPjxhOmx2bDJwUHIgbWFyTD0iNDU3MjAwIiBhbGduPSJsIiBkZWZUYWJTej0iOTE0NDAwIiBydGw9IjAiIGVhTG5Ccms9IjEiIGxhdGluTG5Ccms9IjAiIGhhbmdpbmdQdW5jdD0iMSI+PGE6ZGVmUlByIHN6PSIxODAwIiBrZXJuPSIxMjAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9Iittbi1sdCIgLz48YTplYSB0eXBlZmFjZT0iK21uLWVhIiAvPjxhOmNzIHR5cGVmYWNlPSIrbW4tY3MiIC8+PC9hOmRlZlJQcj48L2E6bHZsMnBQcj48YTpsdmwzcFByIG1hckw9IjkxNDQwMCIgYWxnbj0ibCIgZGVmVGFiU3o9IjkxNDQwMCIgcnRsPSIwIiBlYUxuQnJrPSIxIiBsYXRpbkxuQnJrPSIwIiBoYW5naW5nUHVuY3Q9IjEiPjxhOmRlZlJQciBzej0iMTgwMCIga2Vybj0iMTIwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSIrbW4tbHQiIC8+PGE6ZWEgdHlwZWZhY2U9Iittbi1lYSIgLz48YTpjcyB0eXBlZmFjZT0iK21uLWNzIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDNwUHI+PGE6bHZsNHBQciBtYXJMPSIxMzcxNjAwIiBhbGduPSJsIiBkZWZUYWJTej0iOTE0NDAwIiBydGw9IjAiIGVhTG5Ccms9IjEiIGxhdGluTG5Ccms9IjAiIGhhbmdpbmdQdW5jdD0iMSI+PGE6ZGVmUlByIHN6PSIxODAwIiBrZXJuPSIxMjAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9Iittbi1sdCIgLz48YTplYSB0eXBlZmFjZT0iK21uLWVhIiAvPjxhOmNzIHR5cGVmYWNlPSIrbW4tY3MiIC8+PC9hOmRlZlJQcj48L2E6bHZsNHBQcj48YTpsdmw1cFByIG1hckw9IjE4Mjg4MDAiIGFsZ249ImwiIGRlZlRhYlN6PSI5MTQ0MDAiIHJ0bD0iMCIgZWFMbkJyaz0iMSIgbGF0aW5MbkJyaz0iMCIgaGFuZ2luZ1B1bmN0PSIxIj48YTpkZWZSUHIgc3o9IjE4MDAiIGtlcm49IjEyMDAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iK21uLWx0IiAvPjxhOmVhIHR5cGVmYWNlPSIrbW4tZWEiIC8+PGE6Y3MgdHlwZWZhY2U9Iittbi1jcyIgLz48L2E6ZGVmUlByPjwvYTpsdmw1cFByPjxhOmx2bDZwUHIgbWFyTD0iMjI4NjAwMCIgYWxnbj0ibCIgZGVmVGFiU3o9IjkxNDQwMCIgcnRsPSIwIiBlYUxuQnJrPSIxIiBsYXRpbkxuQnJrPSIwIiBoYW5naW5nUHVuY3Q9IjEiPjxhOmRlZlJQciBzej0iMTgwMCIga2Vybj0iMTIwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSIrbW4tbHQiIC8+PGE6ZWEgdHlwZWZhY2U9Iittbi1lYSIgLz48YTpjcyB0eXBlZmFjZT0iK21uLWNzIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDZwUHI+PGE6bHZsN3BQciBtYXJMPSIyNzQzMjAwIiBhbGduPSJsIiBkZWZUYWJTej0iOTE0NDAwIiBydGw9IjAiIGVhTG5Ccms9IjEiIGxhdGluTG5Ccms9IjAiIGhhbmdpbmdQdW5jdD0iMSI+PGE6ZGVmUlByIHN6PSIxODAwIiBrZXJuPSIxMjAwIj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9Iittbi1sdCIgLz48YTplYSB0eXBlZmFjZT0iK21uLWVhIiAvPjxhOmNzIHR5cGVmYWNlPSIrbW4tY3MiIC8+PC9hOmRlZlJQcj48L2E6bHZsN3BQcj48YTpsdmw4cFByIG1hckw9IjMyMDA0MDAiIGFsZ249ImwiIGRlZlRhYlN6PSI5MTQ0MDAiIHJ0bD0iMCIgZWFMbkJyaz0iMSIgbGF0aW5MbkJyaz0iMCIgaGFuZ2luZ1B1bmN0PSIxIj48YTpkZWZSUHIgc3o9IjE4MDAiIGtlcm49IjEyMDAiPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iK21uLWx0IiAvPjxhOmVhIHR5cGVmYWNlPSIrbW4tZWEiIC8+PGE6Y3MgdHlwZWZhY2U9Iittbi1jcyIgLz48L2E6ZGVmUlByPjwvYTpsdmw4cFByPjxhOmx2bDlwUHIgbWFyTD0iMzY1NzYwMCIgYWxnbj0ibCIgZGVmVGFiU3o9IjkxNDQwMCIgcnRsPSIwIiBlYUxuQnJrPSIxIiBsYXRpbkxuQnJrPSIwIiBoYW5naW5nUHVuY3Q9IjEiPjxhOmRlZlJQciBzej0iMTgwMCIga2Vybj0iMTIwMCI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSIrbW4tbHQiIC8+PGE6ZWEgdHlwZWZhY2U9Iittbi1lYSIgLz48YTpjcyB0eXBlZmFjZT0iK21uLWNzIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDlwUHI+PC9hOmxzdFN0eWxlPjxhOnA+PGE6ZmxkIGlkPSJ7NUREM0RCODAtQjg5NC00MDNBLUI0OEUtNkZEQzFBNzIwMTBFfSIgdHlwZT0ic2xpZGVudW0iPjxhOnJQciBsYW5nPSJ6aC1DTiIgYWx0TGFuZz0iZW4tVVMiIHNtdENsZWFuPSIwIiAvPjxhOnQ+ODQ8L2E6dD48L2E6ZmxkPjxhOmVuZFBhcmFSUHIgbGFuZz0iemgtQ04iIGFsdExhbmc9ImVuLVVTIiBkaXJ0eT0iMCIgLz48L2E6cD48L3A6dHhCb2R5Pg==</metadata>
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080"><tspan fill="#808080" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33">84</tspan></text>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-shape-id="5" data-pptx-shape-scope="slide" data-pptx-frame="524.75958005 123.45648294 181.14761155 42.00629921" data-pptx-shape-name="Rectangle 1" data-name="Rectangle 1" data-pptx-prst="rect" data-pptx-preview-sha256="e08decd0ed63ea391cb882b29c66c208d716fca3083b47d3ef6195dcbce7d088">
+<path d="M 524.76 123.46 L 705.91 123.46 L 705.91 165.46 L 524.76 165.46 Z" fill="none" stroke="none" data-pptx-prst="rect" data-pptx-object="shape" data-pptx-shape-id="5" data-pptx-shape-scope="slide" data-pptx-frame="524.75958005 123.45648294 181.14761155 42.00629921" data-pptx-shape-name="Rectangle 1" data-pptx-preview-sha256="e08decd0ed63ea391cb882b29c66c208d716fca3083b47d3ef6195dcbce7d088" data-pptx-part="geometry" visibility="hidden" pointer-events="none"/>
+<g data-pptx-part="geometry-preview">
+<path d="M 524.76 123.46 L 705.91 123.46 L 705.91 165.46 L 524.76 165.46 Z" fill="none" stroke="none" data-pptx-part="geometry-detail"/>
+</g>
+<metadata data-pptx-part="txbody" data-pptx-encoding="base64" data-pptx-text-sha256="3a8b3925072c8bdd7e66427e2c29627f0ca73a9cbd436f275bdfc5f962985c8b">PHA6dHhCb2R5IHhtbG5zOmE9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9kcmF3aW5nbWwvMjAwNi9tYWluIiB4bWxuczpwPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcHJlc2VudGF0aW9ubWwvMjAwNi9tYWluIj48YTpib2R5UHIgdmVydD0iaG9yeiIgd3JhcD0ic3F1YXJlIiBsSW5zPSI5MTQ0MCIgdElucz0iNDU3MjAiIHJJbnM9IjkxNDQwIiBiSW5zPSI0NTcyMCIgbnVtQ29sPSIxIiBhbmNob3I9ImN0ciIgYW5jaG9yQ3RyPSIwIiBjb21wYXRMblNwYz0iMSI+PGE6c3BBdXRvRml0IC8+PC9hOmJvZHlQcj48YTpsc3RTdHlsZT48YTpsdmwxcFByIGVhTG5Ccms9IjAiIGZvbnRBbGduPSJiYXNlIiBoYW5naW5nUHVuY3Q9IjAiPjxhOnNwY0JlZj48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNCZWY+PGE6c3BjQWZ0PjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0FmdD48YTp0YWJMc3Q+PGE6dGFiIHBvcz0iMzkzNzAwIiBhbGduPSJsIiAvPjwvYTp0YWJMc3Q+PGE6ZGVmUlByPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iQXJpYWwiIHBhbm9zZT0iMDIwQjA2MDQwMjAyMDIwMjAyMDQiIHBpdGNoRmFtaWx5PSIzNCIgY2hhcnNldD0iMCIgLz48L2E6ZGVmUlByPjwvYTpsdmwxcFByPjxhOmx2bDJwUHIgZWFMbkJyaz0iMCIgZm9udEFsZ249ImJhc2UiIGhhbmdpbmdQdW5jdD0iMCI+PGE6c3BjQmVmPjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0JlZj48YTpzcGNBZnQ+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQWZ0PjxhOnRhYkxzdD48YTp0YWIgcG9zPSIzOTM3MDAiIGFsZ249ImwiIC8+PC9hOnRhYkxzdD48YTpkZWZSUHI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSJBcmlhbCIgcGFub3NlPSIwMjBCMDYwNDAyMDIwMjAyMDIwNCIgcGl0Y2hGYW1pbHk9IjM0IiBjaGFyc2V0PSIwIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDJwUHI+PGE6bHZsM3BQciBlYUxuQnJrPSIwIiBmb250QWxnbj0iYmFzZSIgaGFuZ2luZ1B1bmN0PSIwIj48YTpzcGNCZWY+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQmVmPjxhOnNwY0FmdD48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNBZnQ+PGE6dGFiTHN0PjxhOnRhYiBwb3M9IjM5MzcwMCIgYWxnbj0ibCIgLz48L2E6dGFiTHN0PjxhOmRlZlJQcj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9IkFyaWFsIiBwYW5vc2U9IjAyMEIwNjA0MDIwMjAyMDIwMjA0IiBwaXRjaEZhbWlseT0iMzQiIGNoYXJzZXQ9IjAiIC8+PC9hOmRlZlJQcj48L2E6bHZsM3BQcj48YTpsdmw0cFByIGVhTG5Ccms9IjAiIGZvbnRBbGduPSJiYXNlIiBoYW5naW5nUHVuY3Q9IjAiPjxhOnNwY0JlZj48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNCZWY+PGE6c3BjQWZ0PjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0FmdD48YTp0YWJMc3Q+PGE6dGFiIHBvcz0iMzkzNzAwIiBhbGduPSJsIiAvPjwvYTp0YWJMc3Q+PGE6ZGVmUlByPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iQXJpYWwiIHBhbm9zZT0iMDIwQjA2MDQwMjAyMDIwMjAyMDQiIHBpdGNoRmFtaWx5PSIzNCIgY2hhcnNldD0iMCIgLz48L2E6ZGVmUlByPjwvYTpsdmw0cFByPjxhOmx2bDVwUHIgZWFMbkJyaz0iMCIgZm9udEFsZ249ImJhc2UiIGhhbmdpbmdQdW5jdD0iMCI+PGE6c3BjQmVmPjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0JlZj48YTpzcGNBZnQ+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQWZ0PjxhOnRhYkxzdD48YTp0YWIgcG9zPSIzOTM3MDAiIGFsZ249ImwiIC8+PC9hOnRhYkxzdD48YTpkZWZSUHI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSJBcmlhbCIgcGFub3NlPSIwMjBCMDYwNDAyMDIwMjAyMDIwNCIgcGl0Y2hGYW1pbHk9IjM0IiBjaGFyc2V0PSIwIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDVwUHI+PGE6bHZsNnBQciBlYUxuQnJrPSIwIiBmb250QWxnbj0iYmFzZSIgaGFuZ2luZ1B1bmN0PSIwIj48YTpzcGNCZWY+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQmVmPjxhOnNwY0FmdD48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNBZnQ+PGE6dGFiTHN0PjxhOnRhYiBwb3M9IjM5MzcwMCIgYWxnbj0ibCIgLz48L2E6dGFiTHN0PjxhOmRlZlJQcj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9IkFyaWFsIiBwYW5vc2U9IjAyMEIwNjA0MDIwMjAyMDIwMjA0IiBwaXRjaEZhbWlseT0iMzQiIGNoYXJzZXQ9IjAiIC8+PC9hOmRlZlJQcj48L2E6bHZsNnBQcj48YTpsdmw3cFByIGVhTG5Ccms9IjAiIGZvbnRBbGduPSJiYXNlIiBoYW5naW5nUHVuY3Q9IjAiPjxhOnNwY0JlZj48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNCZWY+PGE6c3BjQWZ0PjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0FmdD48YTp0YWJMc3Q+PGE6dGFiIHBvcz0iMzkzNzAwIiBhbGduPSJsIiAvPjwvYTp0YWJMc3Q+PGE6ZGVmUlByPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTpsYXRpbiB0eXBlZmFjZT0iQXJpYWwiIHBhbm9zZT0iMDIwQjA2MDQwMjAyMDIwMjAyMDQiIHBpdGNoRmFtaWx5PSIzNCIgY2hhcnNldD0iMCIgLz48L2E6ZGVmUlByPjwvYTpsdmw3cFByPjxhOmx2bDhwUHIgZWFMbkJyaz0iMCIgZm9udEFsZ249ImJhc2UiIGhhbmdpbmdQdW5jdD0iMCI+PGE6c3BjQmVmPjxhOnNwY1BjdCB2YWw9IjAiIC8+PC9hOnNwY0JlZj48YTpzcGNBZnQ+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQWZ0PjxhOnRhYkxzdD48YTp0YWIgcG9zPSIzOTM3MDAiIGFsZ249ImwiIC8+PC9hOnRhYkxzdD48YTpkZWZSUHI+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmxhdGluIHR5cGVmYWNlPSJBcmlhbCIgcGFub3NlPSIwMjBCMDYwNDAyMDIwMjAyMDIwNCIgcGl0Y2hGYW1pbHk9IjM0IiBjaGFyc2V0PSIwIiAvPjwvYTpkZWZSUHI+PC9hOmx2bDhwUHI+PGE6bHZsOXBQciBlYUxuQnJrPSIwIiBmb250QWxnbj0iYmFzZSIgaGFuZ2luZ1B1bmN0PSIwIj48YTpzcGNCZWY+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQmVmPjxhOnNwY0FmdD48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNBZnQ+PGE6dGFiTHN0PjxhOnRhYiBwb3M9IjM5MzcwMCIgYWxnbj0ibCIgLz48L2E6dGFiTHN0PjxhOmRlZlJQcj48YTpzb2xpZEZpbGw+PGE6c2NoZW1lQ2xyIHZhbD0idHgxIiAvPjwvYTpzb2xpZEZpbGw+PGE6bGF0aW4gdHlwZWZhY2U9IkFyaWFsIiBwYW5vc2U9IjAyMEIwNjA0MDIwMjAyMDIwMjA0IiBwaXRjaEZhbWlseT0iMzQiIGNoYXJzZXQ9IjAiIC8+PC9hOmRlZlJQcj48L2E6bHZsOXBQcj48L2E6bHN0U3R5bGU+PGE6cD48YTpwUHIgbWFyTD0iMCIgbWFyUj0iMCIgbHZsPSIwIiBpbmRlbnQ9IjAiIGFsZ249ImwiIGRlZlRhYlN6PSI5MTQ0MDAiIHJ0bD0iMCIgZWFMbkJyaz0iMCIgZm9udEFsZ249ImJhc2UiIGxhdGluTG5Ccms9IjAiIGhhbmdpbmdQdW5jdD0iMCI+PGE6bG5TcGM+PGE6c3BjUGN0IHZhbD0iMTAwMDAwIiAvPjwvYTpsblNwYz48YTpzcGNCZWY+PGE6c3BjUGN0IHZhbD0iMCIgLz48L2E6c3BjQmVmPjxhOnNwY0FmdD48YTpzcGNQY3QgdmFsPSIwIiAvPjwvYTpzcGNBZnQ+PGE6YnVDbHJUeCAvPjxhOmJ1U3pUeCAvPjxhOnRhYkxzdD48YTp0YWIgcG9zPSIzOTM3MDAiIGFsZ249ImwiIC8+PC9hOnRhYkxzdD48L2E6cFByPjxhOnI+PGE6clByIGt1bWltb2ppPSIwIiBsYW5nPSJ6aC1DTiIgYWx0TGFuZz0iZW4tVVMiIHN6PSIyMDAwIiBiPSIxIiBpPSIwIiB1PSJub25lIiBzdHJpa2U9Im5vU3RyaWtlIiBjYXA9Im5vbmUiIG5vcm1hbGl6ZUg9IjAiIGJhc2VsaW5lPSIwIiBkaXJ0eT0iMCI+PGE6bG4+PGE6bm9GaWxsIC8+PC9hOmxuPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTplZmZlY3RMc3QgLz48YTpsYXRpbiB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTplYSB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTpjcyB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIiBwYW5vc2U9IjAyMDIwNjAzMDUwNDA1MDIwMzA0IiBwaXRjaEZhbWlseT0iMTgiIGNoYXJzZXQ9IjAiIC8+PC9hOnJQcj48YTp0PuS6p+WTgTwvYTp0PjwvYTpyPjxhOnI+PGE6clByIGt1bWltb2ppPSIwIiBsYW5nPSJ6aC1DTiIgYWx0TGFuZz0iemgtQ04iIHN6PSIyMDAwIiBiPSIxIiBpPSIwIiB1PSJub25lIiBzdHJpa2U9Im5vU3RyaWtlIiBjYXA9Im5vbmUiIG5vcm1hbGl6ZUg9IjAiIGJhc2VsaW5lPSIwIiBkaXJ0eT0iMCI+PGE6bG4+PGE6bm9GaWxsIC8+PC9hOmxuPjxhOnNvbGlkRmlsbD48YTpzY2hlbWVDbHIgdmFsPSJ0eDEiIC8+PC9hOnNvbGlkRmlsbD48YTplZmZlY3RMc3QgLz48YTpsYXRpbiB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTplYSB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTpjcyB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIiBwYW5vc2U9IjAyMDIwNjAzMDUwNDA1MDIwMzA0IiBwaXRjaEZhbWlseT0iMTgiIGNoYXJzZXQ9IjAiIC8+PC9hOnJQcj48YTp0PuS6pOS7mDwvYTp0PjwvYTpyPjxhOnI+PGE6clByIGxhbmc9InpoLUNOIiBhbHRMYW5nPSJlbi1VUyIgc3o9IjIwMDAiIGI9IjEiIGRpcnR5PSIwIj48YTpsYXRpbiB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTplYSB0eXBlZmFjZT0i5a6L5L2TIiBwYW5vc2U9IjAyMDEwNjAwMDMwMTAxMDEwMTAxIiBwaXRjaEZhbWlseT0iMiIgY2hhcnNldD0iLTEyMiIgLz48YTpjcyB0eXBlZmFjZT0iVGltZXMgTmV3IFJvbWFuIiBwYW5vc2U9IjAyMDIwNjAzMDUwNDA1MDIwMzA0IiBwaXRjaEZhbWlseT0iMTgiIGNoYXJzZXQ9IjAiIC8+PC9hOnJQcj48YTp0Pua4heWNlTwvYTp0PjwvYTpyPjxhOmVuZFBhcmFSUHIga3VtaW1vamk9IjAiIGxhbmc9InpoLUNOIiBhbHRMYW5nPSJ6aC1DTiIgc3o9IjE4MDAiIGI9IjAiIGk9IjAiIHU9Im5vbmUiIHN0cmlrZT0ibm9TdHJpa2UiIGNhcD0ibm9uZSIgbm9ybWFsaXplSD0iMCIgYmFzZWxpbmU9IjAiIGRpcnR5PSIwIj48YTpsbj48YTpub0ZpbGwgLz48L2E6bG4+PGE6c29saWRGaWxsPjxhOnNjaGVtZUNsciB2YWw9InR4MSIgLz48L2E6c29saWRGaWxsPjxhOmVmZmVjdExzdCAvPjxhOmxhdGluIHR5cGVmYWNlPSJBcmlhbCIgcGFub3NlPSIwMjBCMDYwNDAyMDIwMjAyMDIwNCIgcGl0Y2hGYW1pbHk9IjM0IiBjaGFyc2V0PSIwIiAvPjwvYTplbmRQYXJhUlByPjwvYTpwPjwvcDp0eEJvZHk+</metadata>
+<text x="534.36" y="153.79" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" fill="#000000" font-weight="bold"><tspan fill="#000000" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" font-weight="bold">产品</tspan><tspan fill="#000000" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" font-weight="bold">交付</tspan><tspan fill="#000000" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" font-weight="bold">清单</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="graphic-frame" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-frame="138.45826772 165.46278215 1025.54173228 354.66708661" data-pptx-shape-name="表格 5" data-name="表格 5" data-pptx-import-source="pptx" data-pptx-replacement-status="unsupported-table-style">
+<rect x="138.46" y="165.46" width="78.37" height="29.56" fill="#768394"/>
+<rect x="216.82" y="165.46" width="331.38" height="29.56" fill="#768394"/>
+<rect x="548.21" y="165.46" width="283.96" height="29.56" fill="#768394"/>
+<rect x="832.17" y="165.46" width="78.92" height="29.56" fill="#768394"/>
+<rect x="911.09" y="165.46" width="78.92" height="29.56" fill="#768394"/>
+<rect x="990.02" y="165.46" width="173.98" height="29.56" fill="#768394"/>
+<rect x="138.46" y="195.02" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="195.02" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="195.02" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="195.02" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="195.02" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="195.02" width="173.98" height="29.56" fill="#C8CDD4"/>
+<rect x="138.46" y="224.57" width="78.37" height="29.56" fill="#E4E6EA"/>
+<rect x="216.82" y="224.57" width="331.38" height="29.56" fill="#E4E6EA"/>
+<rect x="548.21" y="224.57" width="283.96" height="29.56" fill="#E4E6EA"/>
+<rect x="832.17" y="224.57" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="911.09" y="224.57" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="990.02" y="224.57" width="173.98" height="29.56" fill="#E4E6EA"/>
+<rect x="138.46" y="254.13" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="254.13" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="254.13" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="254.13" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="254.13" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="254.13" width="173.98" height="29.56" fill="#C8CDD4"/>
+<rect x="138.46" y="283.69" width="78.37" height="29.56" fill="#E4E6EA"/>
+<rect x="216.82" y="283.69" width="331.38" height="29.56" fill="#E4E6EA"/>
+<rect x="548.21" y="283.69" width="283.96" height="29.56" fill="#E4E6EA"/>
+<rect x="832.17" y="283.69" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="911.09" y="283.69" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="990.02" y="283.69" width="173.98" height="29.56" fill="#E4E6EA"/>
+<rect x="138.46" y="313.24" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="313.24" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="313.24" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="313.24" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="313.24" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="313.24" width="173.98" height="29.56" fill="#C8CDD4"/>
+<rect x="138.46" y="342.8" width="78.37" height="29.56" fill="#E4E6EA"/>
+<rect x="216.82" y="342.8" width="331.38" height="29.56" fill="#E4E6EA"/>
+<rect x="548.21" y="342.8" width="283.96" height="29.56" fill="#E4E6EA"/>
+<rect x="832.17" y="342.8" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="911.09" y="342.8" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="990.02" y="342.8" width="173.98" height="29.56" fill="#E4E6EA"/>
+<rect x="138.46" y="372.35" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="372.35" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="372.35" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="372.35" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="372.35" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="372.35" width="173.98" height="29.56" fill="#C8CDD4"/>
+<rect x="138.46" y="401.91" width="78.37" height="29.56" fill="#E4E6EA"/>
+<rect x="216.82" y="401.91" width="331.38" height="29.56" fill="#E4E6EA"/>
+<rect x="548.21" y="401.91" width="283.96" height="29.56" fill="#E4E6EA"/>
+<rect x="832.17" y="401.91" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="911.09" y="401.91" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="990.02" y="401.91" width="173.98" height="29.56" fill="#E4E6EA"/>
+<rect x="138.46" y="431.46" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="431.46" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="431.46" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="431.46" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="431.46" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="431.46" width="173.98" height="29.56" fill="#C8CDD4"/>
+<rect x="138.46" y="461.02" width="78.37" height="29.56" fill="#E4E6EA"/>
+<rect x="216.82" y="461.02" width="331.38" height="29.56" fill="#E4E6EA"/>
+<rect x="548.21" y="461.02" width="283.96" height="29.56" fill="#E4E6EA"/>
+<rect x="832.17" y="461.02" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="911.09" y="461.02" width="78.92" height="29.56" fill="#E4E6EA"/>
+<rect x="990.02" y="461.02" width="173.98" height="29.56" fill="#E4E6EA"/>
+<rect x="138.46" y="490.57" width="78.37" height="29.56" fill="#C8CDD4"/>
+<rect x="216.82" y="490.57" width="331.38" height="29.56" fill="#C8CDD4"/>
+<rect x="548.21" y="490.57" width="283.96" height="29.56" fill="#C8CDD4"/>
+<rect x="832.17" y="490.57" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="911.09" y="490.57" width="78.92" height="29.56" fill="#C8CDD4"/>
+<rect x="990.02" y="490.57" width="173.98" height="29.56" fill="#C8CDD4"/>
+<text x="177.64" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">序号</tspan></text>
+<text x="382.52" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">名称</tspan></text>
+<text x="690.19" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">规格</tspan></text>
+<text x="871.63" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">单位</tspan></text>
+<text x="950.55" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">数量</tspan></text>
+<text x="1077.01" y="181.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF"><tspan fill="#FFFFFF" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">备注</tspan></text>
+<text x="177.64" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="382.52" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">机柜</tspan></text>
+<text x="690.19" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">非标定制</tspan></text>
+<text x="871.63" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">套</tspan></text>
+<text x="950.55" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">18U</tspan></text>
+<text x="177.64" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">2</tspan></text>
+<text x="382.52" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">KVM</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">切换器</tspan></text>
+<text x="690.19" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">HL-5908</tspan></text>
+<text x="871.63" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">台</tspan></text>
+<text x="950.55" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<text x="177.64" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">3</tspan></text>
+<text x="382.52" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">电源时序器</tspan></text>
+<text x="690.19" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">RS80S</tspan></text>
+<text x="871.63" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">台</tspan></text>
+<text x="950.55" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<text x="177.64" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">4</tspan></text>
+<text x="382.52" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">可编程直流电源</tspan></text>
+<text x="690.19" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">IT6722A</tspan></text>
+<text x="871.63" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">台</tspan></text>
+<text x="950.55" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">4</tspan></text>
+<text x="1077.01" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<text x="177.64" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">5</tspan></text>
+<text x="382.52" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">工控机</tspan></text>
+<text x="690.19" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">ACP-4010</tspan></text>
+<text x="871.63" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">套</tspan></text>
+<text x="950.55" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<text x="177.64" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">6</tspan></text>
+<text x="382.52" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1394</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线仿真卡</tspan></text>
+<text x="690.19" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">SY-PCI-1394-3-NODE</tspan></text>
+<text x="871.63" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">张</tspan></text>
+<text x="950.55" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">PCI</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线</tspan></text>
+<text x="177.64" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">7</tspan></text>
+<text x="382.52" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">CAN</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线仿真卡</tspan></text>
+<text x="690.19" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">PCIe-9140I</tspan></text>
+<text x="871.63" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">张</tspan></text>
+<text x="950.55" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">2</tspan></text>
+<text x="1077.01" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">PCIe</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线</tspan></text>
+<text x="177.64" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">8</tspan></text>
+<text x="382.52" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">串口卡</tspan></text>
+<text x="690.19" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">CP-118EL-A</tspan></text>
+<text x="871.63" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">张</tspan></text>
+<text x="950.55" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">2</tspan></text>
+<text x="1077.01" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">PCIe</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线</tspan></text>
+<text x="177.64" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">9</tspan></text>
+<text x="382.52" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">ARINC818</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">数据卡</tspan></text>
+<text x="690.19" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">FZ-030103</tspan></text>
+<text x="871.63" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">张</tspan></text>
+<text x="950.55" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">PCIe</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">总线</tspan></text>
+<text x="177.64" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">10</tspan></text>
+<text x="382.52" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">信号调理设备</tspan></text>
+<text x="690.19" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">非标定制</tspan></text>
+<text x="871.63" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">套</tspan></text>
+<text x="950.55" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">1</tspan></text>
+<text x="1077.01" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<text x="177.64" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">11</tspan></text>
+<text x="382.52" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">配套线缆</tspan></text>
+<text x="690.19" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">非标定制</tspan></text>
+<text x="871.63" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">套</tspan></text>
+<text x="950.55" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67">5</tspan></text>
+<text x="1077.01" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67">无</tspan></text>
+<line x1="138.46" y1="165.46" x2="216.82" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="165.46" x2="216.82" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="195.02" x2="216.82" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="138.46" y1="165.46" x2="138.46" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="165.46" x2="548.21" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="165.46" x2="548.21" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="195.02" x2="548.21" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="548.21" y1="165.46" x2="832.17" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="165.46" x2="832.17" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="195.02" x2="832.17" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="832.17" y1="165.46" x2="911.09" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="165.46" x2="911.09" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="195.02" x2="911.09" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="911.09" y1="165.46" x2="990.02" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="165.46" x2="990.02" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="195.02" x2="990.02" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="990.02" y1="165.46" x2="1164" y2="165.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="165.46" x2="1164" y2="195.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="195.02" x2="1164" y2="195.02" stroke-width="4" stroke="#FFFFFF"/>
+<line x1="216.82" y1="195.02" x2="216.82" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="224.57" x2="216.82" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="195.02" x2="138.46" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="195.02" x2="548.21" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="224.57" x2="548.21" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="195.02" x2="832.17" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="224.57" x2="832.17" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="195.02" x2="911.09" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="224.57" x2="911.09" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="195.02" x2="990.02" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="224.57" x2="990.02" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="195.02" x2="1164" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="224.57" x2="1164" y2="224.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="224.57" x2="216.82" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="254.13" x2="216.82" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="224.57" x2="138.46" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="224.57" x2="548.21" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="254.13" x2="548.21" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="224.57" x2="832.17" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="254.13" x2="832.17" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="224.57" x2="911.09" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="254.13" x2="911.09" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="224.57" x2="990.02" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="254.13" x2="990.02" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="224.57" x2="1164" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="254.13" x2="1164" y2="254.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="254.13" x2="216.82" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="283.69" x2="216.82" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="254.13" x2="138.46" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="254.13" x2="548.21" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="283.69" x2="548.21" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="254.13" x2="832.17" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="283.69" x2="832.17" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="254.13" x2="911.09" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="283.69" x2="911.09" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="254.13" x2="990.02" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="283.69" x2="990.02" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="254.13" x2="1164" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="283.69" x2="1164" y2="283.69" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="283.69" x2="216.82" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="313.24" x2="216.82" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="283.69" x2="138.46" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="283.69" x2="548.21" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="313.24" x2="548.21" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="283.69" x2="832.17" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="313.24" x2="832.17" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="283.69" x2="911.09" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="313.24" x2="911.09" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="283.69" x2="990.02" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="313.24" x2="990.02" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="283.69" x2="1164" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="313.24" x2="1164" y2="313.24" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="313.24" x2="216.82" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="342.8" x2="216.82" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="313.24" x2="138.46" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="313.24" x2="548.21" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="342.8" x2="548.21" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="313.24" x2="832.17" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="342.8" x2="832.17" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="313.24" x2="911.09" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="342.8" x2="911.09" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="313.24" x2="990.02" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="342.8" x2="990.02" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="313.24" x2="1164" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="342.8" x2="1164" y2="342.8" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="342.8" x2="216.82" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="372.35" x2="216.82" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="342.8" x2="138.46" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="342.8" x2="548.21" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="372.35" x2="548.21" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="342.8" x2="832.17" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="372.35" x2="832.17" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="342.8" x2="911.09" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="372.35" x2="911.09" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="342.8" x2="990.02" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="372.35" x2="990.02" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="342.8" x2="1164" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="372.35" x2="1164" y2="372.35" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="372.35" x2="216.82" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="401.91" x2="216.82" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="372.35" x2="138.46" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="372.35" x2="548.21" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="401.91" x2="548.21" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="372.35" x2="832.17" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="401.91" x2="832.17" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="372.35" x2="911.09" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="401.91" x2="911.09" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="372.35" x2="990.02" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="401.91" x2="990.02" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="372.35" x2="1164" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="401.91" x2="1164" y2="401.91" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="401.91" x2="216.82" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="431.46" x2="216.82" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="401.91" x2="138.46" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="401.91" x2="548.21" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="431.46" x2="548.21" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="401.91" x2="832.17" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="431.46" x2="832.17" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="401.91" x2="911.09" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="431.46" x2="911.09" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="401.91" x2="990.02" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="431.46" x2="990.02" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="401.91" x2="1164" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="431.46" x2="1164" y2="431.46" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="431.46" x2="216.82" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="461.02" x2="216.82" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="431.46" x2="138.46" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="431.46" x2="548.21" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="461.02" x2="548.21" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="431.46" x2="832.17" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="461.02" x2="832.17" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="431.46" x2="911.09" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="461.02" x2="911.09" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="431.46" x2="990.02" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="461.02" x2="990.02" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="431.46" x2="1164" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="461.02" x2="1164" y2="461.02" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="461.02" x2="216.82" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="490.57" x2="216.82" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="461.02" x2="138.46" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="461.02" x2="548.21" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="490.57" x2="548.21" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="461.02" x2="832.17" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="490.57" x2="832.17" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="461.02" x2="911.09" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="490.57" x2="911.09" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="461.02" x2="990.02" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="490.57" x2="990.02" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="461.02" x2="1164" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="490.57" x2="1164" y2="490.57" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="490.57" x2="216.82" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="520.13" x2="216.82" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="138.46" y1="490.57" x2="138.46" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="490.57" x2="548.21" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="216.82" y1="520.13" x2="548.21" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="490.57" x2="832.17" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="548.21" y1="520.13" x2="832.17" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="490.57" x2="911.09" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="832.17" y1="520.13" x2="911.09" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="490.57" x2="990.02" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="911.09" y1="520.13" x2="990.02" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="1164" y1="490.57" x2="1164" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+<line x1="990.02" y1="520.13" x2="1164" y2="520.13" stroke-width="1.33333" stroke="#FFFFFF"/>
+</g></svg>

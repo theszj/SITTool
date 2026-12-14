@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.2 构型管理</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">构型管理</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">构型管理实现飞控计算机软件构型的管理功能，</text><text x="146.03" y="223.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">包含三个能力与一键构型。</text><text x="146.03" y="252.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ ELF映射表管理：按飞控计算机CPU类型建立</text><text x="146.03" y="280.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">“CPU类型—ELF文件路径”的映射表；</text><text x="146.03" y="309.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ ELF文件扫描：配置CPU的ELF文件路径后，</text><text x="146.03" y="338.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">扫描该路径并枚举展示可用于构型操作的ELF文</text><text x="146.03" y="367.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">件清单；</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ ELF文件解析：对选用的ELF文件进行解析，</text><text x="146.03" y="424.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">提取全局变量信息，为后续变量监控与数据注入提</text><text x="146.03" y="453.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">供地址基准；</text><text x="146.03" y="482.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 一键构型：依据勾选CPU下的ELF文件清单，</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">按协议总表的构型命令格式组装命令帧，</text><text x="146.03" y="540.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">通过UDP下发至目标CPU；</text><text x="146.03" y="568.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 模块完成应答接收、合法性验证与执行反馈提</text><text x="146.03" y="597.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">取，验证飞控计算机中的ELF文件与本地选取的</text><text x="146.03" y="626.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">是否一致；</text><text x="146.03" y="655.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 比对结果反馈到界面更新对应CPU的构型状态</text><text x="146.03" y="684.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">颜色，形成“下发—比对—状态更新”的流程闭环。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 230.00 360.00 189.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="760.00 230.00 360.00 189.00" href="../images/sw_elfcfg_ui.png" x="760.00" y="230.00" width="360.00" height="189.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

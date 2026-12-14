@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">4.4.1 健康自检界面</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  健康自检界面</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 440.00 271.42" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 132.55 164.31 L 572.55 164.31 L 572.55 435.73 L 132.55 435.73 Z" fill="none" />
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">健康自检界面展示各类检测项的实时</text><text x="142.15" y="218.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">结果。</text><text x="142.15" y="247.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 检测项包括软件运行环境检查、板</text><text x="142.15" y="275.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">卡连通性检查与网络连通性检查；</text><text x="142.15" y="304.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 在检查项配置中取消对应检查项的</text><text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">勾选，即可取消该配置项的检查；</text><text x="142.15" y="362.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 检测结果展示内容包括检测操作的</text><text x="142.15" y="391.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">执行时间、检测项名称、检测判定结</text><text x="142.15" y="419.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">果（通过/失败）以及检测相关信</text><text x="142.15" y="448.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">息；</text><text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 可生成检测报告，把检测记录、检</text><text x="142.15" y="506.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">测日志及平台健康状态日志统一保存</text><text x="142.15" y="535.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">为日志报告文件。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="600.00 300.00 600.00 182.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="600.00 300.00 600.00 182.00" href="../images/sw_health_ui.png" x="600.00" y="300.00" width="600.00" height="182.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

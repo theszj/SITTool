@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-5" data-pptx-object="picture" data-pptx-frame="813.69 228.96 466.31 378.14" data-pptx-source-ref="slide:5">
+<svg data-pptx-object="picture" data-pptx-frame="813.69 228.96 466.31 378.14" x="813.69" y="228.96" width="466.31" height="378.14" viewBox="0 0 0.95926 1" preserveAspectRatio="none" overflow="hidden"><image href="../images/image19.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" /></svg>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.5.3 CAN</tspan><tspan>总线仿真卡</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">32</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">CAN</tspan><tspan fill="#000000" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif">总线仿真卡</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.22 724.66 533.16" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 136.43 169.22 L 861.09 169.22 L 861.09 702.37 L 136.43 702.37 Z" fill="none" />
+
+
+<text x="146.03" y="194.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>CAN</tspan><tspan>总线仿真卡选用致远电子的</tspan><tspan>PCIe-9140I</tspan><tspan>。技术指标如下：</tspan></text>
+<text x="146.03" y="218.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>PC</tspan><tspan>接口：</tspan><tspan>PCI Expressx1</tspan><tspan>规格接口，兼容</tspan><tspan>x8</tspan><tspan>、</tspan><tspan>x16</tspan><tspan>等</tspan><tspan>PCI Express</tspan><tspan x="146.03" dy="24">插槽；</tspan></text>
+<text x="146.03" y="266.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>供电方式：</tspan><tspan>PCI-E</tspan><tspan>接口供电</tspan><tspan>(+12V</tspan><tspan>，大于</tspan><tspan>300mA)</tspan><tspan>；</tspan></text>
+<text x="146.03" y="290.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>电气隔离：</tspan><tspan>DC 3500V</tspan><tspan>；</tspan></text>
+<text x="146.03" y="314.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>工作温度：</tspan><tspan>-40℃</tspan><tspan>～</tspan><tspan>+80℃</tspan><tspan>；</tspan></text>
+<text x="146.03" y="338.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>物理尺寸：主卡</tspan><tspan>117mm×120.02mm</tspan><tspan>（含金属挡板）；</tspan></text>
+<text x="146.03" y="362.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>CAN</tspan><tspan>通道采用电磁隔离、</tspan><tspan>DC/DC</tspan><tspan>电源隔离，隔离电压：</tspan><tspan>3500VDC</tspan><tspan x="146.03" dy="24">；</tspan></text>
+<text x="146.03" y="410.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>同时支持</tspan><tspan>CAN2.0A</tspan><tspan>和</tspan><tspan>CAN2.0B</tspan><tspan>协议，符合</tspan><tspan>ISO/DIS 11898-1/2</tspan><tspan>标</tspan><tspan x="146.03" dy="24">准；</tspan></text>
+<text x="146.03" y="458.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>安装位置：标准电脑</tspan><tspan>/</tspan><tspan>工控机机箱</tspan><tspan>PCI-E</tspan><tspan>接口；</tspan></text>
+<text x="146.03" y="482.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>CAN</tspan><tspan>接口</tspan><tspan>EMC</tspan><tspan>等级：接触放电</tspan><tspan>±6KV</tspan><tspan>，群脉冲</tspan><tspan>±2KV</tspan><tspan>；</tspan></text>
+<text x="146.03" y="506.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>最高帧流量：单通道可高达</tspan><tspan>14000</tspan><tspan>帧</tspan><tspan>/</tspan><tspan>秒（</tspan><tspan>1M</tspan><tspan>波特率、标准远程</tspan><tspan x="146.03" dy="24">帧）；</tspan></text>
+<text x="146.03" y="554.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>CAN</tspan><tspan>波特率：可编程任意设置，范围在</tspan><tspan>5Kbps</tspan><tspan>～</tspan><tspan>1Mbps</tspan><tspan>之间；</tspan></text>
+<text x="146.03" y="578.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>CAN</tspan><tspan>接口：</tspan><tspan>DB37</tspan><tspan>连接器（通过通信线缆转换成</tspan><tspan>4</tspan><tspan>个通道的</tspan><tspan>DB9</tspan><tspan>接口</tspan><tspan x="146.03" dy="24">），可配置的</tspan><tspan>120</tspan><tspan>欧姆终端电阻，符合</tspan><tspan>DeviceNet</tspan><tspan>和</tspan><tspan>CANopen</tspan><tspan>标准。</tspan></text>
+</g></svg>

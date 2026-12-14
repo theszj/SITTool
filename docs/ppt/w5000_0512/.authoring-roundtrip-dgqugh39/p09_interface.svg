@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-46" data-pptx-object="group" data-pptx-frame="70.33 163.38 1197.15 491.78" data-pptx-shape-id="46" data-pptx-shape-scope="slide" data-pptx-shape-name="组合 45" data-name="组合 45">
+<g id="shape-47" data-pptx-object="group" data-pptx-shape-id="47" data-pptx-shape-scope="slide"><rect x="70.33322835" y="215.74712925" width="1137.43159286" height="439.41958991" fill="#000000" /></g>
+<g id="shape-48" data-pptx-object="shape" data-pptx-frame="114.72 226.91 1093.05 213.26" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="48" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 47" data-name="文本框 47">
+<path d="M 114.72 226.91 L 1207.76 226.91 L 1207.76 440.17 L 114.72 440.17 Z" fill="none" data-pptx-part="geometry" />
+
+
+
+<text x="124.32" y="252.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 被测对象为4台飞控计算机——FCC1、FCC2、FCC3和BFCC，每台各使用4路RS422、5路<tspan x="124.32" dy="28.80">离散量和4路以太网；</tspan><tspan x="124.32" dy="28.80">◆ 四台合计需16路RS422、20路离散量、16路以太网；</tspan><tspan x="124.32" dy="28.80">◆ 本设备配置：16路串口、32路离散量、24口千兆加2个光口，通道数量均有余量；</tspan><tspan x="124.32" dy="28.80">◆ 每台飞控计算机使用5路离散量：GSE（地面支持）、DIF_RESET（复位）、DIF_ATT</tspan><tspan x="124.32" dy="28.80">（停止）、DIF_FAIL_RESET（故障复位）、DIF_FLASH_WR_EN（固化写使能）；</tspan><tspan x="124.32" dy="28.80">◆ 5路均为地开信号，不需要外接电源，通过离散量板卡软件控制开关通断即可实现地开动</tspan><tspan x="124.32" dy="28.80">作；</tspan><tspan x="124.32" dy="28.80">◆ 设备与飞控计算机之间通过以太网UDP通信完成指令下发与数据交互。</tspan></text></g>
+<g id="shape-49" data-pptx-object="shape" data-pptx-frame="94.07 163.38 1173.41 52.43" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="49" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 48" data-name="文本框 48">
+<path d="M 94.07 163.38 L 1267.48 163.38 L 1267.48 215.82 L 94.07 215.82 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="103.67" y="188.58" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="24" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan>接口数量配置</tspan></text>
+</g>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">2 技术要求</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g></svg>

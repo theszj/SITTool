@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.1 指令下发模块与协议总表</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">指令下发模块</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 1050.00 474.99" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 132.55 164.31 L 1182.55 164.31 L 1182.55 639.30 L 132.55 639.30 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">指令下发模块实现将构型、固化、脚本等操作以指令形式通过UDP网络通信下发，</text><text x="142.15" y="218.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">支持与至多四台飞控计算机（三台FCC与一台BFCC）交互。</text><text x="142.15" y="247.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">指令下发以“请求—应答”的方式完成一个指令循环：发送前模块按协议总表组装命令</text><text x="142.15" y="275.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">帧，并完成应答的接收、应答合法性验证与执行反馈提取。</text><text x="142.15" y="304.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 帧结构：帧头0x33AA（发送）/0x44AA（回复）；当前包长度；命令类型；</text><text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">目标CPU号；当前包号；总包数；目标地址；负载；校验位；帧尾0x55AA；</text><text x="142.15" y="362.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 命令类型共11种：0x01运行、0x02停止、0x03复位、0x04复位-停止、0x05读取内存、</text><text x="142.15" y="391.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">0x06写入内存、0x07延时、0x08构型、0x09固化、0x10地址查询、0x11空间信息；</text><text x="142.15" y="419.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 目标CPU号0x00～0x07，从FCC1的CPU1一直到BFCC的CPU2，共8个；</text><text x="142.15" y="448.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 负载格式——读取内存：M&lt;elfName&gt;,&lt;地址&gt;,&lt;大小&gt;；写入内存：</text><text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">M&lt;地址&gt;,&lt;大小&gt;,&lt;写入数据&gt;；构型命令：ElfStruct:file1.elf,file2.elf…；</text><text x="142.15" y="506.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 校验位按负载异或计算，组帧采用大端序。</text></g></svg>

@@ -1,0 +1,90 @@
+{
+  "schema": "vector_asset_inventory.v2",
+  "svg_dir": "authoring-svg-flat",
+  "icons_dir": "icons",
+  "icon_namespace": "imported",
+  "asset_role": "decoration",
+  "rewritten_dir": null,
+  "reuse_inventory": null,
+  "min_drawables": 2,
+  "min_bytes": 512,
+  "min_decoration_bytes": 512,
+  "extracted_count": 4,
+  "reused_count": 0,
+  "asset_count": 4,
+  "stale_removed": [],
+  "assets": [
+    {
+      "svg": "slide_84.svg",
+      "id": "imported/flat_slide_84_ill01",
+      "icon": "imported/flat_slide_84_ill01",
+      "asset": "imported/flat_slide_84_ill01.svg",
+      "source": "extracted",
+      "role": "decoration",
+      "source_sha256": "6d3086d6ae701ddf2426e04723484b69e59c57bcf93f76668071e08b44924764",
+      "asset_sha256": "6d3086d6ae701ddf2426e04723484b69e59c57bcf93f76668071e08b44924764",
+      "drawable_count": 72,
+      "byte_count": 5472,
+      "source_refs": [],
+      "dependencies": [],
+      "external_hrefs_rewritten": 0,
+      "elements": {
+        "rect": 72
+      }
+    },
+    {
+      "svg": "slide_84.svg",
+      "id": "imported/flat_slide_84_ill02",
+      "icon": "imported/flat_slide_84_ill02",
+      "asset": "imported/flat_slide_84_ill02.svg",
+      "source": "extracted",
+      "role": "decoration",
+      "source_sha256": "8adeb56fa25f3b0b9c9e36df2cec6190345ad3a19cf652d1fd490ca4ff78b521",
+      "asset_sha256": "8adeb56fa25f3b0b9c9e36df2cec6190345ad3a19cf652d1fd490ca4ff78b521",
+      "drawable_count": 162,
+      "byte_count": 12883,
+      "source_refs": [],
+      "dependencies": [],
+      "external_hrefs_rewritten": 0,
+      "elements": {
+        "line": 162
+      }
+    },
+    {
+      "svg": "slide_85.svg",
+      "id": "imported/flat_slide_85_ill01",
+      "icon": "imported/flat_slide_85_ill01",
+      "asset": "imported/flat_slide_85_ill01.svg",
+      "source": "extracted",
+      "role": "decoration",
+      "source_sha256": "531f9438d6eb04e7e7c247cbc80e48dd538e32b33137095911f8e392f456f4ce",
+      "asset_sha256": "531f9438d6eb04e7e7c247cbc80e48dd538e32b33137095911f8e392f456f4ce",
+      "drawable_count": 108,
+      "byte_count": 7953,
+      "source_refs": [],
+      "dependencies": [],
+      "external_hrefs_rewritten": 0,
+      "elements": {
+        "rect": 108
+      }
+    },
+    {
+      "svg": "slide_85.svg",
+      "id": "imported/flat_slide_85_ill02",
+      "icon": "imported/flat_slide_85_ill02",
+      "asset": "imported/flat_slide_85_ill02.svg",
+      "source": "extracted",
+      "role": "decoration",
+      "source_sha256": "8276a84f87271f606d912b7e8e9f3dfcf5747dd9df2b129a8436e48eae4eda85",
+      "asset_sha256": "8276a84f87271f606d912b7e8e9f3dfcf5747dd9df2b129a8436e48eae4eda85",
+      "drawable_count": 247,
+      "byte_count": 19301,
+      "source_refs": [],
+      "dependencies": [],
+      "external_hrefs_rewritten": 0,
+      "elements": {
+        "line": 247
+      }
+    }
+  ]
+}

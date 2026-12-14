@@ -1,0 +1,28 @@
+{
+  "schema": "ppt-master.source_to_md.profile.v1",
+  "converter": "ppt_to_md.py",
+  "conversion_type": "pptx",
+  "source": {
+    "path": "F:/Project/VS_Project/SITTool/docs/ppt/w5000_0512/exports/w5000_0512_20260920_114612.pptx",
+    "name": "w5000_0512_20260920_114612.pptx",
+    "suffix": ".pptx",
+    "kind": "file",
+    "exists": true,
+    "size_bytes": 1575062
+  },
+  "outputs": {
+    "markdown": "readback.md",
+    "asset_dir": "readback_files",
+    "image_manifest": "readback_files/image_manifest.json",
+    "image_count": 26
+  },
+  "markdown": {
+    "line_count": 1532,
+    "char_count": 25148,
+    "heading_count": 91,
+    "table_count": 1,
+    "image_ref_count": 26,
+    "link_count": 0
+  },
+  "warnings": []
+}

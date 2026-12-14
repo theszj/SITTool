@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="layout-shape-6" data-pptx-object="picture" data-pptx-frame="0 0 1280 720" data-pptx-source-ref="layout:6">
+<image data-pptx-object="picture" data-pptx-frame="0 0 1280 720" href="../images/image2.jpeg" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" />
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="70.33 316.72 1139.17 85.65" data-ph-type="subTitle" data-pptx-placeholder-index="1" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 70.33 316.72 L 1209.5 316.72 L 1209.5 402.37 L 70.33 402.37 Z" fill="none" data-ph-type="subTitle" data-pptx-placeholder-index="1" data-pptx-part="geometry" />
+
+
+<text x="639.92" y="392.47" text-anchor="middle" xml:space="preserve" font-size="74" fill="#E76D51" font-weight="bold">方案评审</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="70.33 187.52 1139.17 112.61" data-ph-type="ctrTitle" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 70.33 187.52 L 1209.5 187.52 L 1209.5 300.13 L 70.33 300.13 Z" fill="none" data-ph-type="ctrTitle" data-pptx-part="geometry" />
+
+
+<text x="639.92" y="269.42" text-anchor="middle" xml:space="preserve" font-size="64" fill="#75B9F7">滑行避撞感知设备测试验证设备</text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="70.33 543.81 1139.17 31.1" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 70.33 543.81 L 1209.5 543.81 L 1209.5 574.91 L 70.33 574.91 Z" fill="none" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="639.92" y="575.81" text-anchor="middle" xml:space="preserve" font-size="32" fill="#000000"><tspan>2024</tspan><tspan>年</tspan><tspan>7</tspan><tspan>月</tspan></text>
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="54.2 24.8 395.2 112.6" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 54.2 24.8 L 449.4 24.8 L 449.4 137.4 L 54.2 137.4 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="251.8" y="91.77" text-anchor="middle" xml:space="preserve" font-family="&quot;思源宋体 CN Medium&quot;, Arial, sans-serif" font-size="26.67" fill="#768394">成都蒲莱科技有限公司</text>
+</g>
+<g id="shape-14" data-pptx-object="picture" data-pptx-frame="16.87 24.8 102.6 102.6" data-pptx-source-ref="slide:14">
+<image data-pptx-object="picture" data-pptx-frame="16.87 24.8 102.6 102.6" href="../images/image1.png" x="16.87" y="24.8" width="102.6" height="102.6" preserveAspectRatio="none" />
+</g>
+<g id="shape-15" data-pptx-object="shape" data-pptx-frame="70.47 238.68 1139.13 194.8" data-pptx-prst="rect" data-pptx-source-ref="slide:15" data-pptx-semantic-object="shape">
+<path d="M 70.47 238.68 L 1209.6 238.68 L 1209.6 433.48 L 70.47 433.48 Z" fill="none" data-pptx-part="geometry" />
+
+
+</g></svg>

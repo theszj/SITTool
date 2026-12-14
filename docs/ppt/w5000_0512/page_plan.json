@@ -1,0 +1,185 @@
+{
+ "schema": "ppt-master.roundtrip-page-plan.v1",
+ "pages": [
+  {
+   "source_slide": 1,
+   "svg": "slide_01.svg"
+  },
+  {
+   "source_slide": 2,
+   "svg": "slide_02.svg"
+  },
+  {
+   "source_slide": 3,
+   "svg": "slide_03.svg"
+  },
+  {
+   "source_slide": 4,
+   "svg": "p04_overview.svg"
+  },
+  {
+   "source_slide": 4,
+   "svg": "p05_object.svg"
+  },
+  {
+   "source_slide": 5,
+   "svg": "slide_05.svg"
+  },
+  {
+   "source_slide": 6,
+   "svg": "p07_tech_hw.svg"
+  },
+  {
+   "source_slide": 7,
+   "svg": "p08_tech_sw.svg"
+  },
+  {
+   "source_slide": 8,
+   "svg": "p09_interface.svg"
+  },
+  {
+   "source_slide": 16,
+   "svg": "slide_16.svg"
+  },
+  {
+   "source_slide": 17,
+   "svg": "p11_hw_compose.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p12_pc.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p13_dio.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p14_serial.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p15_switch.svg"
+  },
+  {
+   "source_slide": 21,
+   "svg": "p16_console.svg"
+  },
+  {
+   "source_slide": 21,
+   "svg": "p17_cable.svg"
+  },
+  {
+   "source_slide": 57,
+   "svg": "slide_57.svg"
+  },
+  {
+   "source_slide": 58,
+   "svg": "p19_sw_frame.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p20_user.svg"
+  },
+  {
+   "source_slide": 21,
+   "svg": "p21_userui.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p22_sync.svg"
+  },
+  {
+   "source_slide": 19,
+   "svg": "p23_protocol.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p24_config.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p25_solidify.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p26_runctrl.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p27_var.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p28_plot.svg"
+  },
+  {
+   "source_slide": 21,
+   "svg": "p29_state.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p30_card.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p31_comm.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p32_dio_ctrl.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p33_health.svg"
+  },
+  {
+   "source_slide": 21,
+   "svg": "p34_healthui.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p35_elf.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p36_xml.svg"
+  },
+  {
+   "source_slide": 27,
+   "svg": "p37_log.svg"
+  },
+  {
+   "source_slide": 83,
+   "svg": "slide_83.svg"
+  },
+  {
+   "source_slide": 19,
+   "svg": "p39_devlist.svg"
+  },
+  {
+   "source_slide": 85,
+   "svg": "p40_doclist.svg"
+  },
+  {
+   "source_slide": 86,
+   "svg": "slide_86.svg"
+  },
+  {
+   "source_slide": 87,
+   "svg": "p42_quality.svg"
+  },
+  {
+   "source_slide": 87,
+   "svg": "p43_risk.svg"
+  },
+  {
+   "source_slide": 87,
+   "svg": "p44_pending.svg"
+  },
+  {
+   "source_slide": 88,
+   "svg": "slide_88.svg"
+  }
+ ]
+}

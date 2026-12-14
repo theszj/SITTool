@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.9 </tspan><tspan>嵌入式串口解析模块</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">80</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="52.58 120.35 526.81 197.51" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 52.58 120.35 L 579.4 120.35 L 579.4 317.86 L 52.58 317.86 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="110.18" y="143.28" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="21.33" fill="#36A9AC" data-pptx-text-model="lines" data-paragraph-line-height="32"><tspan><tspan>Ø   </tspan><tspan fill="#000000">嵌入式串口解析模块运行于</tspan><tspan fill="#000000">CPAC</tspan><tspan fill="#000000">中的</tspan><tspan fill="#000000">FMQL45S</tspan><tspan fill="#000000">芯</tspan></tspan><tspan fill="#000000" data-paragraph-line-break="1">片中，该模块接收测试验证设备指令（电源测试、雷</tspan><tspan fill="#000000" data-paragraph-line-break="1">达测试等）。解析接收的指令后，根据指令执行相关</tspan><tspan fill="#000000" data-paragraph-line-break="1">测试方法。执行方法后封装测试结果回传至测试验证</tspan><tspan fill="#000000" data-paragraph-line-break="1">设备。</tspan></text>
+</g>
+<g id="shape-12" data-pptx-object="picture" data-pptx-frame="397.61 246.77 756.54 370.85" data-pptx-source-ref="slide:12">
+<image data-pptx-object="picture" data-pptx-frame="397.61 246.77 756.54 370.85" href="../images/image60.emf" x="397.61" y="246.77" width="756.54" height="370.85" preserveAspectRatio="none" />
+</g></svg>

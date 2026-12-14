@@ -1,0 +1,1554 @@
+==============================================================================
+### slide_01.svg  bytes=3222
+  <g shape-5> kind=shape frame=70.33 316.72 1139.17 85.65
+  <g shape-4> kind=shape frame=70.33 187.52 1139.17 112.61
+  <g shape-6> kind=shape frame=70.33 543.81 1139.17 31.1
+  <g shape-13> kind=shape frame=54.2 24.8 395.2 112.6
+  <g shape-14> kind=picture frame=16.87 24.8 102.6 102.6
+  <g shape-15> kind=shape frame=70.47 238.68 1139.13 194.8
+     IMG ../images/image2.jpeg  @0,0 1280x720
+     IMG ../images/image1.png  @16.87,24.8 102.6x102.6
+     TXT[shape-5] 方案评审
+     TXT[shape-4] 滑行避撞感知设备测试验证设备
+     TXT[shape-6] 2024年7月
+     TXT[shape-13] 成都蒲莱科技有限公司
+==============================================================================
+### slide_02.svg  bytes=9876
+  <g shape-3> kind=group frame=54.61 213.45 341.31 307.24
+  <g shape-34> kind=shape frame=54.61 213.45 341.31 307.24
+  <g shape-35> kind=shape frame=139.28 302.87 132.52 132.62
+  <g shape-20> kind=shape frame=427.47 456.64 355.9 64.07
+  <g shape-13> kind=shape frame=846.69 85.47 74.78 96.93
+  <g shape-14> kind=shape frame=992.01 103.25 145.67 45.8
+  <g shape-15> kind=shape frame=830.51 171.89 113.39 3.78
+  <g shape-18> kind=shape frame=846.69 566.74 74.78 96.93
+  <g shape-19> kind=shape frame=992.01 584.53 145.67 45.8
+  <g shape-21> kind=shape frame=830.51 653.17 113.39 3.78
+  <g shape-50> kind=shape frame=457.92 85.47 74.78 96.93
+  <g shape-53> kind=shape frame=603.24 103.25 145.67 45.8
+  <g shape-54> kind=shape frame=441.73 171.89 113.39 3.78
+  <g shape-55> kind=shape frame=457.92 304.34 74.78 96.93
+  <g shape-56> kind=shape frame=603.24 322.13 145.67 45.8
+  <g shape-57> kind=shape frame=441.73 390.77 113.39 3.78
+  <g shape-59> kind=shape frame=457.92 556.23 74.78 96.93
+  <g shape-60> kind=shape frame=603.24 574.02 145.67 45.8
+  <g shape-61> kind=shape frame=441.73 642.65 113.39 3.78
+  <g shape-63> kind=shape frame=830.51 351.42 355.9 64.07
+  <g shape-70> kind=shape frame=846.69 302.5 74.78 96.93
+  <g shape-71> kind=shape frame=992.01 320.29 145.67 45.8
+  <g shape-72> kind=shape frame=830.51 388.92 113.39 3.78
+     TXT[shape-35] 目录
+     TXT[shape-13] 04
+     TXT[shape-14] 软件设计
+     TXT[shape-18] 06
+     TXT[shape-19] 质保及售后
+     TXT[shape-50] 01
+     TXT[shape-53] 项目概述
+     TXT[shape-55] 02
+     TXT[shape-56] 技术要求
+     TXT[shape-59] 03
+     TXT[shape-60] 硬件设计
+     TXT[shape-70] 05
+     TXT[shape-71] 产品交付
+==============================================================================
+### slide_03.svg  bytes=2076
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 项目概述
+     TXT[shape-17] 01
+==============================================================================
+### slide_04.svg  bytes=3159
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=109.34 123.44 1061.15 148.35
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 1 项目概述
+     TXT[shape-4] 4
+     TXT[shape-20] u  滑行避撞感知设备测试验证设备在滑行避撞感知设备生产过程中和进行环境实验性测试时，对滑行避撞感知设备施加激励，并接收滑行避撞感知设备输出数据，实时监控滑行避撞感知设备的工作状态，测试滑行避撞感知设备是否满足功能及技术指标要求。
+==============================================================================
+### slide_05.svg  bytes=2076
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 技术要求
+     TXT[shape-17] 02
+==============================================================================
+### slide_06.svg  bytes=6823
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 513.45
+  <g shape-47> kind=shape frame=70.33 218.05 1137.43 458.78
+  <g shape-48> kind=shape frame=114.72 229.71 1093.05 358.67
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 54.74
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 1.测试功能
+     TXT[shape-48] ●  支持对 2 台产品的试验测试；
+     TXT[shape-48] ●  支持测试结果的显示；
+     TXT[shape-48] ●  具备电源拉偏测试及过压过流保护功能；
+     TXT[shape-48] ●  被测整机在测试设备中要能够拔插稳定，防止拔插过程中损坏连接器；
+     TXT[shape-48] ●  提供被测CPAE的LRU单元CPAC共2台的2路28V电源输入功能，功耗不小于160W；
+     TXT[shape-48] ●  提供被测CPAE的LRU单元CPAA共2台2路12V电源输入功能，功耗不小于60W；
+     TXT[shape-48] ●  提供被测CPAE的LRU单元CPAC共2台的16路12V地/开离散输出接口调试验证功能；
+     TXT[shape-48] ●  提供被测CPAE的LRU单元CPAC共2台的2 路1394B总线、6路CAN总线、2路ARINC818、6路RS422总线接口调试验证功能；
+     TXT[shape-48] ●  提供被测CPAE的LRU单元CPAA共2台的6路CAN总线接口调试验证功能。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 6
+==============================================================================
+### slide_07.svg  bytes=4490
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 271.42
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.通用需求 ●  测试环境中电压有效值超过30V的可触及部件有防电击措施；●  测试设备预留专用以太网接口，用于实现测试设备联网控制；●  测试设备按照统一要求实现以太网控制、管理、通信等相关功能；●  测试设备支持上传日志、测试报告等数据。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 7
+==============================================================================
+### slide_08.svg  bytes=4424
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 213.26
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.1 机柜 ●  柜机柜所有面板统一选用冷轧钢，采用黑色亚光喷漆（色号RAL9005）；●  18U标准机柜配置两侧插入式可拆卸门板，配置可旋转后门板，不配置前门板；●  机柜内部重要信号应设计测试点，并使用字符标识，同时具有良好的可达性。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 8
+==============================================================================
+### slide_09.svg  bytes=4290
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 155.1
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.2 工控机●  平台工控机提供PCI、PCIe总线接口；●  平台工控机提供备份扩展插槽用于设备升级。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 9
+==============================================================================
+### slide_10.svg  bytes=4130
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 67.86
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.3 接口卡●  平台采用的接口卡控制总线类型应与控制主机兼容
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 10
+==============================================================================
+### slide_11.svg  bytes=4392
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 184.18
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.4 显控部件●  平台显控部件应选择KVM切换器；●  KVM切换器整体无棱角，材质与颜色宜与设备机柜保持一致；●  KVM切换器无外露线缆。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 11
+==============================================================================
+### slide_12.svg  bytes=5092
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 271.42
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.5 配电配线部件
+     TXT[shape-48] ●  平台使用220V、50Hz市电工作；
+     TXT[shape-48] ●  平台交流电源控制盒具有应急快速下电、过流、漏电保护、过欠压保护功能，应能显示交流电压和电流；
+     TXT[shape-48] ●  被测件供电应使用程控电源，电压范围按项目需求执行，程控电源后部通信接口应统一配置串口或网口接口，程控电源与被测件之间应依据课题需求设计各汇流条断路器，程控电源应具有过流保护功能，程控电源应支持当前输出电压电流值采集和显示；
+     TXT[shape-48] ●  平台支持一键上下电；
+     TXT[shape-48] ●  平台内部开关部件布局应避免误触碰。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 12
+==============================================================================
+### slide_13.svg  bytes=5817
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 416.83
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 52.43
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.6 线缆及连接器
+     TXT[shape-48] ●  平台GJB599 I系列连接器最大键位位于顶部中心；
+     TXT[shape-48] ●  平台及电缆GJB599 I系列连接器插针不带电，以防意外短路；
+     TXT[shape-48] ●  平台电缆均应使用军绿色网套进行包裹，间隔0.5米进行绑扎；电缆屏蔽网应与尾附件良好接触；电缆长度应与对应试验大纲保持一致；
+     TXT[shape-48] ●  各类线缆线选型要求如下：电源和低速信号电缆，AR-200系列高温导线或其它同类产品，光纤线缆或其它同类产品；
+     TXT[shape-48] ●  平台内部线缆应沿机柜内机架的边沿绑扎；电缆在机柜中捆扎后，应平直、捆扎整齐，不得有电缆缠绕、打结等现象；电缆弯曲处的处理：在电缆走线中间，其弯曲半径应不小于电缆直径的2倍；在接插件的出线处，其弯曲半径应不小于电缆直径的5倍；电缆弯曲时，需在电缆弯曲前捆扎；线扣不能绑扎在弯曲的区域内，以免产生应力，而损伤电缆芯线；
+     TXT[shape-48] ●  不同类型的电缆（如信号线、电源线、地线等），在机柜中分开走线、绑扎，不得混扎；当距离较近时，采取十字交叉布线。当平行走线时，信号线与电源线的间距不小于30mm。电源线不得绑扎在运动部件的导轨上。间距小于100mm、同一类型、同一方向的电缆捆扎成线缆束，线束上设置标识。
+     TXT[shape-49] u  硬件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 13
+==============================================================================
+### slide_14.svg  bytes=4503
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=114.72 226.91 1093.05 358.67
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 38.77
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 1.通用技术要求 ●  测试平台软件使用Win7操作系统；●  测试平台软件的软件和测试均使用XML格式文件进行配置；●  测试平台软件的开发和运行在离线环境下进行；●  测试平台软件支持基于脚本的自动测试。
+     TXT[shape-49] u  软件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 14
+==============================================================================
+### slide_15.svg  bytes=5356
+  <g shape-46> kind=group frame=70.33 163.38 1197.15 491.78
+  <g shape-47> kind=shape frame=70.33 215.75 1137.43 439.42
+  <g shape-48> kind=shape frame=99.42 226.91 1122.24 416.83
+  <g shape-49> kind=shape frame=94.07 163.38 1173.41 38.77
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-48] 2.软件功能需求
+     TXT[shape-48] ●  ICD管理功能：用于供操作人员进行ICD数据导入，ICD配置等操作；
+     TXT[shape-48] ●  平台构型管理：用于供操作人员进行切换、查看构型状态；
+     TXT[shape-48] ●  测试运行控制：用于供操作人员进行测试过程控制，测试数据查看及导入导出，测试报告生成等操作；
+     TXT[shape-48] ●  数据监控：用于供操作人员查看指定的测试数据在测试过程中的变化情况；
+     TXT[shape-48] ●  平台健康管理（含硬件资源信息）：用于供测试人员查看系统健康状态，并执行系统自检操作；
+     TXT[shape-48] ●  日志查看功能：用于供操作人员查看测试和运行日志，并进行日志筛选，导入导出等操作；
+     TXT[shape-48] ●  用户管理功能：提供基于角色的权限管理功能。
+     TXT[shape-49] u  软件技术要求
+     TXT[shape-2] 2 技术要求
+     TXT[shape-4] 15
+==============================================================================
+### slide_16.svg  bytes=2076
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 硬件设计
+     TXT[shape-17] 03
+==============================================================================
+### slide_17.svg  bytes=6216
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=127 125.15 988.9 51.57
+  <g shape-5> kind=shape frame=366.72 135 1240.35 4.8
+  <g shape-7> kind=shape frame=127 200.87 1734.7 5.32
+  <g shape-8> kind=shape frame=199 117 1635.76 4.81
+  <g shape-11> kind=shape frame=187.22 106.22 1629.71 4.8
+  <g shape-13> kind=shape frame=126.39 182.79 274.8 271.42
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.1 硬件组成及原理
+     TXT[shape-4] 17
+     TXT[shape-20] u  硬件组成及原理
+     TXT[shape-13] 滑行避撞感知设备测试验证设备组成主要包括：
+     TXT[shape-13] u  机柜
+     TXT[shape-13] u  电源时序器
+     TXT[shape-13] u  可编程直流电源
+     TXT[shape-13] u  KVM切换器
+     TXT[shape-13] u  信号激励及控制设备
+     TXT[shape-13] u  信号调理设备
+     TXT[shape-13] u  配套电缆
+==============================================================================
+### slide_18.svg  bytes=5684
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=134.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=134.43 165.53 400.65 271.42
+  <g shape-7> kind=shape frame=780 220.43 1955.87 4.8
+  <g shape-6> kind=shape frame=696.67 125.5 866.3 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2 机柜布局
+     TXT[shape-4] 18
+     TXT[shape-20] u  机柜布局
+     TXT[shape-3] 滑行避撞感知设备测试验证设备主要机柜布局从上至下分别为：
+     TXT[shape-3] u  铭牌标识板
+     TXT[shape-3] u  KVM切换器
+     TXT[shape-3] u  电源时序器
+     TXT[shape-3] u  可编程直流电源
+     TXT[shape-3] u  信号激励及控制设备
+     TXT[shape-3] u  信号调理设备
+     TXT[shape-3] u  盲板
+==============================================================================
+### slide_19.svg  bytes=5456
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=132.55 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=132.55 164.31 499.69 474.99
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.1 机柜
+     TXT[shape-4] 19
+     TXT[shape-20] u  机柜
+     TXT[shape-3] 机柜选用定制18U机柜。机柜采用优质冷轧钢制造，具有较强的承重能力和耐用性。机柜机身由后面板、左右侧面板、顶盖板和底盖板组成，外部由机柜把手、线缆挂钩等部分组成。
+     TXT[shape-3] 机柜主要性能指标为：
+     TXT[shape-3] u  尺寸：600mm*800mm*1100mm；
+     TXT[shape-3] u  容量：18U；
+     TXT[shape-3] u  单开无通风孔钣金后门；
+     TXT[shape-3] u  无锐边方孔条4根，2.0mm耐指纹镀铝锌板；
+     TXT[shape-3] u  2个可刹车万向后脚轮：可360°旋转；2个可刹车定向轮；
+     TXT[shape-3] u  颜色：黑色喷塑（色号RAL9005）；
+     TXT[shape-3] u  散热通风处设计有空气过滤装置，安装位置宜便于清洗和更换；
+     TXT[shape-3] u  侧门安装4个线缆挂钩。
+==============================================================================
+### slide_20.svg  bytes=3744
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=132.55 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=132.55 164.31 499.69 38.78
+  <g shape-5> kind=picture frame=197.03 254.5 905.64 301.19
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image7.png  @197.03,254.5 905.64x301.19
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.1.1 机柜标识丝印
+     TXT[shape-4] 20
+     TXT[shape-20] u  铭牌标识丝印
+     TXT[shape-3] 设备正面顶部使用2U面板进行丝印。
+==============================================================================
+### slide_21.svg  bytes=4205
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=132.55 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=132.55 164.31 344.54 271.42
+  <g shape-6> kind=picture frame=530.64 135.97 590.82 519.19
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image8.png  @530.64,135.97 590.82x519.19
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.1.1 机柜标识丝印
+     TXT[shape-4] 21
+     TXT[shape-20] u  机柜标识区、机柜标签区丝印
+     TXT[shape-3] 机柜标识区在机柜两侧顶部对单位信息进行标识，内容为集团司徽、航空工业计算所和验证技术研究室字符。
+     TXT[shape-3] 机柜标签区在机柜侧面中部进行标识，该区域内的标签为白底黑字单面粘贴，包括计量标签、平台铭牌、资产标签、密级标签和协作设备标签。
+==============================================================================
+### slide_22.svg  bytes=4412
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=132.55 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=132.55 164.31 344.54 184.18
+  <g shape-5> kind=picture frame=613.07 164.31 596.43 466.95
+  <g shape-7> kind=picture frame=143.7 364.74 285.39 266.52
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image9.png  @613.07,164.31 596.43x466.95
+     IMG ../images/image10.png  @143.7,364.74 285.39x266.52
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.1.2 线缆挂钩
+     TXT[shape-4] 22
+     TXT[shape-20] u  线缆挂钩
+     TXT[shape-3] 机柜左右侧面板均设置4个线缆挂钩，用于收纳线缆。挂钩材质采用钢材，表面为黑色，进行阳极氧化处理。材质和颜色与机柜保持一致，具有整体性和美观性。
+==============================================================================
+### slide_23.svg  bytes=5206
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=130.61 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=130.61 165.71 400.65 329.59
+  <g shape-5> kind=picture frame=710.13 173.03 431.44 373.94
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image11.png  @710.13,173.03 431.44x373.94
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.2 KVM切换器
+     TXT[shape-4] 23
+     TXT[shape-20] u  KVM切换器
+     TXT[shape-3] KVM选用大唐保镖的双滑轨KVM切换器，型号为HL-5908。其技术参数如下：
+     TXT[shape-3] u  19英寸屏幕；
+     TXT[shape-3] u  接口：VGA接口；
+     TXT[shape-3] u  分辨率：不低于1280*1024；
+     TXT[shape-3] u  支持系统：各种操作系统；
+     TXT[shape-3] u  尺寸：600mm*450mm*44.5mm；
+     TXT[shape-3] u  功率：36W；
+     TXT[shape-3] u  切换方式：OSD热键、按键。
+==============================================================================
+### slide_24.svg  bytes=6256
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=129.64 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=132.55 169.22 479.57 533.16
+  <g shape-6> kind=picture frame=599.67 296.97 669.33 192.07
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image12.png  @599.67,296.97 669.33x192.07
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.3 电源时序器
+     TXT[shape-4] 24
+     TXT[shape-20] u  电源时序器
+     TXT[shape-3] 电源时序器选用ZMVP-RS80S，其技术参数如下：
+     TXT[shape-3] u  输入电源：AC90~260V/50~60Hz；
+     TXT[shape-3] u  输出电源插座规格；13A万用插座，磷铜材质；
+     TXT[shape-3] u  输出继电器触点电流：30A 277 VAC；
+     TXT[shape-3] u  处理变压器规格：内置开关电源，适用全球电源；
+     TXT[shape-3] u  开关类型：按钮式轻触开关；
+     TXT[shape-3] u  电压显示类型：大屏液晶电压显示表；
+     TXT[shape-3] u  支持随机控制软件以及中控功能；
+     TXT[shape-3] u  通道数量：8路可控与1路直通；
+     TXT[shape-3] u  每路开关间隔时间：默认1s；
+     TXT[shape-3] u  电路板规格：双面喷锡电路板；
+     TXT[shape-3] u  具备单路独立开关功能；
+     TXT[shape-3] u  具备联机功能；
+     TXT[shape-3] u  配置短路过流保护断路器；
+     TXT[shape-3] u  配置急停开关，一键断电。
+==============================================================================
+### slide_25.svg  bytes=5159
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=136.43 169.22 479.57 358.67
+  <g shape-5> kind=picture frame=688.77 198.73 520.73 322.53
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image13.png  @688.77,198.73 520.73x322.53
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.4 可编程直流电源
+     TXT[shape-4] 25
+     TXT[shape-20] u  可编程直流电源
+     TXT[shape-3] 可编程直流电源选用IT6722A。其技术参数如下：
+     TXT[shape-3] u  高可见度的真空荧光显示屏（VFD）；
+     TXT[shape-3] u  输出有开关控制；
+     TXT[shape-3] u  高准确度和高分辨率；
+     TXT[shape-3] u  采用智能型风扇控制，节约能源，降低噪音；
+     TXT[shape-3] u  标配有RS232/USB通信接口；
+     TXT[shape-3] u  可按照程序所编的电压电流值输出；
+     TXT[shape-3] u  可利用旋钮对电压和电流进行调节；
+     TXT[shape-3] u  可利用光标调节数字步进值。
+==============================================================================
+### slide_26.svg  bytes=5136
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=136.43 169.37 428.05 242.34
+  <g shape-5> kind=shape frame=504.24 259.93 1418.09 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5 信号激励及控制设备
+     TXT[shape-4] 26
+     TXT[shape-20] u  信号激励及控制设备
+     TXT[shape-3] 信号激励及控制设备主要用于被测设备激励信号收发及测试设备的系统控制，主要包括：
+     TXT[shape-3] u  工控机
+     TXT[shape-3] u  1394总线仿真卡
+     TXT[shape-3] u  CAN总线仿真卡
+     TXT[shape-3] u  串口卡
+     TXT[shape-3] u  ARINC818数据卡
+==============================================================================
+### slide_27.svg  bytes=5826
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=136.43 169.37 428.05 416.83
+  <g shape-6> kind=picture frame=691.45 236.62 478.17 275.95
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image15.png  @691.45,236.62 478.17x275.95
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.1 工控机
+     TXT[shape-4] 27
+     TXT[shape-20] u  工控机
+     TXT[shape-3] 工控机选用研华ACP-4010，其性能指标有：
+     TXT[shape-3] u  静音4U上架式机箱，内置智能系统模块；
+     TXT[shape-3] u  电源：500W；
+     TXT[shape-3] u  主板：PCE-5129 G2（双千兆网口）；背板：PCE-5B13-03A1E（3*PCI；8*PCIE x4；1*PCIE x16）；
+     TXT[shape-3] u  板载VGA和DVI（DVI接口需2个），USB键盘鼠标；
+     TXT[shape-3] u  CPU：I7 7700，主频3.6GHz；
+     TXT[shape-3] u  内存：16G DDR4；
+     TXT[shape-3] u  硬盘：2T 3.5寸HDD；256G SSD；
+     TXT[shape-3] u  操作系统：win7 64位。
+==============================================================================
+### slide_28.svg  bytes=4947
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=136.43 169.22 428.05 271.42
+  <g shape-5> kind=picture frame=664.16 184.65 528.16 350.7
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image16.png  @664.16,184.65 528.16x350.7
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.1.1 主板
+     TXT[shape-4] 28
+     TXT[shape-20] u  主板
+     TXT[shape-3] PCE-5129 G2主板参数指标：
+     TXT[shape-3] u  CPU：I7-7700；
+     TXT[shape-3] u  速度：3.6GHz；
+     TXT[shape-3] u  总线：1*PCIe x16，1*PCIe x4，4*PCI；
+     TXT[shape-3] u  内存：32GB双通道DDR4，1866/2133MHz；
+     TXT[shape-3] u  对外接口：USB，VGA，PS/2，2*LAN。
+==============================================================================
+### slide_29.svg  bytes=4453
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-3> kind=shape frame=136.43 169.22 428.05 155.1
+  <g shape-6> kind=picture frame=532.8 112.9 631.68 518.96
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image17.png  @532.8,112.9 631.68x518.96
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.1.2 背板
+     TXT[shape-4] 29
+     TXT[shape-20] u  背板
+     TXT[shape-3] 背板PCE-5B13-03A1E，参数指标：u  13插槽BP，用于14插槽机箱；u  1个CPU卡槽；u  PCIe插槽：1个x16，8个x4；u  PCI插槽：3个32/33。
+==============================================================================
+### slide_30.svg  bytes=5976
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 167.77 503.57 504.07
+  <g shape-6> kind=picture frame=753.53 158.58 359.33 503.57
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image18.png  @0,0 1x1
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.2 1394总线仿真卡
+     TXT[shape-4] 30
+     TXT[shape-20] u  1394总线仿真卡
+     TXT[shape-3] 1394总线仿真卡选用旭东的SY-PCI-1394-3-NODE，板卡为PCI总线。主要技术指标如下：
+     TXT[shape-3] u  支持1394网络通信，采用标准的SAE AS5643协议格式；
+     TXT[shape-3] u  支持S100B、S200B、S400B传输模式，且模式可设置；
+     TXT[shape-3] u  支持发起总线复位以及复位风暴配置；
+     TXT[shape-3] u  支持节点端口禁止、使能操作；
+     TXT[shape-3] u  支持点到点结构的互连和环网的拓扑结构，支持闭环网络自动断开；
+     TXT[shape-3] u  具备CC/RN节点的发送、接收功能，具备BM监控功能，总线根结点设置，环断开检测，节点功能停止/启动；
+     TXT[shape-3] u  支持接收数据上报属性（消息编号，通道号，消息ID，消息偏移、消息CRC错误状态、消息VPC错误状态、消息长度错误状态、消息速率）；
+==============================================================================
+### slide_31.svg  bytes=5060
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 169.37 702.36 242.34
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.2 1394总线仿真卡
+     TXT[shape-4] 31
+     TXT[shape-20] u  1394总线仿真卡
+     TXT[shape-3] u  支持故障注入功能；
+     TXT[shape-3] u  采用变压器耦合方式，提供Beta模式的1394B通信端口；
+     TXT[shape-3] u  开发环境：Windows XP/Win 7、VxWork5.5、Labview；
+     TXT[shape-3] u  工作温度：-20℃～50℃；
+     TXT[shape-3] u  功耗：小于6W；
+     TXT[shape-3] u  供电：+5V；
+     TXT[shape-3] u  尺寸：（175±0.2）mm×（106±0.2）mm×（25±0.2）mm，重量：（210±5%）。
+==============================================================================
+### slide_32.svg  bytes=7293
+  <g shape-5> kind=picture frame=813.69 228.96 466.31 378.14
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 169.22 724.66 533.16
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image19.png  @0,0 1x1
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.3 CAN总线仿真卡
+     TXT[shape-4] 32
+     TXT[shape-20] u  CAN总线仿真卡
+     TXT[shape-3] CAN总线仿真卡选用致远电子的PCIe-9140I。技术指标如下：
+     TXT[shape-3] u  PC接口：PCI Expressx1规格接口，兼容x8、x16等PCI Express插槽；
+     TXT[shape-3] u  供电方式：PCI-E接口供电(+12V，大于300mA)；
+     TXT[shape-3] u  电气隔离：DC 3500V；
+     TXT[shape-3] u  工作温度：-40℃～+80℃；
+     TXT[shape-3] u  物理尺寸：主卡117mm×120.02mm（含金属挡板）；
+     TXT[shape-3] u  CAN通道采用电磁隔离、DC/DC电源隔离，隔离电压：3500VDC；
+     TXT[shape-3] u  同时支持CAN2.0A和CAN2.0B协议，符合ISO/DIS 11898-1/2标准；
+     TXT[shape-3] u  安装位置：标准电脑/工控机机箱PCI-E接口；
+     TXT[shape-3] u  CAN接口EMC等级：接触放电±6KV，群脉冲±2KV；
+     TXT[shape-3] u  最高帧流量：单通道可高达14000帧/秒（1M波特率、标准远程帧）；
+     TXT[shape-3] u  CAN波特率：可编程任意设置，范围在5Kbps～1Mbps之间；
+     TXT[shape-3] u  CAN接口：DB37连接器（通过通信线缆转换成4个通道的DB9接口），可配置的120欧姆终端电阻，符合DeviceNet和CANopen标准。
+==============================================================================
+### slide_33.svg  bytes=6555
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-6> kind=picture frame=745.87 176.54 477.17 440.19
+  <g shape-3> kind=shape frame=136.43 162.87 707.21 533.16
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image20.png  @0,0 1x1
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.4 串口卡
+     TXT[shape-4] 33
+     TXT[shape-20] u  串口卡
+     TXT[shape-3] 8路串口卡选用MOXA的CP-118EL-A。技术指标如下：u  通信控制器：兼容16C550C；u  总线：PCI Express1.0；u  接头：VHDCI 68；u  FIFO：128 bytes；u  每台PC最多卡数：8；u  端口数量：8；u  串口标准：RS-232、RS-422、RS-485；u  波
+==============================================================================
+### slide_34.svg  bytes=6088
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 165.6 712.06 504.07
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.5 ARINC818数据卡
+     TXT[shape-4] 34
+     TXT[shape-20] u  ARINC818数据卡
+     TXT[shape-3] ARINC818测试卡选用华力创通FZ-030103。技术指标如下：
+     TXT[shape-3] u  主机接口：PCIe x4；
+     TXT[shape-3] u  符合FC-FS、FC-AV、FC-ADVB协议规范；
+     TXT[shape-3] u  符合ARINC818协议规范；
+     TXT[shape-3] u  支持光纤通信Class1、Class3服务；
+     TXT[shape-3] u  提供2路独立ARINC818输出端口，支持冗余发送；
+     TXT[shape-3] u  端口速率支持1.0625Gbps、2.125Gbps、3.1875Gbps、4.25Gbps可配置；
+     TXT[shape-3] u  支持分辨率按照刷新周期分为以下：
+     TXT[shape-3] 4096*2160@30Hz
+     TXT[shape-3] 2048*1536@30Hz
+     TXT[shape-3] 2560*1440@30Hz
+     TXT[shape-3] 1920*1200@30Hz/60Hz
+     TXT[shape-3] 1920*1080@30Hz/60Hz
+     TXT[shape-3] 1680*1050@30Hz/60Hz
+     TXT[shape-3] 1600*900@30Hz/60Hz
+     TXT[shape-3] 1400*1050@30Hz/60Hz
+==============================================================================
+### slide_35.svg  bytes=5521
+  <g shape-5> kind=picture frame=603.67 192.62 605.83 381.23
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 165.6 555.93 416.83
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image21.png  @603.67,192.62 605.83x381.23
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.5.5 ARINC818数据卡
+     TXT[shape-4] 35
+     TXT[shape-20] u  ARINC818数据卡
+     TXT[shape-3] 1400*900@30Hz/60Hz
+     TXT[shape-3] 1280*1024@30Hz/60Hz
+     TXT[shape-3] 1280*960@30Hz/60Hz
+     TXT[shape-3] 1280*720@30Hz/60Hz
+     TXT[shape-3] 1024*768@30Hz/60Hz
+     TXT[shape-3] 1024*576@30Hz/60Hz
+     TXT[shape-3] 800*600@30Hz/60H
+     TXT[shape-3] 768*576@30Hz/60Hz
+     TXT[shape-3] 600*480@30Hz/60Hz
+     TXT[shape-3] u  支持动态显示分辨率切换显示；
+     TXT[shape-3] u  支持IRIG-B时钟同步接口，时间同步精度0.5us；
+     TXT[shape-3] u  产品功耗小于15W；
+     TXT[shape-3] u  工作温度：-40℃-70℃。
+==============================================================================
+### slide_36.svg  bytes=6013
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 165.6 555.93 155.77
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-9> kind=shape frame=136.43 321.38 307.97 271.42
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6 信号调理设备
+     TXT[shape-4] 36
+     TXT[shape-20] u  信号调理设备
+     TXT[shape-3] 信号调理设备主要用于信号激励及控制设备中的板卡信号（电源、CAN、串口等）与被测设备接口信号的集中和转接，另外还具有直流电源、CAN总线信号的开关切换功能以及三个状态指示灯的显示功能。
+     TXT[shape-9] 信号调理设备组成包括：
+     TXT[shape-9] u  4U上架式机箱；
+     TXT[shape-9] u  VME背板模块；
+     TXT[shape-9] u  CAN调理模块（2个）；
+     TXT[shape-9] u  开关切换模块；
+     TXT[shape-9] u  串口调理模块（2个）；
+     TXT[shape-9] u  接插件：串口控制插座、电源输入插座、CPAE_1插座及CPAE_2插座。
+==============================================================================
+### slide_37.svg  bytes=4365
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=136.43 165.6 555.93 96.53
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-10> kind=picture frame=366.46 255.66 547.09 439.76
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image23.jpeg  @366.46,255.66 547.09x439.76
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6 信号调理设备
+     TXT[shape-4] 37
+     TXT[shape-20] u  信号调理设备
+     TXT[shape-3] 信号调理设备采用欧标VME总线背板机箱结构设计，高度4U。CAN调理模块、开关切换模块、串口调理模块采用插卡式结构设计。
+==============================================================================
+### slide_38.svg  bytes=3874
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=135.43 165.6 1061.57 37.29
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.1 CAN调理模块
+     TXT[shape-4] 38
+     TXT[shape-20] u  CAN调理模块
+     TXT[shape-3] CAN调理模块将信号激励及控制设备中CAN总线仿真板卡的CAN信号转接到信号调理设备中。
+==============================================================================
+### slide_39.svg  bytes=3759
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=135.43 165.6 1061.57 37.29
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.2 串口调理模块
+     TXT[shape-4] 39
+     TXT[shape-20] u  串口调理模块
+     TXT[shape-3] 串口调理模块将信号激励及控制设备中串口卡的串口信号转接到信号调理设备中。
+==============================================================================
+### slide_40.svg  bytes=4340
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-3> kind=shape frame=135.43 165.6 1061.57 66.91
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-5> kind=picture frame=181.34 264.9 969.74 308.93
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image24.png  @181.34,264.9 969.74x308.93
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.3 VME背板模块
+     TXT[shape-4] 40
+     TXT[shape-20] u  VME背板模块
+     TXT[shape-3] VME背板模块主要为各板卡模块信号及接口插座信号提供互联功能，另外VME背板模块包含AC220V转DC12V电源电路，可为开关切换模块供电。
+==============================================================================
+### slide_41.svg  bytes=4747
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-7> kind=shape frame=135.43 169.84 470.57 155.1
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4 开关切换模块
+     TXT[shape-4] 41
+     TXT[shape-20] u  开关切换模块
+     TXT[shape-7] 开关切换模块包括4部分：
+     TXT[shape-7] u  串口通讯电路：接收上位机控制指令；
+     TXT[shape-7] u  主控核心处理电路：处理控制指令数据；
+     TXT[shape-7] u  继电器驱动电路：继电器电流驱动；
+     TXT[shape-7] u  继电器队列：电源及信号切换队列。
+==============================================================================
+### slide_42.svg  bytes=4833
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-7> kind=shape frame=135.43 169.84 470.57 213.26
+  <g shape-3> kind=picture frame=465.57 246.64 726.99 405.35
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image26.png  @465.57,246.64 726.99x405.35
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.1 串口通讯电路
+     TXT[shape-4] 42
+     TXT[shape-20] u  串口通讯电路
+     TXT[shape-7] 串口采用RS232串口进行指令发送与状态监控。上位机通过串口软件发送指令，通讯协议参数为：
+     TXT[shape-7] u  波特率：115200；
+     TXT[shape-7] u  校验位：无；
+     TXT[shape-7] u  数据位：8位；
+     TXT[shape-7] u  停止位：1位。
+==============================================================================
+### slide_43.svg  bytes=4280
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-7> kind=shape frame=135.43 169.84 218.57 126.02
+  <g shape-5> kind=picture frame=354 184.09 826.17 444.13
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image27.png  @354,184.09 826.17x444.13
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.2 主控核心处理电路
+     TXT[shape-4] 43
+     TXT[shape-20] u  主控核心处理电路
+     TXT[shape-7] 接收上位机串口通信指令，控制相应引脚电平实现开关切换。
+==============================================================================
+### slide_44.svg  bytes=4076
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-7> kind=shape frame=135.43 169.84 218.57 67.86
+  <g shape-3> kind=picture frame=447.31 117.5 711.76 537.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image28.png  @447.31,117.5 711.76x537.67
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.2 主控核心处理电路
+     TXT[shape-4] 44
+     TXT[shape-20] u  主控核心处理电路
+     TXT[shape-7] 主控芯片供电电源为3.3V。
+==============================================================================
+### slide_45.svg  bytes=4359
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-7> kind=shape frame=135.43 169.84 218.57 155.1
+  <g shape-5> kind=picture frame=601.27 193.5 523.07 357
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image29.png  @601.27,193.5 523.07x357
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.3 继电器驱动电路
+     TXT[shape-4] 45
+     TXT[shape-20] u  继电器驱动电路
+     TXT[shape-7] 主控芯片IO输出高低电平经过继电器驱动电路使继电器动作，实现开关切换功能。
+==============================================================================
+### slide_46.svg  bytes=4190
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-9> kind=shape frame=135.43 164.93 320.57 155.1
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.4 继电器队列
+     TXT[shape-4] 46
+     TXT[shape-20] u  继电器队列
+     TXT[shape-9] 继电器队列包含4个部分：u  CAN总线信号切换；u  28V电源切换；u  12V电源切换；u  状态指示灯开关。
+==============================================================================
+### slide_47.svg  bytes=5277
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-3> kind=picture frame=653.92 110.65 402.83 591.01
+  <g shape-5> kind=shape frame=135.43 164.93 402.83 271.42
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image30.png  @653.92,110.65 402.83x591.01
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.4 继电器队列
+     TXT[shape-4] 47
+     TXT[shape-20] u  CAN总线信号切换
+     TXT[shape-5] CAN总线信号切换电路两个继电器COM引脚电平变化能转换4种接线方式：
+     TXT[shape-5] u  CPAC、板卡与CPAA的CAN信号相连接（默认）；
+     TXT[shape-5] u  CPAC与板卡的CAN信号相连接；
+     TXT[shape-5] u  板卡CAN与CPAA的CAN信号相连接；
+     TXT[shape-5] u  CPAC与CPAA的CAN信号相连接。
+==============================================================================
+### slide_48.svg  bytes=4818
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-5> kind=shape frame=135.43 164.93 402.83 155.1
+  <g shape-7> kind=picture frame=572.47 262.03 637.03 236.24
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image31.png  @572.47,262.03 637.03x236.24
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.4 继电器队列
+     TXT[shape-4] 48
+     TXT[shape-20] u  28V电源切换
+     TXT[shape-5] 28V电源切换有2种切换方式：
+     TXT[shape-5] u  可编程电源28V对CPAC的28V电源通道1供电（默认）；
+     TXT[shape-5] u  可编程电源28V对CPAC的28V电源通道2供电。
+==============================================================================
+### slide_49.svg  bytes=4679
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-5> kind=shape frame=135.43 164.93 402.83 126.02
+  <g shape-9> kind=picture frame=611.29 169.84 585.43 459.79
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image32.png  @611.29,169.84 585.43x459.79
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.4 继电器队列
+     TXT[shape-4] 49
+     TXT[shape-20] u  12V电源切换
+     TXT[shape-5] 12V电源切换有2种切换方式：
+     TXT[shape-5] u  CPAC的12V电源对CPAA供电（默认）；
+     TXT[shape-5] u  可编程电源12V对CPAA供电。
+==============================================================================
+### slide_50.svg  bytes=4798
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-5> kind=shape frame=135.43 164.93 402.83 184.18
+  <g shape-3> kind=picture frame=595.57 138.92 575.07 484.07
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image33.png  @595.57,138.92 575.07x484.07
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.6.4.4 继电器队列
+     TXT[shape-4] 50
+     TXT[shape-20] u  状态指示灯开关
+     TXT[shape-5] 滑行避撞感知设备测试验证设备处于某种状态会通过相应状态指示灯显示。状态模式有3种：
+     TXT[shape-5] u  Operate（运行）模式；
+     TXT[shape-5] u  Test（测试）模式；
+     TXT[shape-5] u  Fault（故障）模式。
+==============================================================================
+### slide_51.svg  bytes=7298
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-6> kind=graphic-frame frame=239.35 452.83 853.33 194.67
+  <g shape-7> kind=shape frame=136.43 169.84 1059.17 268.87
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.7 配套线缆
+     TXT[shape-4] 51
+     TXT[shape-20] u  配套线缆
+     TXT[shape-7] u  环境试验线缆包含1394线缆、RAINC818光纤线缆、测试线缆（28V电源、CAN、RS422、ETH、12地/开离散量信号）。
+     TXT[shape-7] u  加速度试验线缆含测试线缆（28V电源、CAN、RS422、ETH、12地/开离散量信号）且预留电源、串口信号不接入测试设备。
+     TXT[shape-7] u  供电兼容性试验线缆含测试线缆（28V电源、CAN、RS422、ETH、12地/开离散量信号）且预留串口信号不接入测试设备。
+     TXT[shape-7] u  电磁兼容性试验线缆含测试线缆（28V电源、CAN、RS422、ETH、12地/开离散量信号）且电源线不做屏蔽，信号线缆以及维护线缆加屏蔽层。
+     (native-authority markers: 1)
+==============================================================================
+### slide_52.svg  bytes=3260
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.7 配套线缆
+     TXT[shape-4] 52
+     TXT[shape-20] u  环境试验线缆
+==============================================================================
+### slide_53.svg  bytes=3224
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 52.03
+  <g shape-11> kind=picture frame=438.16 189.54 385.44 425.31
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image35.emf  @438.16,189.54 385.44x425.31
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.7 配套线缆
+     TXT[shape-4] 53
+     TXT[shape-20] u  加速度试验线缆
+==============================================================================
+### slide_54.svg  bytes=3243
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-17> kind=picture frame=429.3 194.73 373.7 412.36
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image36.emf  @429.3,194.73 373.7x412.36
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.7 配套线缆
+     TXT[shape-4] 54
+     TXT[shape-20] u  供电兼容性试验线缆
+==============================================================================
+### slide_55.svg  bytes=3262
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=136.43 112.9 988.9 51.41
+  <g shape-7> kind=picture frame=372.5 208 549.5 397.88
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image37.emf  @372.5,208 549.5x397.88
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.7 配套线缆
+     TXT[shape-4] 55
+     TXT[shape-20] u  电磁兼容性试验线缆
+==============================================================================
+### slide_56.svg  bytes=4695
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=135.43 112.9 988.9 52.03
+  <g shape-6> kind=shape frame=465.57 309.05 1337.45 4.8
+  <g shape-5> kind=shape frame=135.43 164.93 402.83 155.1
+  <g shape-7> kind=shape frame=696.88 150 1865.49 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 3.2.8 接地设计
+     TXT[shape-4] 56
+     TXT[shape-20] u  接地设计
+     TXT[shape-5] 通过在滑行避撞感知设备测试验证设备机柜背面孔条支架上安装多个接地排，再将机柜所有设备机壳地通过地线连接到接地排上，最后所有接地排再通过地线导入大地。
+==============================================================================
+### slide_57.svg  bytes=2106
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 软件设计
+     TXT[shape-17] 04
+==============================================================================
+### slide_58.svg  bytes=4143
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=95.95 136.56 174.39 51.41
+  <g shape-5> kind=shape frame=165.36 233.97 1742.22 5.14
+  <g shape-7> kind=shape frame=70.33 187.97 1965.75 4.8
+  <g shape-9> kind=shape frame=95.95 174.55 2167.01 4.8
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 软件设计整体框架
+     TXT[shape-4] 58
+     TXT[shape-20] u  软件框架
+==============================================================================
+### slide_59.svg  bytes=4935
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=289.35 298.65 44.9 388.1
+  <g shape-6> kind=shape frame=349.87 279.57 234.87 423.02
+  <g shape-7> kind=shape frame=91.32 473.99 227.27 51.84
+  <g shape-19> kind=picture frame=88.64 108.4 1049.87 149.98
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image40.png  @88.64,108.4 1049.87x149.98
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.1 通信接口管理
+     TXT[shape-4] 59
+     TXT[shape-6] u   1394板卡管理u   CAN板卡管理u   818板卡管理u   RS422板卡管理
+     TXT[shape-7] u   通信接口管理
+==============================================================================
+### slide_60.svg  bytes=4807
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=281.7 157.62 44.9 388.1
+  <g shape-6> kind=shape frame=342.22 138.54 234.87 423.02
+  <g shape-7> kind=shape frame=83.67 332.97 227.27 51.84
+  <g shape-8> kind=picture frame=676.03 140.03 455.94 219.97
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image41.png  @676.03,140.03 455.94x219.97
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.1.1 1394板卡管理
+     TXT[shape-4] 60
+     TXT[shape-6] u   节点类型设置u   节点ID设置u   通道号设置u   通信速率设置
+     TXT[shape-7] u   1394板卡管理
+==============================================================================
+### slide_61.svg  bytes=4637
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=268.11 217.49 44.9 251.47
+  <g shape-6> kind=shape frame=328.63 195.38 234.87 310.03
+  <g shape-7> kind=shape frame=70.08 324.47 227.27 51.84
+  <g shape-9> kind=picture frame=620.54 157.17 566.93 420.95
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image42.png  @620.54,157.17 566.93x420.95
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.1.2 CAN板卡管理
+     TXT[shape-4] 61
+     TXT[shape-6] u   设备类型设置u   设备索引设置u   默认参数设置
+     TXT[shape-7] u   CAN板卡管理
+==============================================================================
+### slide_62.svg  bytes=4755
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=268.36 167.57 44.9 388.1
+  <g shape-6> kind=shape frame=328.88 148.49 234.87 423.02
+  <g shape-7> kind=shape frame=70.33 342.92 227.27 51.84
+  <g shape-8> kind=picture frame=675.53 205.93 456.94 273.97
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image43.png  @675.53,205.93 456.94x273.97
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.1.3 818板卡管理
+     TXT[shape-4] 62
+     TXT[shape-6] u   自动补帧设置u   通信速率设置u   颜色模式设置u   发送通道设置
+     TXT[shape-7] u   818板卡管理
+==============================================================================
+### slide_63.svg  bytes=5343
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=967.24 206.36 44.9 341.52
+  <g shape-6> kind=shape frame=1020.94 186.4 234.87 390.36
+  <g shape-7> kind=shape frame=746.76 359.9 227.27 51.84
+  <g shape-8> kind=picture frame=53.35 284.51 693.41 197.3
+  <g shape-10> kind=shape frame=-7.83 221.19 356.48 48.13
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image44.png  @53.35,284.51 693.41x197.3
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.1.4 RS422板卡管理
+     TXT[shape-4] 63
+     TXT[shape-6] u   端口号设置u   波特率设置u   校验位设置u   数据位设置u   停止位设置
+     TXT[shape-7] u   RS422板卡管理
+     TXT[shape-10] Ø  其界面设计如下图所示：
+==============================================================================
+### slide_64.svg  bytes=3947
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=16.03 127.27 328.04 418.74
+  <g shape-5> kind=picture frame=409.49 108 800.01 605.2
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image45.png  @409.49,108 800.01x605.2
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.2 ICD管理
+     TXT[shape-4] 64
+     TXT[shape-20] Ø  读取并解析ICD相关的Excel表格；
+     TXT[shape-20] Ø  根据子目录逐个读取Excel表格信息。
+     TXT[shape-20] Ø  界面以表格的形式显示读取到的ICD相关信息。
+==============================================================================
+### slide_65.svg  bytes=3465
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=53.19 137.12 833.75 95.93
+  <g shape-5> kind=picture frame=154.64 262.17 893.49 322.73
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image46.png  @154.64,262.17 893.49x322.73
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.3 构型管理模块
+     TXT[shape-4] 65
+     TXT[shape-20] Ø  构型管理界面用于对软硬件等相关参数以及检查结果进行显示；Ø  其界面初始设计以及具体功能如下所示：
+==============================================================================
+### slide_66.svg  bytes=4259
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=793.31 137.12 425.89 220.98
+  <g shape-3> kind=shape frame=222 319.91 1700.51 4.8
+  <g shape-6> kind=shape frame=222 245.16 1731.92 4.8
+  <g shape-5> kind=picture frame=70.33 109.47 734.32 600.7
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image47.png  @70.33,109.47 734.32x600.7
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.4 测试运行控制模块
+     TXT[shape-4] 66
+     TXT[shape-20] u  测试运行控制界面用于测试任务、测试脚本的执行，实现以指示灯颜色变化来提示任务的执行状态，其界面初始设计以及具体功能如图所示：
+==============================================================================
+### slide_67.svg  bytes=4637
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=53.19 137.12 573.34 412.92
+  <g shape-3> kind=picture frame=713.42 128.59 305.5 562.19
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image48.png  @713.42,128.59 305.5x562.19
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.4.1 任务及脚本的增删改查
+     TXT[shape-4] 67
+     TXT[shape-20] u  功能设计如右图所示：
+     TXT[shape-20] u  任务及脚本以树的形式显示：测试项目→测试任务→测试脚本；
+     TXT[shape-20] u  用户可对界面上的测试项目、测试任务、测试脚本进行增加、删除、修改以及查看的操作；
+     TXT[shape-20] u  同时执行任务列表也可通过获取相关的任务XML文件进行信息填充；并实现对选中任务等进行XML文件的保存。
+==============================================================================
+### slide_68.svg  bytes=5119
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=9.01 137.12 446.35 386.75
+  <g shape-3> kind=shape frame=442.55 236.93 44.9 152.7
+  <g shape-5> kind=shape frame=434.67 212.54 374.96 194.81
+  <g shape-7> kind=picture frame=881.02 118.77 252.65 582.86
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image49.png  @881.02,118.77 252.65x582.86
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.4.2 指示灯
+     TXT[shape-4] 68
+     TXT[shape-20] u  指示灯设计如右图所示：
+     TXT[shape-20] u  根据需求不同状态指示灯颜色为：
+     TXT[shape-20] u  指示灯颜色则根据脚本、任务、测试项的执行情况进行相关变化。
+     TXT[shape-5] u  无测试状态（灰色静止）u  正在运行中（绿色静止）u  正常结束（蓝色静止）u  脚本运行出错（红灯闪烁）
+==============================================================================
+### slide_69.svg  bytes=3451
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=53.19 137.12 383.48 196
+  <g shape-3> kind=picture frame=436.67 242.32 680.33 278.53
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image50.png  @436.67,242.32 680.33x278.53
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.4.3 脚本信息界面设计
+     TXT[shape-4] 69
+     TXT[shape-20] Ø  该界面便于不同需求的测试脚本生成，脚本可根据用户需求进行增删改查操作。
+==============================================================================
+### slide_70.svg  bytes=3968
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=45.54 110.55 1112.27 295.28
+  <g shape-5> kind=picture frame=112.76 352.67 1054.48 358.76
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image51.png  @112.76,352.67 1054.48x358.76
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.4.4 测试报告生成
+     TXT[shape-4] 70
+     TXT[shape-20] Ø  对当前完成的测试结果进行word/pdf保存；Ø  首先根据测试报告模板对其测试结果进行保存；再根据需求生成对应的word/pdf文件。Ø  其word生成格式如下图所示：
+==============================================================================
+### slide_71.svg  bytes=4101
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=14.96 137.12 378.38 462.36
+  <g shape-5> kind=picture frame=407.79 108 792.41 479.02
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image52.png  @407.79,108 792.41x479.02
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.5 监控模块
+     TXT[shape-4] 71
+     TXT[shape-20] Ø  数据监控界面用于实时监控传输的数据，并在界面上显示出来；
+     TXT[shape-20] Ø  其中1394总线通道中的数据以原始值与工程值通过表格的形式进行对比显示；
+     TXT[shape-20] Ø  监控模块界面初始设计以及具体功能如右图所示：
+==============================================================================
+### slide_72.svg  bytes=4217
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-15> kind=shape frame=70.33 0 1139.17 108
+  <g shape-17> kind=shape frame=14.93 109.95 440.43 527.22
+  <g shape-5> kind=picture frame=496.09 109.07 713.41 377.73
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image53.png  @496.09,109.07 713.41x377.73
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-4] 72
+     TXT[shape-15] 4.6 平台健康管理
+     TXT[shape-17] Ø  实现对自检后收集到的信息在界面上显示；
+     TXT[shape-17] Ø  将自检相关信息以xml文件形式导出保存；
+     TXT[shape-17] Ø  检测结果支持生成自检报告；
+     TXT[shape-17] Ø  其界面初始设计以及具体功能如图所示：
+==============================================================================
+### slide_73.svg  bytes=5420
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=13.5 160.28 474.1 183.18
+  <g shape-3> kind=shape frame=717.25 215.74 44.87 341.4
+  <g shape-6> kind=shape frame=771.59 197.41 234.87 386.67
+  <g shape-7> kind=shape frame=497.06 367.4 227.27 51.84
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7 配置及文件功能
+     TXT[shape-4] 73
+     TXT[shape-20] Ø  配置及文件功能主要包含有以下功能模块：XML文件管理、日志管理、用户管理、配电管理、报告生成。
+     TXT[shape-20] Ø  其模块具体功能如以下章节所示：
+     TXT[shape-6] u   XML文件管理u   日志管理u   用户管理u   配电管理u   报告生成
+     TXT[shape-7] u   配置及文件功能
+==============================================================================
+### slide_74.svg  bytes=4066
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=53.19 137.12 398.18 431.67
+  <g shape-3> kind=picture frame=456.55 181.97 770.26 376.19
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image54.png  @456.55,181.97 770.26x376.19
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7.1 XML文件管理
+     TXT[shape-4] 74
+     TXT[shape-20] Ø  配置文件信息以XML文件形式保存；
+     TXT[shape-20] Ø  测试脚本信息以XML文件形式保存；
+     TXT[shape-20] Ø  实现XML文件的读写操作；
+     TXT[shape-20] Ø  XML格式设计如右图所示：
+==============================================================================
+### slide_75.svg  bytes=3932
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=17.87 108 1128.19 194.81
+  <g shape-6> kind=picture frame=70.33 338.55 1051.08 301.99
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image55.png  @70.33,338.55 1051.08x301.99
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7.2 日志管理
+     TXT[shape-4] 75
+     TXT[shape-20] Ø  日志打印显示在日志记录界面中，并且在软件运行过程中，实时将相关操作信息写入日志中；Ø  实现将日志按照功能分类存放于不同的文件中，以功能缩写命名。Ø  日志以txt文件进行保存；Ø  其界面设计如下图所示：
+==============================================================================
+### slide_76.svg  bytes=3955
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=31.3 137.33 500.07 473.99
+  <g shape-5> kind=picture frame=522.42 118.17 680.33 483.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image56.png  @522.42,118.17 680.33x483.67
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7.3 用户管理
+     TXT[shape-4] 76
+     TXT[shape-20] Ø  超级权限用户可打开并操作该用户管理界面；
+     TXT[shape-20] Ø  用户信息界面以表格形式显示用户相关信息。
+     TXT[shape-20] Ø  用户管理界面提供用户信息的增删改查功能。
+     TXT[shape-20] Ø  其界面设计如图所示：
+==============================================================================
+### slide_77.svg  bytes=4163
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=32.14 127.7 607.86 430.37
+  <g shape-6> kind=picture frame=628.44 113.12 605.92 536.93
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image57.png  @628.44,113.12 605.92x536.93
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7.4 配电管理
+     TXT[shape-4] 77
+     TXT[shape-20] Ø  读取XML配置文件进行相关信息自动填充；
+     TXT[shape-20] Ø  配电参数设置有过压保护阈值、过流保护阈值等数据；
+     TXT[shape-20] Ø  界面提供一键上下电功能；同时支持各被测件的上下电序列相关设置。
+     TXT[shape-20] Ø  配电管理界面设计如右图所示：
+==============================================================================
+### slide_78.svg  bytes=3950
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=18.7 107.91 650.81 343.13
+  <g shape-5> kind=picture frame=421.78 291.37 787.72 245.46
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image58.png  @421.78,291.37 787.72x245.46
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.7.5 报告生成
+     TXT[shape-4] 78
+     TXT[shape-20] Ø  支持测试结果生成一份word或pdf格式的测试报告；Ø  支持用户自定义文件名以及保存地址；Ø  支持生成模板的选择；Ø  其界面功能设计如图所示：
+==============================================================================
+### slide_79.svg  bytes=5135
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-20> kind=shape frame=490.11 119.39 426.81 42.41
+  <g shape-3> kind=shape frame=175.19 241.03 44.9 281.64
+  <g shape-6> kind=shape frame=234.6 235.14 234.87 315.04
+  <g shape-7> kind=shape frame=16.44 362.53 158.75 51.84
+  <g shape-10> kind=picture frame=469.48 167.78 733.97 487.39
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image59.png  @469.48,167.78 733.97x487.39
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.8 视频处理模块
+     TXT[shape-4] 79
+     TXT[shape-20] Ø   界面设计如下所示：
+     TXT[shape-6] u   视频编码解码u   视频播放功能u   视频数据发送
+     TXT[shape-7] u   视频处理
+==============================================================================
+### slide_80.svg  bytes=3725
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-3> kind=shape frame=52.58 120.35 526.81 197.51
+  <g shape-12> kind=picture frame=397.61 246.77 756.54 370.85
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image60.emf  @397.61,246.77 756.54x370.85
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.9 嵌入式串口解析模块
+     TXT[shape-4] 80
+     TXT[shape-3] Ø   嵌入式串口解析模块运行于CPAC中的FMQL45S芯片中，该模块接收测试验证设备指令（电源测试、雷达测试等）。解析接收的指令后，根据指令执行相关测试方法。执行方法后封装测试结果回传至测试验证设备。
+==============================================================================
+### slide_81.svg  bytes=6924
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-6> kind=shape frame=34.61 389.16 373.18 42.41
+  <g shape-7> kind=shape frame=382.31 217.49 71.36 398.44
+  <g shape-9> kind=shape frame=473.86 388.79 177.17 42.41
+  <g shape-11> kind=shape frame=473.86 590.79 177.17 42.41
+  <g shape-12> kind=shape frame=473.86 186.79 177.17 42.41
+  <g shape-13> kind=shape frame=639.92 170.95 522.28 81.19
+  <g shape-14> kind=shape frame=639.92 350.02 558.47 119.96
+  <g shape-15> kind=shape frame=639.92 575.34 558.47 81.19
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.9.1 功能概述
+     TXT[shape-4] 81
+     TXT[shape-6] Ø   嵌入式串口解析模块功能
+     TXT[shape-9] 数据接收解析：
+     TXT[shape-11] 数据封装发送：
+     TXT[shape-12] 串口初始化：
+     TXT[shape-13] 串口初始化时，首先配置串口所需的GPIO，进而设置串口中断，最后进行串口的初始化。
+     TXT[shape-14] 通过串口接收上位机（测试验证设备）发送的测试命令，在接收到一帧完整数据后，对数据进行解析，解析出需要执行的命令和相关参数。
+     TXT[shape-15] 获取测试结果，封装需要发送的数据通过串口将数据发送至上位机。
+==============================================================================
+### slide_82.svg  bytes=4070
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-22> kind=shape frame=28.8 155.26 526.81 290.57
+  <g shape-5> kind=picture frame=622.23 137.63 468 551
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     IMG ../images/image61.png  @622.23,137.63 468x551
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 4.9.2 模块执行流程
+     TXT[shape-4] 82
+     TXT[shape-22] Ø   嵌入式串口解析模块工作流程：
+     TXT[shape-22] u  1、上位机（测试验证设备）封装测试指令发送至嵌入式模块；
+     TXT[shape-22] u  2、嵌入式模块接受指令解析，并根据指令调用对应的测试方法；
+     TXT[shape-22] u  3、嵌入式模块接收测试结果，并封装回传给上位机。
+==============================================================================
+### slide_83.svg  bytes=2076
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 产品交付
+     TXT[shape-17] 05
+==============================================================================
+### slide_84.svg  bytes=13891
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=524.76 123.46 181.15 42.01
+  <g shape-6> kind=graphic-frame frame=138.46 165.46 1025.54 354.67
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 产品交付清单
+     TXT[shape-4] 84
+     TXT[shape-5] 产品交付清单
+     TXT[shape-6] 序号
+     TXT[shape-6] 名称
+     TXT[shape-6] 规格
+     TXT[shape-6] 单位
+     TXT[shape-6] 数量
+     TXT[shape-6] 备注
+     TXT[shape-6] 1
+     TXT[shape-6] 机柜
+     TXT[shape-6] 非标定制
+     TXT[shape-6] 套
+     TXT[shape-6] 1
+     TXT[shape-6] 18U
+     TXT[shape-6] 2
+     TXT[shape-6] KVM切换器
+     TXT[shape-6] HL-5908
+     TXT[shape-6] 台
+     TXT[shape-6] 1
+     TXT[shape-6] 无
+     TXT[shape-6] 3
+     TXT[shape-6] 电源时序器
+     TXT[shape-6] RS80S
+     TXT[shape-6] 台
+     TXT[shape-6] 1
+     TXT[shape-6] 无
+     TXT[shape-6] 4
+     TXT[shape-6] 可编程直流电源
+     TXT[shape-6] IT6722A
+     TXT[shape-6] 台
+     TXT[shape-6] 4
+     TXT[shape-6] 无
+     TXT[shape-6] 5
+     TXT[shape-6] 工控机
+     TXT[shape-6] ACP-4010
+     TXT[shape-6] 套
+     TXT[shape-6] 1
+     TXT[shape-6] 无
+     TXT[shape-6] 6
+     TXT[shape-6] 1394总线仿真卡
+     TXT[shape-6] SY-PCI-1394-3-NODE
+     TXT[shape-6] 张
+     TXT[shape-6] 1
+     TXT[shape-6] PCI总线
+     TXT[shape-6] 7
+     TXT[shape-6] CAN总线仿真卡
+     TXT[shape-6] PCIe-9140I
+     TXT[shape-6] 张
+     TXT[shape-6] 2
+     TXT[shape-6] PCIe总线
+     TXT[shape-6] 8
+     TXT[shape-6] 串口卡
+     TXT[shape-6] CP-118EL-A
+     TXT[shape-6] 张
+     TXT[shape-6] 2
+     TXT[shape-6] PCIe总线
+     TXT[shape-6] 9
+     TXT[shape-6] ARINC818数据卡
+     TXT[shape-6] FZ-030103
+     TXT[shape-6] 张
+     TXT[shape-6] 1
+     TXT[shape-6] PCIe总线
+     TXT[shape-6] 10
+     TXT[shape-6] 信号调理设备
+     TXT[shape-6] 非标定制
+     TXT[shape-6] 套
+     TXT[shape-6] 1
+     TXT[shape-6] 无
+     TXT[shape-6] 11
+     TXT[shape-6] 配套线缆
+     TXT[shape-6] 非标定制
+     TXT[shape-6] 套
+     TXT[shape-6] 5
+     TXT[shape-6] 无
+==============================================================================
+### slide_85.svg  bytes=13013
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=564.79 112.21 181.15 42.01
+  <g shape-3> kind=graphic-frame frame=244.86 152.44 851.14 561.6
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 资料交付清单
+     TXT[shape-4] 85
+     TXT[shape-5] 资料交付清单
+     TXT[shape-3] 序号
+     TXT[shape-3] 文件名称
+     TXT[shape-3] 类型
+     TXT[shape-3] 备注
+     TXT[shape-3] 1
+     TXT[shape-3] 方案及评审意见书
+     TXT[shape-3] 文件
+     TXT[shape-3] 2
+     TXT[shape-3] 设计方案
+     TXT[shape-3] 文件
+     TXT[shape-3] 3
+     TXT[shape-3] 技术说明书（含软件设计说明）
+     TXT[shape-3] 文件
+     TXT[shape-3] 4
+     TXT[shape-3] 使用维护说明（含配置方法说明）
+     TXT[shape-3] 文件
+     TXT[shape-3] 5
+     TXT[shape-3] 调试大纲、程序、记录
+     TXT[shape-3] 文件
+     TXT[shape-3] 6
+     TXT[shape-3] 验收大纲、程序、记录
+     TXT[shape-3] 文件
+     TXT[shape-3] 7
+     TXT[shape-3] 校准规范、记录表
+     TXT[shape-3] 文件
+     TXT[shape-3] 8
+     TXT[shape-3] 有寿易损件清单
+     TXT[shape-3] 文件
+     TXT[shape-3] 9
+     TXT[shape-3] 有寿易损件使用寿命及维护说明
+     TXT[shape-3] 文件
+     TXT[shape-3] 10
+     TXT[shape-3] 软件说明文件
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 11
+     TXT[shape-3] 软件需求规格说明
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 12
+     TXT[shape-3] 软件设计说明
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 13
+     TXT[shape-3] 软件测试计划
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 14
+     TXT[shape-3] 软件测试报告
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 15
+     TXT[shape-3] 软件源码
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 16
+     TXT[shape-3] 目标程序
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 17
+     TXT[shape-3] 逻辑加载文件、逻辑开发和编译的环境
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 18
+     TXT[shape-3] 开发环境软件及License
+     TXT[shape-3] 软件文件
+     TXT[shape-3] 19
+     TXT[shape-3] 软件接口说明（含驱动、API，测试接口等）
+     TXT[shape-3] 文件
+     TXT[shape-3] 20
+     TXT[shape-3] 设备连接简图
+     TXT[shape-3] 图纸
+     TXT[shape-3] 21
+     TXT[shape-3] 机加图纸
+     TXT[shape-3] 图纸
+     TXT[shape-3] 22
+     TXT[shape-3] PCB包
+     TXT[shape-3] 图纸
+     TXT[shape-3] 23
+     TXT[shape-3] 原理图
+     TXT[shape-3] 图纸
+     TXT[shape-3] 24
+     TXT[shape-3] 装焊图
+     TXT[shape-3] 图纸
+     TXT[shape-3] 25
+     TXT[shape-3] 元器件清单（整机、模块、试验机箱）
+     TXT[shape-3] 图纸
+     TXT[shape-3] 26
+     TXT[shape-3] 接线表（线缆、母板）
+     TXT[shape-3] 图纸
+==============================================================================
+### slide_86.svg  bytes=2077
+  <g shape-8> kind=shape frame=70.67 302.67 1209.33 116
+  <g shape-5> kind=shape frame=505.23 255.67 568.94 94
+  <g shape-17> kind=shape frame=360.51 273.41 90.16 96.98
+  <g shape-7> kind=connector frame=486.38 261.42 0 120.96
+     IMG ../images/image3.jpeg  @0,0 1280x720
+     TXT[shape-5] 质保及售后
+     TXT[shape-17] 06
+==============================================================================
+### slide_87.svg  bytes=3852
+  <g shape-2> kind=shape frame=70.33 0 1139.17 108
+  <g shape-4> kind=shape frame=904 655.17 305.5 21.67
+  <g shape-5> kind=shape frame=113.37 134.92 891.43 351.85
+     IMG ../images/image1.png  @1124.07,37.87 85.47x85.47
+     TXT[master-shape-15] Chengdu Plane Technology Co.,Ltd
+     TXT[shape-2] 质保及售后
+     TXT[shape-4] 87
+     TXT[shape-5] 质量保证期：验收合格后一年。
+     TXT[shape-5] 售后服务：
+     TXT[shape-5] Ø  卖方应在质保期内提供免费技术支持。项目交付后，如在质保期内发现质量问题，卖方应在 8 小时内响应，24 小时内给予明确的解决措施。3 个工作日内排除故障。
+     TXT[shape-5] Ø  维保期内，卖方提供无偿的系统保修。
+     TXT[shape-5] Ø  维保期满后，卖方提供有偿的长期技术支持和售后服务。
+     TXT[shape-5] Ø  卖方负责后期系统技术的咨询与支持。
+==============================================================================
+### slide_88.svg  bytes=1923
+  <g shape-5> kind=shape frame=500.43 189.76 569.67 170.24
+  <g shape-9> kind=connector frame=485.24 263.5 0 193
+  <g shape-3> kind=shape frame=500.43 400.78 569.67 31.1
+     IMG ../images/image4.jpeg  @0,0 1280x720
+     TXT[shape-5] 谢 谢
+     TXT[shape-3] THANKS!

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_01" data-pptx-layout-name="标题幻灯片" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="false" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-5" data-pptx-object="group" data-pptx-shape-id="5" data-pptx-shape-scope="slide"><rect x="70.33343832" y="316.71790026" width="1139.16661417" height="85.65291339" fill="#000000" /></g><g id="shape-4" data-pptx-object="shape" data-pptx-frame="70.33 187.52 1139.17 112.61" data-ph-type="ctrTitle" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="4" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 3" data-name="标题 3">
+<path d="M 70.33 187.52 L 1209.5 187.52 L 1209.5 300.13 L 70.33 300.13 Z" fill="none" data-ph-type="ctrTitle" data-pptx-part="geometry" />
+
+
+<text x="639.92" y="269.42" text-anchor="middle" xml:space="preserve" font-size="52" fill="#75B9F7">W5000飞行控制系统控制律集成测试验证设备</text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="70.33 543.81 1139.17 31.1" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="文本占位符 5" data-name="文本占位符 5">
+<path d="M 70.33 543.81 L 1209.5 543.81 L 1209.5 574.91 L 70.33 574.91 Z" fill="none" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="639.92" y="575.81" text-anchor="middle" xml:space="preserve" font-size="32" fill="#000000">2025年6月</text>
+</g>
+<g id="shape-13" data-pptx-object="group" data-pptx-shape-id="13" data-pptx-shape-scope="slide"><rect x="54.2" y="24.8" width="395.2" height="112.6" fill="#000000" /></g><g id="shape-14" data-pptx-object="group" data-pptx-shape-id="14" data-pptx-shape-scope="slide"><rect x="16.86666667" y="24.8" width="102.6" height="102.6" fill="#000000" /></g><g id="shape-15" data-pptx-object="group" data-pptx-shape-id="15" data-pptx-shape-scope="slide"><rect x="70.46666667" y="238.67538058" width="1139.13333333" height="194.8" fill="#000000" /></g></svg>

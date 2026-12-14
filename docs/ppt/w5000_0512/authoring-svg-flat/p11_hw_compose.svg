@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">3.1 硬件组成及原理</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">17</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="127 125.15 988.9 51.57" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 127 125.15 L 1115.9 125.15 L 1115.9 176.72 L 127 176.72 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="136.6" y="152.62" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">硬件组成及原理</tspan></text>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="366.72 135 1240.35 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 366.72 135 L 1607.07 135 L 1607.07 139.8 L 366.72 139.8 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="127 200.87 1734.7 5.32" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 127 200.87 L 1861.7 200.87 L 1861.7 206.19 L 127 206.19 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-8" data-pptx-object="shape" data-pptx-frame="199 117 1635.76 4.81" data-pptx-prst="rect" data-pptx-source-ref="slide:8" data-pptx-semantic-object="shape">
+<path d="M 199 117 L 1834.76 117 L 1834.76 121.81 L 199 121.81 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-11" data-pptx-object="shape" data-pptx-frame="187.22 106.22 1629.71 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:11" data-pptx-semantic-object="shape">
+<path d="M 187.22 106.22 L 1816.93 106.22 L 1816.93 111.02 L 187.22 111.02 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="126.39 182.79 570.00 271.42" data-pptx-prst="rect" data-pptx-source-ref="slide:13">
+
+<path d="M 126.39 182.79 L 696.39 182.79 L 696.39 454.21 L 126.39 454.21 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+<text x="135.99" y="207.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">整套验证设备由工控机、操作台和测试线缆三</text><text x="135.99" y="236.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">部分组成，选型原则是选用工业级成熟通用</text><text x="135.99" y="265.59" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">件，便于后续更换与维修。</text><text x="135.99" y="294.39" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 工控机（内置32路离散量接口卡、16路串口仿</text><text x="135.99" y="323.19" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">真卡、千兆交换机）</text><text x="135.99" y="351.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 显示与显控部件（27寸显示器）</text><text x="135.99" y="380.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 操作台（非标单人一体式，内部12U机架空</text><text x="135.99" y="409.59" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">间）</text><text x="135.99" y="438.39" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 测试线缆（1套，长3.5米，被测端J599航空插</text><text x="135.99" y="467.19" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">头）</text><text x="135.99" y="495.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 设备通过UDP组播以太网与4台飞控计算机交</text><text x="135.99" y="524.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">互。</text></g><g id="pic-new" data-pptx-object="picture" data-pptx-frame="715.00 300.00 494.00 215.00"><image data-pptx-object="picture" data-pptx-frame="715.00 300.00 494.00 215.00" href="../images/hw_link.png" x="715.00" y="300.00" width="494.00" height="215.00" preserveAspectRatio="xMidYMid meet" /></g></svg>

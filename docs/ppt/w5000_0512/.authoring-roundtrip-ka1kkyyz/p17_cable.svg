@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">3.2.6 测试线缆</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  测试线缆</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 520.00 271.42" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 132.55 164.31 L 652.55 164.31 L 652.55 435.73 L 132.55 435.73 Z" fill="none" />
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">测试线缆共1套，长度3.5米（满足不低于3</text><text x="142.15" y="218.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">米的要求），非标自研，</text><text x="142.15" y="247.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">标识PL34-DL-Z-01。</text><text x="142.15" y="275.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 采用军绿色网套包裹，间隔0.5米进行绑</text><text x="142.15" y="304.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">扎；电缆屏蔽网与尾附件良好接触；</text><text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 被测端采用GJB599系列</text><text x="142.15" y="362.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">J599/26WF35PN航空插头，</text><text x="142.15" y="391.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">尾附件J1784/38-19W，具备防插错键</text><text x="142.15" y="419.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">位；</text><text x="142.15" y="448.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 设备端串口卡、离散量卡采用SCSI100</text><text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">插头，LAN 1～16采用RJ45水晶头；</text><text x="142.15" y="506.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 测试信号经DB37母头引出，高速信号经</text><text x="142.15" y="535.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">DB25母头引出；</text><text x="142.15" y="563.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 方案给出4台飞控计算机的逐引脚接线</text><text x="142.15" y="592.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">表，共约14页，验收时可逐点核对。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="680.00 240.00 400.00 362.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="680.00 240.00 400.00 362.00" href="../images/hw_cable.png" x="680.00" y="240.00" width="400.00" height="362.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

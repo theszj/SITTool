@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">4.2.7 状态显示与操作日志</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">状态显示与操作日志</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 537.00 271.42" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 132.55 164.31 L 669.55 164.31 L 669.55 435.73 L 132.55 435.73 Z" fill="none" />
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">状态显示模块根据指令执行反馈，</text><text x="142.15" y="217.11" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">更新构型状态、固化状态并记录操作日志。</text><text x="142.15" y="244.71" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 构型状态以CPU分类，用颜色标识构型结</text><text x="142.15" y="272.31" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">果：未构型灰色、构型成功绿色、构型失败红</text><text x="142.15" y="299.91" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">色；</text><text x="142.15" y="327.51" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 固化状态以CPU分类，用进度条标识固化进</text><text x="142.15" y="355.11" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">度：未固化白色、执行成功绿色、失败红色；</text><text x="142.15" y="382.71" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 操作日志以飞控计算机及CPU分类记录构</text><text x="142.15" y="410.31" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">型、固化、脚本指令以及板卡操作；</text><text x="142.15" y="437.91" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 所有指令均经由网络板卡发送至目标飞控计</text><text x="142.15" y="465.51" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">算机，因此每一条操作日志都可以关联到对应</text><text x="142.15" y="493.11" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">的网络板卡行为；</text><text x="142.15" y="520.71" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 记录事件包括发生时间（精确到秒）、事件</text><text x="142.15" y="548.31" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">和结果，对于操作失败的记录故障日志并以红</text><text x="142.15" y="575.91" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">色标记；</text><text x="142.15" y="603.51" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">◆ 记录从板卡管理界面发布的离散量板卡对飞</text><text x="142.15" y="631.11" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">控计算机设备的上电时间、上电次数以及本次</text><text x="142.15" y="658.71" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">操作结果。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="690.00 175.00 360.00 557.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="690.00 175.00 360.00 557.00" href="../images/sw_state_ui.png" x="690.00" y="175.00" width="360.00" height="557.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

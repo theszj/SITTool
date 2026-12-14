@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">3.1 硬件组成及原理</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="127 125.15 988.9 51.57" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 127 125.15 L 1115.9 125.15 L 1115.9 176.72 L 127 176.72 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="136.60" y="152.62" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  硬件组成及原理</text>
+</g>
+<g id="shape-5" data-pptx-object="group" data-pptx-shape-id="5" data-pptx-shape-scope="slide"><rect x="366.72" y="134.99979003" width="1240.34593176" height="4.79989501" fill="#000000" /></g><g id="shape-7" data-pptx-object="group" data-pptx-shape-id="7" data-pptx-shape-scope="slide"><rect x="126.99989501" y="200.86834646" width="1734.70047244" height="5.31979003" fill="#000000" /></g><g id="shape-8" data-pptx-object="group" data-pptx-shape-id="8" data-pptx-shape-scope="slide"><rect x="198.99979003" y="116.99989501" width="1635.76493438" height="4.81081365" fill="#000000" /></g><g id="shape-11" data-pptx-object="group" data-pptx-shape-id="11" data-pptx-shape-scope="slide"><rect x="187.21721785" y="106.22330709" width="1629.70918635" height="4.79989501" fill="#000000" /></g><g id="shape-13" data-pptx-object="shape" data-pptx-frame="126.39 182.79 570.00 271.42" data-pptx-prst="rect" data-pptx-shape-id="13" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 12" data-name="文本框 12">
+
+<path d="M 126.39 182.79 L 696.39 182.79 L 696.39 454.21 L 126.39 454.21 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+<text x="135.99" y="207.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">整套验证设备由工控机、操作台和测试线缆三</text><text x="135.99" y="236.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">部分组成，选型原则是选用工业级成熟通用</text><text x="135.99" y="265.59" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">件，便于后续更换与维修。</text><text x="135.99" y="294.39" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 工控机（内置32路离散量接口卡、16路串口仿</text><text x="135.99" y="323.19" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">真卡、千兆交换机）</text><text x="135.99" y="351.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 显示与显控部件（27寸显示器）</text><text x="135.99" y="380.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 操作台（非标单人一体式，内部12U机架空</text><text x="135.99" y="409.59" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">间）</text><text x="135.99" y="438.39" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 测试线缆（1套，长3.5米，被测端J599航空插</text><text x="135.99" y="467.19" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">头）</text><text x="135.99" y="495.99" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 设备通过UDP组播以太网与4台飞控计算机交</text><text x="135.99" y="524.79" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">互。</text></g><g id="pic-new" data-pptx-object="picture" data-pptx-frame="715.00 300.00 494.00 215.00"><image data-pptx-object="picture" data-pptx-frame="715.00 300.00 494.00 215.00" href="../images/hw_link.png" x="715.00" y="300.00" width="494.00" height="215.00" preserveAspectRatio="xMidYMid meet" /></g></svg>

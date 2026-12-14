@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.5 变量读取与变量下发</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  变量读取与变量下发</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">变量读写基于ELF符号解析得到的变量名与地址映</text><text x="146.03" y="222.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">射，是控制律验证的核心能力。</text><text x="146.03" y="249.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 变量读取：列举目标ELF文件的全局变量名称与类</text><text x="146.03" y="277.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">型，可按飞控计算机、CPU、ELF文件筛选；</text><text x="146.03" y="304.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 通过ELF符号解析还原变量的类型定义：</text><text x="146.03" y="332.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">基础类型关键字、指针层级、数组维度以及结构体/</text><text x="146.03" y="360.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">联合体成员链；</text><text x="146.03" y="387.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 界面能够显示C语言的全部基础数据类型，</text><text x="146.03" y="415.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">并展开结构体、联合体、数组等复合类型，</text><text x="146.03" y="442.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">使每个成员或元素都能被单独选取；</text><text x="146.03" y="470.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 变量下发：以全局变量选取为入口，按解析出的变</text><text x="146.03" y="498.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">量名以表格列举可被外部修改的全局变量名称与类</text><text x="146.03" y="525.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">型；</text><text x="146.03" y="553.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 写入支持8位、16位、32位写操作，通过写内存指</text><text x="146.03" y="580.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">令下发，&lt;大小&gt;字段由ELF解析得到的变量类型字</text><text x="146.03" y="608.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">节宽度确定，避免跨字节写入导致的数据错位；</text><text x="146.03" y="636.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 基于ELF解析得到的数组维度与成员链，</text><text x="146.03" y="663.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">对选取变量做错误检测，校验结构体成员字段与数组</text><text x="146.03" y="691.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">索引元素是否越界。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 240.00 360.00 184.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="760.00 240.00 360.00 184.00" href="../images/sw_varrd_ui.png" x="760.00" y="240.00" width="360.00" height="184.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

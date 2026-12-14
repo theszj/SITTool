@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>4.9.1 </tspan><tspan>功能概述</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">81</text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="34.61 389.16 373.18 42.41" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 34.61 389.16 L 407.8 389.16 L 407.8 431.57 L 34.61 431.57 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="92.21" y="412.1" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#36A9AC"><tspan>Ø   </tspan><tspan fill="#000000">嵌入式串口解析模块功能</tspan></text>
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="382.31 217.49 71.36 398.44" data-pptx-prst="leftBrace" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 453.68 615.93 A 35.68 5.95 0 0 1 417.99 609.98 L 417.99 422.65 A 35.68 5.95 0 0 0 382.31 416.71 A 35.68 5.95 0 0 0 417.99 410.76 L 417.99 223.43 A 35.68 5.95 0 0 1 453.68 217.49 Z M 453.68 615.93 A 35.68 5.95 0 0 1 417.99 609.98 L 417.99 422.65 A 35.68 5.95 0 0 0 382.31 416.71 A 35.68 5.95 0 0 0 417.99 410.76 L 417.99 223.43 A 35.68 5.95 0 0 1 453.68 217.49" stroke="#768394" stroke-width="1" fill="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="473.86 388.79 177.17 42.41" data-pptx-prst="rect" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 473.86 388.79 L 651.03 388.79 L 651.03 431.2 L 473.86 431.2 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="483.46" y="411.72" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000">数据接收解析：</text>
+</g>
+<g id="shape-11" data-pptx-object="shape" data-pptx-frame="473.86 590.79 177.17 42.41" data-pptx-prst="rect" data-pptx-source-ref="slide:11" data-pptx-semantic-object="shape">
+<path d="M 473.86 590.79 L 651.03 590.79 L 651.03 633.21 L 473.86 633.21 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="483.46" y="613.73" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000"><tspan>数据封装发送</tspan><tspan>：</tspan></text>
+</g>
+<g id="shape-12" data-pptx-object="shape" data-pptx-frame="473.86 186.79 177.17 42.41" data-pptx-prst="rect" data-pptx-source-ref="slide:12" data-pptx-semantic-object="shape">
+<path d="M 473.86 186.79 L 651.03 186.79 L 651.03 229.2 L 473.86 229.2 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="483.46" y="209.72" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000">串口初始化：</text>
+</g>
+<g id="shape-13" data-pptx-object="shape" data-pptx-frame="639.92 170.95 522.28 81.19" data-pptx-prst="rect" data-pptx-source-ref="slide:13" data-pptx-semantic-object="shape">
+<path d="M 639.92 170.95 L 1162.19 170.95 L 1162.19 252.14 L 639.92 252.14 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="649.52" y="193.88" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000" data-pptx-text-model="lines" data-paragraph-line-height="32"><tspan><tspan>串口初始化时，首先配置串口所需的</tspan><tspan>GPIO</tspan><tspan>，进而设置</tspan></tspan><tspan data-paragraph-line-break="1">串口中断，最后进行串口的初始化<tspan>。</tspan></tspan></text>
+</g>
+<g id="shape-14" data-pptx-object="shape" data-pptx-frame="639.92 350.02 558.47 119.96" data-pptx-prst="rect" data-pptx-source-ref="slide:14" data-pptx-semantic-object="shape">
+<path d="M 639.92 350.02 L 1198.39 350.02 L 1198.39 469.98 L 639.92 469.98 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="649.52" y="372.95" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000" data-pptx-text-model="lines" data-paragraph-line-height="32"><tspan><tspan>通过串口接收上位机</tspan><tspan>（测试验证设备）</tspan><tspan>发送的测试命令，</tspan></tspan><tspan data-paragraph-line-break="1">在接收到一帧完整数据后，对数据进行解析，解析出需要</tspan><tspan data-paragraph-line-break="1">执行的命令和相关参数<tspan>。</tspan></tspan></text>
+</g>
+<g id="shape-15" data-pptx-object="shape" data-pptx-frame="639.92 575.34 558.47 81.19" data-pptx-prst="rect" data-pptx-source-ref="slide:15" data-pptx-semantic-object="shape">
+<path d="M 639.92 575.34 L 1198.39 575.34 L 1198.39 656.52 L 639.92 656.52 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="649.52" y="598.27" text-anchor="start" xml:space="preserve" font-size="21.33" fill="#000000" data-pptx-text-model="lines" data-paragraph-line-height="32"><tspan><tspan>获取测试结果</tspan><tspan>，封装需要发送的数据通过串口将数据发送</tspan></tspan><tspan data-paragraph-line-break="1">至<tspan>上位机</tspan><tspan>。</tspan></tspan></text>
+</g></svg>

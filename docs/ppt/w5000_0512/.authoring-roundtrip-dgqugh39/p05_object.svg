@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">1.1 被测对象与测试需求</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="109.34 123.44 1061.15 148.35" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 109.34 123.44 L 1170.49 123.44 L 1170.49 271.79 L 109.34 271.79 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+
+<text x="118.94" y="150.91" text-anchor="start" xml:space="preserve" font-size="26" fill="#36A9AC">◆ W5000为大型货运无人机，其飞行控制系统为数字式电传飞控，<tspan x="118.94" dy="31.20">由3台主飞控计算机（FCC1～FCC3）、1台备份飞控计算机（BFCC）、5台驱动控</tspan><tspan x="118.94" dy="31.20">制器（CDU）和10台舵机组成；三台主飞控全部失效时由BFCC接管。</tspan><tspan x="118.94" dy="31.20">◆ 本设备的作用是：在地面把飞控计算机的内部应用软件与控制律拉进一个可观</tspan><tspan x="118.94" dy="31.20">测、可干预、可激励的环境，完成控制律集成验证——实时抓取内部数据（含控制</tspan><tspan x="118.94" dy="31.20">律模块中间变量）、改写内部变量、注入故障、完成软件构型与固化，</tspan><tspan x="118.94" dy="31.20">并对平台自身做健康自检。</tspan></text></g></svg>

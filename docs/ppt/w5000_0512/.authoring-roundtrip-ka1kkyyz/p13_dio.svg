@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">3.2.2 32路离散量输出卡</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  32路离散量输出卡</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 543.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 679.43 169.37 L 679.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">离散量选用阿尔泰PCI2374，一块卡提供32</text><text x="146.03" y="223.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">路离散量输入和32路离散量输出。</text><text x="146.03" y="252.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 高电平+3.3V～+30V，低电平0～+</text><text x="146.03" y="280.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">0.8V；最大输入电平范围0～+30V；</text><text x="146.03" y="309.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 输出状态三种：电源/开、电源/地（默</text><text x="146.03" y="338.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">认）、地/开，跳线选择；</text><text x="146.03" y="367.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 导通电阻1Ω（最大）；最大负载电压范围±</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">30V（取决于外部电源）；</text><text x="146.03" y="424.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 每台飞控计算机使用5路：</text><text x="146.03" y="453.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">GSE、DIF_RESET、DIF_ATT、</text><text x="146.03" y="482.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">DIF_FAIL_RESET、</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">DIF_FLASH_WR_EN；</text><text x="146.03" y="540.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 5路均为地开信号，不需外接电源，</text><text x="146.03" y="568.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">由板卡软件控制开关通断实现地开动作。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="700.00 280.00 420.00 243.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="700.00 280.00 420.00 243.00" href="../images/hw_pci2374.png" x="700.00" y="280.00" width="420.00" height="243.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

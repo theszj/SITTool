@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.5.5 ARINC818</tspan><tspan>数据卡</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">34</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">ARINC818</tspan><tspan fill="#000000">数据</tspan><tspan fill="#000000">卡</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 165.6 712.06 504.07" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 136.43 165.6 L 848.48 165.6 L 848.48 669.68 L 136.43 669.68 Z" fill="none" />
+
+
+<text x="146.03" y="190.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>ARINC818</tspan><tspan>测试卡选用华力创通</tspan><tspan>FZ-030103</tspan><tspan>。技术指标如下：</tspan></text>
+<text x="146.03" y="214.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>主机接口：</tspan><tspan>PCIe x4</tspan><tspan>；</tspan></text>
+<text x="146.03" y="238.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>符合</tspan><tspan>FC-FS</tspan><tspan>、</tspan><tspan>FC-AV</tspan><tspan>、</tspan><tspan>FC-ADVB</tspan><tspan>协议规范；</tspan></text>
+<text x="146.03" y="262.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>符合</tspan><tspan>ARINC818</tspan><tspan>协议规范；</tspan></text>
+<text x="146.03" y="286.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持光纤通信</tspan><tspan>Class1</tspan><tspan>、</tspan><tspan>Class3</tspan><tspan>服务；</tspan></text>
+<text x="146.03" y="310.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>提供</tspan><tspan>2</tspan><tspan>路独立</tspan><tspan>ARINC818</tspan><tspan>输出端口，支持冗余发送；</tspan></text>
+<text x="146.03" y="334.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>端口速率支持</tspan><tspan>1.0625Gbps</tspan><tspan>、</tspan><tspan>2.125Gbps</tspan><tspan>、</tspan><tspan>3.1875Gbps</tspan><tspan>、</tspan><tspan x="146.03" dy="24">4.25Gbps</tspan><tspan>可配置；</tspan></text>
+<text x="146.03" y="382.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持分辨率按照刷新周期分为以下：</tspan></text>
+<text x="146.03" y="406.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     4096*2160@30Hz</text>
+<text x="146.03" y="430.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     2048*1536@30Hz</text>
+<text x="146.03" y="454.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     2560*1440@30Hz</text>
+<text x="146.03" y="478.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     1920*1200@30Hz/60Hz</text>
+<text x="146.03" y="502.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     1920*1080@30Hz/60Hz</text>
+<text x="146.03" y="526.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     1680*1050@30Hz/60Hz</text>
+<text x="146.03" y="550.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     1600*900@30Hz/60Hz</text>
+<text x="146.03" y="574.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">     1400*1050@30Hz/60Hz</text>
+</g></svg>

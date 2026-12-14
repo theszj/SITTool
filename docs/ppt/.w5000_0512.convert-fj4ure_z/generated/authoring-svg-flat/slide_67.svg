@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>4.4.1 </tspan><tspan>任务及脚本的增删改查</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">67</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="53.19 137.12 573.34 412.92" data-pptx-prst="rect" data-pptx-source-ref="slide:20">
+
+<path d="M 53.19 137.12 L 626.53 137.12 L 626.53 550.04 L 53.19 550.04 Z" fill="none" stroke="none" />
+
+
+<text x="110.79" y="162.32" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>u  </tspan><tspan fill="#000000">功能</tspan><tspan fill="#000000">设计如右图所示：</tspan></text>
+<text x="110.79" y="198.32" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>u  </tspan><tspan fill="#000000">任务及脚本以</tspan><tspan fill="#000000">树的形式显示</tspan><tspan fill="#000000">：测试项目→测试</tspan><tspan fill="#000000">任务</tspan><tspan x="110.79" dy="36" fill="#000000">→</tspan><tspan fill="#000000">测试脚本</tspan><tspan fill="#000000">；</tspan></text>
+<text x="110.79" y="270.32" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>u  </tspan><tspan fill="#000000">用户可对界面上的</tspan><tspan fill="#000000">测试项目、测试任务、测试脚</tspan><tspan x="110.79" dy="36" fill="#000000">本</tspan><tspan fill="#000000">进行增加、删除、修改以及查看的操作</tspan><tspan fill="#000000">；</tspan></text>
+<text x="110.79" y="342.32" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>u  </tspan><tspan fill="#000000">同时</tspan><tspan fill="#000000">执行任务列表</tspan><tspan fill="#000000">也可</tspan><tspan fill="#000000">通过</tspan><tspan fill="#000000">获取相关的任务</tspan><tspan fill="#000000" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">XML</tspan><tspan fill="#000000">文</tspan><tspan x="110.79" dy="36" fill="#000000">件</tspan><tspan fill="#000000">进行信息填充；并实现对选中任务等进行</tspan><tspan fill="#000000">XML</tspan><tspan fill="#000000">文件</tspan><tspan x="110.79" dy="36" fill="#000000">的保存。</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="picture" data-pptx-frame="713.42 128.59 305.5 562.19" data-pptx-source-ref="slide:3">
+<image data-pptx-object="picture" data-pptx-frame="713.42 128.59 305.5 562.19" href="../images/image48.png" x="713.42" y="128.59" width="305.5" height="562.19" preserveAspectRatio="none" />
+</g></svg>

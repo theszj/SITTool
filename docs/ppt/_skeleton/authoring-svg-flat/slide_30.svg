@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.5.2 1394</tspan><tspan>总线仿真卡</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">30</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">1394</tspan><tspan fill="#000000" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif">总线仿真卡</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 167.77 503.57 504.07" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 136.43 167.77 L 640 167.77 L 640 671.84 L 136.43 671.84 Z" fill="none" />
+
+
+<text x="146.03" y="192.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>1394</tspan><tspan>总线仿真卡选用旭东的</tspan><tspan>SY-PCI-1394-3-</tspan><tspan x="146.03" dy="24">NODE</tspan><tspan>，板卡为</tspan><tspan>PCI</tspan><tspan>总线。主要技术指标如下：</tspan></text>
+<text x="146.03" y="240.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持</tspan><tspan>1394</tspan><tspan>网络通信，采用标准的</tspan><tspan>SAE </tspan><tspan x="146.03" dy="24">AS5643</tspan><tspan>协议格式；</tspan></text>
+<text x="146.03" y="288.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持</tspan><tspan>S100B</tspan><tspan>、</tspan><tspan>S200B</tspan><tspan>、</tspan><tspan>S400B</tspan><tspan>传输模式，且</tspan><tspan x="146.03" dy="24">模式可设置；</tspan></text>
+<text x="146.03" y="336.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持发起总线复位以及复位风暴配置；</tspan></text>
+<text x="146.03" y="360.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持节点端口禁止、使能操作；</tspan></text>
+<text x="146.03" y="384.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持点到点结构的互连和环网的拓扑结构</tspan><tspan x="146.03" dy="24">，支持闭环网络自动断开；</tspan></text>
+<text x="146.03" y="432.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>具备</tspan><tspan>CC/RN</tspan><tspan>节点的发送、接收功能，具备</tspan><tspan x="146.03" dy="24">BM</tspan><tspan>监控功能，总线根结点设置，环断开检测</tspan><tspan x="146.03" dy="24">，节点功能停止</tspan><tspan>/</tspan><tspan>启动；</tspan></text>
+<text x="146.03" y="504.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持接收数据上报属性（消息编号，通道</tspan><tspan x="146.03" dy="24">号，消息</tspan><tspan>ID</tspan><tspan>，消息偏移、消息</tspan><tspan>CRC</tspan><tspan>错误状态、</tspan><tspan x="146.03" dy="24">消息</tspan><tspan>VPC</tspan><tspan>错误状态、消息长度错误状态、消息</tspan><tspan x="146.03" dy="24">速率）；</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="753.53 158.58 359.33 503.57" transform="rotate(270 933.2 410.37)" data-pptx-source-ref="slide:6">
+<svg data-pptx-object="picture" data-pptx-frame="753.53 158.58 359.33 503.57" x="753.53" y="158.58" width="359.33" height="503.57" viewBox="0.0942 0.19023 0.83606 0.65969" preserveAspectRatio="none" overflow="hidden"><image href="../images/image18.png" x="0" y="0" width="1" height="1" preserveAspectRatio="none" /></svg>
+</g></svg>

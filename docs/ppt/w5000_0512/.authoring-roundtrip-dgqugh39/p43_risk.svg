@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">6.2 风险分析与进度</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-5" data-pptx-object="shape" data-pptx-frame="113.37 134.92 990.00 351.85" data-pptx-prst="rect" data-pptx-shape-id="5" data-pptx-shape-scope="slide" data-pptx-shape-name="Rectangle 1" data-name="Rectangle 1">
+
+<path d="M 113.37 134.92 L 1103.37 134.92 L 1103.37 486.77 L 113.37 486.77 Z" fill="none" stroke="none" />
+
+
+
+
+
+
+
+
+<text x="154.97" y="187.25" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">风险分析采用概率分布法对风险概率及后果绩效进行定性评估。</text><text x="154.97" y="216.05" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">→ 风险类别：产品风险、需求风险、相关性风险、管理风险、进度风险和开发环境风</text><text x="154.97" y="244.85" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">险六个类别；方案中逐条给出了应急措施与预防措施。</text><text x="154.97" y="273.65" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">→ 综合风险指数判据：1～5是不能接受的风险；6～9是不希望有的风险；</text><text x="154.97" y="302.45" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">10～17是有控制地接受的风险；18～20是不经评审即可接受的风险。</text><text x="154.97" y="331.25" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">→ 进度里程碑：T0+30天完成测试设备搭建和软件开发（方案评审节点）；</text><text x="154.97" y="360.05" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">T0+40天完成测试设备交付和验收评审；T0+45天完成设备的入所验收及挂牌。</text><text x="154.97" y="388.85" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">→ 我方额外识别的两类风险：一是目标机软件的交付节奏——调试代理的接口一旦明</text><text x="154.97" y="417.65" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">确，我方可以先行完成链路联调；二是非标件的采购加工周期（操作台、线缆），</text><text x="154.97" y="446.45" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">我方会单独跟踪并纳入进度计划。</text></g></svg>

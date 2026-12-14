@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.4 </tspan><tspan>测试运行控制模块</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">66</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="793.31 137.12 425.89 220.98" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 793.31 137.12 L 1219.2 137.12 L 1219.2 358.1 L 793.31 358.1 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="850.91" y="162.32" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#36A9AC" data-pptx-text-model="lines" data-paragraph-line-height="36"><tspan><tspan>u  </tspan><tspan fill="#000000">测试运行控制界面用于测试任务</tspan><tspan fill="#000000">、</tspan></tspan><tspan fill="#000000" data-paragraph-line-break="1">测试脚本的<tspan>执行，</tspan><tspan>实现</tspan><tspan>以</tspan><tspan>指示灯颜色</tspan></tspan><tspan fill="#000000" data-paragraph-line-break="1">变化来提示任务的<tspan>执行</tspan><tspan>状态，其界面</tspan></tspan><tspan fill="#000000" data-paragraph-line-break="1">初始设计以及具体功能如<tspan>图</tspan><tspan>所示：</tspan></tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="222 319.91 1700.51 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 222 319.91 L 1922.51 319.91 L 1922.51 324.71 L 222 324.71 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="222 245.16 1731.92 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 222 245.16 L 1953.92 245.16 L 1953.92 249.96 L 222 249.96 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-5" data-pptx-object="picture" data-pptx-frame="70.33 109.47 734.32 600.7" data-pptx-source-ref="slide:5">
+<image data-pptx-object="picture" data-pptx-frame="70.33 109.47 734.32 600.7" href="../images/image47.png" x="70.33" y="109.47" width="734.32" height="600.7" preserveAspectRatio="none" />
+</g></svg>

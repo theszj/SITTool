@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>4.7.4 </tspan><tspan>配电管理</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">77</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="32.14 127.7 607.86 430.37" data-pptx-prst="rect" data-pptx-source-ref="slide:20">
+
+<path d="M 32.14 127.7 L 640 127.7 L 640 558.07 L 32.14 558.07 Z" fill="none" stroke="none" />
+
+
+<text x="89.74" y="152.9" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">读取</tspan><tspan fill="#000000">XML</tspan><tspan fill="#000000">配置文件进行相关信息自动填充；</tspan></text>
+
+<text x="89.74" y="224.9" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">配电参数</tspan><tspan fill="#000000">设置有</tspan><tspan fill="#000000">过</tspan><tspan fill="#000000">压</tspan><tspan fill="#000000">保护阈值、过流保护阈值等数据</tspan><tspan x="89.74" dy="36" fill="#000000">；</tspan></text>
+
+<text x="89.74" y="332.9" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">界面提供一键上下电功能；</tspan><tspan fill="#000000">同时支持</tspan><tspan fill="#000000">各被测件的</tspan><tspan fill="#000000">上下</tspan><tspan x="89.74" dy="36" fill="#000000">电序列相关设置</tspan><tspan fill="#000000">。</tspan></text>
+
+<text x="89.74" y="440.9" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">配电管理界面设计如右图所示：</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="628.44 113.12 605.92 536.93" data-pptx-source-ref="slide:6">
+<image data-pptx-object="picture" data-pptx-frame="628.44 113.12 605.92 536.93" href="../images/image57.png" x="628.44" y="113.12" width="605.92" height="536.93" preserveAspectRatio="none" />
+</g></svg>

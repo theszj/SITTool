@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.8 </tspan><tspan>视频处理模块</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">79</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="490.11 119.39 426.81 42.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 490.11 119.39 L 916.92 119.39 L 916.92 161.8 L 490.11 161.8 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="547.71" y="142.32" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="21.33" fill="#36A9AC"><tspan>Ø   </tspan><tspan fill="#000000">界面设计如下所示：</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="175.19 241.03 44.9 281.64" data-pptx-prst="leftBrace" transform="rotate(180 197.64 381.85) translate(197.64 381.85) scale(-1 1) translate(-197.64 -381.85)" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 220.08 522.67 A 22.45 3.74 0 0 1 197.64 518.93 L 197.64 385.59 A 22.45 3.74 0 0 0 175.19 381.85 A 22.45 3.74 0 0 0 197.64 378.11 L 197.64 244.77 A 22.45 3.74 0 0 1 220.08 241.03 Z M 220.08 522.67 A 22.45 3.74 0 0 1 197.64 518.93 L 197.64 385.59 A 22.45 3.74 0 0 0 175.19 381.85 A 22.45 3.74 0 0 0 197.64 378.11 L 197.64 244.77 A 22.45 3.74 0 0 1 220.08 241.03" stroke="#768394" stroke-width="1" fill="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="234.6 235.14 234.87 315.04" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 234.6 235.14 L 469.48 235.14 L 469.48 550.18 L 234.6 550.18 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="244.2" y="260.34" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394" data-pptx-text-model="paragraphs" data-paragraph-line-height="36"><tspan><tspan>u   </tspan><tspan fill="#404040">视频编码解码</tspan></tspan><tspan data-paragraph-space-before="76"><tspan>u   </tspan><tspan fill="#404040">视频播放功能</tspan></tspan><tspan data-paragraph-space-before="76"><tspan>u   </tspan><tspan fill="#404040">视频数据发送</tspan></tspan></text>
+
+
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="16.44 362.53 158.75 51.84" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 16.44 362.53 L 175.19 362.53 L 175.19 414.37 L 16.44 414.37 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="26.04" y="387.73" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394"><tspan>u   </tspan><tspan fill="#404040">视频处理</tspan></text>
+</g>
+<g id="shape-10" data-pptx-object="picture" data-pptx-frame="469.48 167.78 733.97 487.39" data-pptx-source-ref="slide:10">
+<image data-pptx-object="picture" data-pptx-frame="469.48 167.78 733.97 487.39" href="../images/image59.png" x="469.48" y="167.78" width="733.97" height="487.39" preserveAspectRatio="none" />
+</g></svg>

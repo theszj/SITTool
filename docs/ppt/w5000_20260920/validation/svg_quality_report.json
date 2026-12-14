@@ -1,0 +1,492 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "F:\\Project\\VS_Project\\SITTool\\docs\\ppt\\w5000_20260920",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "40959f40017f77d69a1bd0c4595aada4a025073efcbdc6e1068a14b26a692d9a",
+    "file_count": 91,
+    "files": [
+      {
+        "file": "authoring-svg-flat/slide_01.svg",
+        "sha256": "cd7ab41d3f9e83d0af316b581f8b2b0cda4fa92aa20670edfb14f069b5d3c4c0"
+      },
+      {
+        "file": "authoring-svg-flat/slide_02.svg",
+        "sha256": "e149c6c6d8f96a6e218e5e15b5abcd7440972ab8db2dcf551f1baa3661adc9b1"
+      },
+      {
+        "file": "authoring-svg-flat/slide_03.svg",
+        "sha256": "7750101243a77487ec1b4d0704d78df8189ed8eaa109223f31cac8c752a10a6f"
+      },
+      {
+        "file": "authoring-svg-flat/slide_04.svg",
+        "sha256": "da3dd3c2d0b840dabdf9e1cf403abd49e7ba95eddc884e15b84708fa903341b0"
+      },
+      {
+        "file": "authoring-svg-flat/slide_05.svg",
+        "sha256": "723b7eb0d15020eb4096063642a24dd91c0b5ad3b752cccb74e16941ee2fd958"
+      },
+      {
+        "file": "authoring-svg-flat/slide_06.svg",
+        "sha256": "7688a3e1730316ac772b8d34dfbe33cb7d46269f31480ba935c891f345c17531"
+      },
+      {
+        "file": "authoring-svg-flat/slide_07.svg",
+        "sha256": "a1daa421b7278b7268133bfc589c33555a77e58aab0ce72faed4abd0058af052"
+      },
+      {
+        "file": "authoring-svg-flat/slide_08.svg",
+        "sha256": "62b8d0d73cbc3279b4e0f35d36496acfd62756cb26910dd89a8c4ac9f18c9913"
+      },
+      {
+        "file": "authoring-svg-flat/slide_09.svg",
+        "sha256": "fa1fae165be76a80e99dd1f113d5f61472d2a35e7b9caf6de71c2a1505ce560e"
+      },
+      {
+        "file": "authoring-svg-flat/slide_10.svg",
+        "sha256": "34d0a1d109f10578db295b365019e977caaf44278729487ed792f825d70bd376"
+      },
+      {
+        "file": "authoring-svg-flat/slide_11.svg",
+        "sha256": "2f581fa89476d980b3d22ff163105175cc073dd5bd38e488d2c82376ce680436"
+      },
+      {
+        "file": "authoring-svg-flat/slide_12.svg",
+        "sha256": "cf1437cf713df50b9f91555be83618e94345c99e5c70f41dd57aded2c20464c5"
+      },
+      {
+        "file": "authoring-svg-flat/slide_13.svg",
+        "sha256": "5bd92b394d998819ead1d1fe8d6ca7dd1a2c7058d048cff79d680eae7d3d488d"
+      },
+      {
+        "file": "authoring-svg-flat/slide_14.svg",
+        "sha256": "650a1c4e030da5e62d5d1f29bd7d2c813d151cdd5a09263d693248f1ff6081e7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_15.svg",
+        "sha256": "f012f34216aca26547e7615db425a74d21ec3ddbf0915077968806ad3ec4b9fd"
+      },
+      {
+        "file": "authoring-svg-flat/slide_16.svg",
+        "sha256": "af088f8a008d1fd73786d90333b44ea1134f68b97a7538529414c8df92dc6712"
+      },
+      {
+        "file": "authoring-svg-flat/slide_17.svg",
+        "sha256": "d421f0e92dc8ad947138c3ec890046e3b1179b16bf8481387dc17c2d09dad7ef"
+      },
+      {
+        "file": "authoring-svg-flat/slide_18.svg",
+        "sha256": "7e193c25097b7fbb492a288fba6abaa3a075a2bc462b81f8260bc4afb2b99c50"
+      },
+      {
+        "file": "authoring-svg-flat/slide_19.svg",
+        "sha256": "68018ccb55f56812b356d2c2566cf5b855256c9017eed859a4e2253a315b11ba"
+      },
+      {
+        "file": "authoring-svg-flat/slide_20.svg",
+        "sha256": "585d62a25956ec699def8ff905a22d42b4e58019797f4285b586fbe171fbaff4"
+      },
+      {
+        "file": "authoring-svg-flat/slide_21.svg",
+        "sha256": "949839d6a0e40508f8b61865dc6686dac3d0ce0525394fffa0c1986bd6f1dd69"
+      },
+      {
+        "file": "authoring-svg-flat/slide_22.svg",
+        "sha256": "0ec5dbc55dd650a56320e5e0c26a346e4fd1a7b7d43754082c9eb74a3b36742c"
+      },
+      {
+        "file": "authoring-svg-flat/slide_23.svg",
+        "sha256": "51557804eb1eb00114969d0e46f3ca9db9816f6bdacae407b5b5ace10fc23922"
+      },
+      {
+        "file": "authoring-svg-flat/slide_24.svg",
+        "sha256": "6ad3f7f76460624ed3feeef5efab5b40ad92c4f04b67efd7c601840d89b600be"
+      },
+      {
+        "file": "authoring-svg-flat/slide_25.svg",
+        "sha256": "f7086fd0e00c69dc4f7bbfd4092d8807e2c0b27886bec627b18b1b055bf14db4"
+      },
+      {
+        "file": "authoring-svg-flat/slide_26.svg",
+        "sha256": "f0939eb4ddf1f61b6790073c9e9ed56701f471215490a53e381b0b455a12688d"
+      },
+      {
+        "file": "authoring-svg-flat/slide_27.svg",
+        "sha256": "c12f08809aa01813d54785750d2eddec895aaf9d06d4bfc65c6e7647ff8524a7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_28.svg",
+        "sha256": "0ee0559f199af3a6527b653fd3c7c8ce8e8a01f30f16d0c9e038e1f51d2fa3d4"
+      },
+      {
+        "file": "authoring-svg-flat/slide_29.svg",
+        "sha256": "a5d530508312434b36a0dfc13a8550b8e9525f0cb66392d6cf99e05f9691ea87"
+      },
+      {
+        "file": "authoring-svg-flat/slide_30.svg",
+        "sha256": "da2d64cfab09821379a48c3feb14c17f0160faf67e49eaf425b6e702d8300070"
+      },
+      {
+        "file": "authoring-svg-flat/slide_31.svg",
+        "sha256": "842bebf708e3eac537227b9fb3623457795665be6fe80d7ce69335090f7b13f4"
+      },
+      {
+        "file": "authoring-svg-flat/slide_32.svg",
+        "sha256": "6b220d36ca91d0249472415bb52add68cdcc8c8d5405f18de7051a534351cd08"
+      },
+      {
+        "file": "authoring-svg-flat/slide_33.svg",
+        "sha256": "498dd988c4dd9c68e786cae960ec005378e6e6db9b8c9011ed53766bd5f82536"
+      },
+      {
+        "file": "authoring-svg-flat/slide_34.svg",
+        "sha256": "15562dd1f0e2715b20240b3c5279064e040a247ce58cbbc1c5d0c1ca4dca57c7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_35.svg",
+        "sha256": "a0ec30933f9d78bbdc6d510b18f2029fe56fc1526a841f5a5320aca3d10104ed"
+      },
+      {
+        "file": "authoring-svg-flat/slide_36.svg",
+        "sha256": "b1feb059bd8bdb444aea947267c831790409e4567ac5070e99506ed0c4b28749"
+      },
+      {
+        "file": "authoring-svg-flat/slide_37.svg",
+        "sha256": "f42f7ceb249230340c557859781b8bfe06f3936eb48ca7cd930efe1048d473a3"
+      },
+      {
+        "file": "authoring-svg-flat/slide_38.svg",
+        "sha256": "8b9c9fcfc8fa28699066649978db9ed9587e6968948792db693aa4c89e5c46ad"
+      },
+      {
+        "file": "authoring-svg-flat/slide_39.svg",
+        "sha256": "c33e70caa869388e8ef4f3eed3a47f60ee25dd420de06ae18f4cb8d838fbfc34"
+      },
+      {
+        "file": "authoring-svg-flat/slide_40.svg",
+        "sha256": "b7914a86a66270cf14d858b9c1fb004f2ffc4208ceab52705710144265b0c7a9"
+      },
+      {
+        "file": "authoring-svg-flat/slide_41.svg",
+        "sha256": "e1851930fd4ad08607a2bfd28aa64ee5e6b4138b625c4eebbdc89df0d93813f8"
+      },
+      {
+        "file": "authoring-svg-flat/slide_42.svg",
+        "sha256": "bc687294c76b86a69463922513d21ae3f97fd7c5aa8a66c98b1aef136f19eeaa"
+      },
+      {
+        "file": "authoring-svg-flat/slide_43.svg",
+        "sha256": "f7934e0760a6a3132c9180d0fd3d2416021deff954862d7791c97da3fdc3fcaa"
+      },
+      {
+        "file": "authoring-svg-flat/slide_44.svg",
+        "sha256": "f7fe29de597f5c984f39bfeb4facc546fd9e44702e1eb71bf1148db701553a2b"
+      },
+      {
+        "file": "authoring-svg-flat/slide_45.svg",
+        "sha256": "723136afea3df1c971859788d1afd57010a2e044e248c447ea1ddd8d822ecbc3"
+      },
+      {
+        "file": "authoring-svg-flat/slide_46.svg",
+        "sha256": "978a663bf5bdb4a59d884d8f6b4208dfc935e40fb23b6ac610996951f25578eb"
+      },
+      {
+        "file": "authoring-svg-flat/slide_47.svg",
+        "sha256": "b5c70d1254712ce52e156d1e417367c78025b7315416fc25042a98f2b47acc97"
+      },
+      {
+        "file": "authoring-svg-flat/slide_48.svg",
+        "sha256": "774b8f1d91b09bfff846bc2ae236bbb2ff9ba39863cd5c69df2eb0a481640434"
+      },
+      {
+        "file": "authoring-svg-flat/slide_49.svg",
+        "sha256": "943718a3817ed0482fb25debb7f379879c039414b21fe67159721297ffd9c03e"
+      },
+      {
+        "file": "authoring-svg-flat/slide_50.svg",
+        "sha256": "1f00ad7ffe7f9257d297ca541b29ef9c2a460572edcd626ba39e56f8f4f1de14"
+      },
+      {
+        "file": "authoring-svg-flat/slide_51.svg",
+        "sha256": "fe4679f568f699480d1002e4b7859a91049335e36a0ff5882a482a3ac71a5f36"
+      },
+      {
+        "file": "authoring-svg-flat/slide_52.svg",
+        "sha256": "f8fb4b567d29e68c56067ee02e8c2bb03bde07dac0065f5d26c4e151cde23fb0"
+      },
+      {
+        "file": "authoring-svg-flat/slide_53.svg",
+        "sha256": "031f0e437b637c96568a33d7431c871d7643874539288104633b2e3b33e29088"
+      },
+      {
+        "file": "authoring-svg-flat/slide_54.svg",
+        "sha256": "200fd96727e5da0d28f10e3343ff7d769ce411ccfd7f5d9dc7cc34a50d5404f8"
+      },
+      {
+        "file": "authoring-svg-flat/slide_55.svg",
+        "sha256": "406073edad896599ba806c3d687c24ef03b7ac2fa5e7dda10f5481457b08c61a"
+      },
+      {
+        "file": "authoring-svg-flat/slide_56.svg",
+        "sha256": "5cf580bcb73d957969585d2dd8f22e28a2f790e081d0cc3ed1cc1dfe920e2ab2"
+      },
+      {
+        "file": "authoring-svg-flat/slide_57.svg",
+        "sha256": "afff1f9c8d53971508d9945d642f312a31bdcb8f3b151108ebcf5b1795101be7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_58.svg",
+        "sha256": "42ae5ed834cd606bd8721f217a2cb7e6cac07d92137a12e5bddf8b1be31eee3a"
+      },
+      {
+        "file": "authoring-svg-flat/slide_59.svg",
+        "sha256": "745552da3cb6112584559d644ef060dce17b1478b8b2393ed145f14497733983"
+      },
+      {
+        "file": "authoring-svg-flat/slide_60.svg",
+        "sha256": "d6456f328ac937e5d06d61a082c5f9d32631c0245d922ce02d305ea205b6bf9b"
+      },
+      {
+        "file": "authoring-svg-flat/slide_61.svg",
+        "sha256": "15066749da353429cb9a903ba25f109692411598c8f7140856d4ad9d6735214b"
+      },
+      {
+        "file": "authoring-svg-flat/slide_62.svg",
+        "sha256": "3236eb3877d436f9ecb5a939cddb62b44abe8cafa4921e66873550875e71e9af"
+      },
+      {
+        "file": "authoring-svg-flat/slide_63.svg",
+        "sha256": "b9cd649181d17661d0f20aabbe4452f87c626455c5bdae387a5b0e87f61ff2fd"
+      },
+      {
+        "file": "authoring-svg-flat/slide_64.svg",
+        "sha256": "37d2eb6d01f67d23187842535aac17915e51b3d648d82bee4f26b2f7db984a3c"
+      },
+      {
+        "file": "authoring-svg-flat/slide_65.svg",
+        "sha256": "80b84f7a9b993201a734b878526daf8c57263e94b9a583c79a492a9f54550076"
+      },
+      {
+        "file": "authoring-svg-flat/slide_66.svg",
+        "sha256": "3b036ff38e54755889b53cd5fbedc86ad31b2181516b951b5404dd4750c30613"
+      },
+      {
+        "file": "authoring-svg-flat/slide_67.svg",
+        "sha256": "afdcbbb5cf14a1e8e68e2f5c37e7fe7ea7bf853b9ec68945033b970c4982d201"
+      },
+      {
+        "file": "authoring-svg-flat/slide_68.svg",
+        "sha256": "7c0c0640ded55857311c67a2287d2897a2e23b11d4fca9ed30e1c3d3136ac6b7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_69.svg",
+        "sha256": "15e6c6aabd57097bad4ee300b3c9ef9839aba2885332c495901d58d2555aa037"
+      },
+      {
+        "file": "authoring-svg-flat/slide_70.svg",
+        "sha256": "12882991fed5c06252c46dad7a1fb03923daf1ca6230d0682c1ef3a0bee9d12a"
+      },
+      {
+        "file": "authoring-svg-flat/slide_71.svg",
+        "sha256": "e93432a82b72fe2128faec0682ea24dcfa110611b60fc9692a20f2c572a5a462"
+      },
+      {
+        "file": "authoring-svg-flat/slide_72.svg",
+        "sha256": "5c30d7fde7f6d84e5e6b6a0da5f14b468f57d3cb64c17928619d6cac95ca513d"
+      },
+      {
+        "file": "authoring-svg-flat/slide_73.svg",
+        "sha256": "f6a4216e3cb8f1c2270f03f05f73b0143c9e99ec77cf360fe5e0d3e90735cd70"
+      },
+      {
+        "file": "authoring-svg-flat/slide_74.svg",
+        "sha256": "37d67b9b50feea2e06d407156a1d392f3bad1121bf0db82b1ef248821479b307"
+      },
+      {
+        "file": "authoring-svg-flat/slide_75.svg",
+        "sha256": "c9f3774d40ff51aecfed83a66030defbfd2b646cec92a49debe9d463621e88df"
+      },
+      {
+        "file": "authoring-svg-flat/slide_76.svg",
+        "sha256": "85f6962827ced99aadfb994e1b09a9b9aabfb122563bd8954ae1dfe95ccd90b1"
+      },
+      {
+        "file": "authoring-svg-flat/slide_77.svg",
+        "sha256": "5802d79e818ee64d755541d5a6d7f6b073b753574b171a2f5d70d5515e581391"
+      },
+      {
+        "file": "authoring-svg-flat/slide_78.svg",
+        "sha256": "1325bc79293de702c300e256c9dbd5d679da2fe9b3c0bba0dc3b309d081be139"
+      },
+      {
+        "file": "authoring-svg-flat/slide_79.svg",
+        "sha256": "001725f6444898f92e4449592e5218d445959486132a06627fb7a33f775281e7"
+      },
+      {
+        "file": "authoring-svg-flat/slide_80.svg",
+        "sha256": "94e073fa15110548be3cd3688212e3ae98af8336c3b97033756b34e7c79c5ccf"
+      },
+      {
+        "file": "authoring-svg-flat/slide_81.svg",
+        "sha256": "5a8c0afcfab61992998f1cc4212586819c8d7a58aaa61c5a26bf56005551c3fe"
+      },
+      {
+        "file": "authoring-svg-flat/slide_82.svg",
+        "sha256": "0c08590fa7e3f35d97d1d7aa0fc72e9970351930d419b3e275177ca7b45fa4b5"
+      },
+      {
+        "file": "authoring-svg-flat/slide_83.svg",
+        "sha256": "dae060b70b83a6c3e207326bde2f79d533327a7f575c5ceb69d170b673dd22e6"
+      },
+      {
+        "file": "authoring-svg-flat/slide_84.svg",
+        "sha256": "edc491a8b28249e8e1ffa9e93315660c7321c6bb61f67196f551b7b9fd2a3a36"
+      },
+      {
+        "file": "authoring-svg-flat/slide_85.svg",
+        "sha256": "6d27eb59022631341d9daf8829788f756b05f36a731b53799ea32534ce02a079"
+      },
+      {
+        "file": "authoring-svg-flat/slide_86.svg",
+        "sha256": "a6c4285086f358c8b72de32f75365b7345366262c4103cf30f148428e7b07f3c"
+      },
+      {
+        "file": "authoring-svg-flat/slide_87.svg",
+        "sha256": "28863b32b988103f6d625825ea8ea54caacf3f77f7d51a9e7e07fb1bc3edc075"
+      },
+      {
+        "file": "authoring-svg-flat/slide_88.svg",
+        "sha256": "9532151d903bfce8b8d0ea19d0005225d41a03ae9c37ddaefeb3523c637fc382"
+      },
+      {
+        "file": "authoring-svg-flat/t_emf.svg",
+        "sha256": "9a619cfdd7a4d240fa2256b2e2f33121ee4858a9245fa5bd0512d8cde846e89f"
+      },
+      {
+        "file": "authoring-svg-flat/t_png.svg",
+        "sha256": "fa39428f1eca632653524c8f1eb3d38d73869e7a3da6f77308084b815574e623"
+      },
+      {
+        "file": "page_plan.json",
+        "sha256": "61f61f63725b865f0ac525d758c09ce5affdfba26fe73aea8344372e08ddc07d"
+      }
+    ]
+  },
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 0,
+      "issues": []
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {},
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 0,
+    "totals": {
+      "text_elements": 0,
+      "image_placements": 0,
+      "icons": 0,
+      "svg_geometry_elements": 0,
+      "preset_shapes": 0,
+      "page_frame_elements": 0,
+      "marker_uses": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 0,
+      "icons": 0,
+      "presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": null,
+    "geometry_elements": {},
+    "preset_names": {},
+    "native_objects": {},
+    "image_page_max_frame_share_range": []
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "t_emf.svg",
+      "path": "F:\\Project\\VS_Project\\SITTool\\docs\\ppt\\w5000_20260920\\authoring-svg-flat\\t_emf.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 1,
+        "source_slide": 58,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 1,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 3,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "9a619cfdd7a4d240fa2256b2e2f33121ee4858a9245fa5bd0512d8cde846e89f"
+    },
+    {
+      "file": "t_png.svg",
+      "path": "F:\\Project\\VS_Project\\SITTool\\docs\\ppt\\w5000_20260920\\authoring-svg-flat\\t_png.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "output_page": 2,
+        "source_slide": 20,
+        "viewbox": "0 0 1280 720",
+        "edited_text_elements": 1,
+        "roundtrip_text_calibration": {
+          "factor": 0.0,
+          "measured_unchanged": 4,
+          "positive_unchanged": 0
+        }
+      },
+      "passed": true,
+      "source_sha256": "fa39428f1eca632653524c8f1eb3d38d73869e7a3da6f77308084b815574e623"
+    }
+  ]
+}

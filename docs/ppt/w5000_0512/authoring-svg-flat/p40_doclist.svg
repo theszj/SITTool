@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">5.2 文档交付清单</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">85</text>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="564.79 112.21 181.15 42.01" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 564.79 112.21 L 745.93 112.21 L 745.93 154.22 L 564.79 154.22 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="574.39" y="142.55" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" fill="#000000" font-weight="bold">文档交付清单</text>
+</g>
+<g id="shape-3" data-pptx-object="graphic-frame" data-pptx-frame="244.86 152.44 851.14 561.6" data-pptx-import-source="pptx" data-pptx-replacement-status="unsupported-table-style" data-pptx-source-ref="slide:3">
+<use data-icon="imported/flat_slide_85_ill01" data-pptx-asset-role="decoration" /><text x="286.51" y="167.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#FFFFFF">序号</text>
+<text x="544.46" y="167.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#FFFFFF">文件名称</text>
+<text x="816.88" y="167.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#FFFFFF">类型</text>
+<text x="984.5" y="167.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#FFFFFF">备注</text>
+<text x="286.51" y="187.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">1</text>
+<text x="544.46" y="187.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">方案及评审意见书</text>
+<text x="816.88" y="187.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="208.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">2</text>
+<text x="544.46" y="208.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">设计方案</text>
+<text x="816.88" y="208.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="229.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">3</text>
+<text x="544.46" y="229.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">技术说明书（含软件设计说明）</text>
+<text x="816.88" y="229.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="250.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">4</text>
+<text x="544.46" y="250.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">使用维护说明（含配置方法说明）</text>
+<text x="816.88" y="250.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="271.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">5</text>
+<text x="544.46" y="271.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">调试大纲、程序、记录</text>
+<text x="816.88" y="271.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="291.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">6</text>
+<text x="544.46" y="291.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">验收大纲、程序、记录</text>
+<text x="816.88" y="291.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="312.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">7</text>
+<text x="544.46" y="312.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">校准规范、记录表</text>
+<text x="816.88" y="312.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="333.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">8</text>
+<text x="544.46" y="333.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">有寿易损件清单</text>
+<text x="816.88" y="333.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="354.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">9</text>
+<text x="544.46" y="354.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">有寿易损件使用寿命及维护说明</text>
+<text x="816.88" y="354.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="375.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">10</text>
+<text x="544.46" y="375.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件说明文件</text>
+<text x="816.88" y="375.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="395.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">11</text>
+<text x="544.46" y="395.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件需求规格说明</text>
+<text x="816.88" y="395.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="416.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">12</text>
+<text x="544.46" y="416.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件设计说明</text>
+<text x="816.88" y="416.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="437.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">13</text>
+<text x="544.46" y="437.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件测试计划</text>
+<text x="816.88" y="437.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="458.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">14</text>
+<text x="544.46" y="458.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件测试报告</text>
+<text x="816.88" y="458.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="479.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">15</text>
+<text x="544.46" y="479.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件源码</text>
+<text x="816.88" y="479.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="499.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">16</text>
+<text x="544.46" y="499.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">目标程序</text>
+<text x="816.88" y="499.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="520.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">17</text>
+<text x="544.46" y="520.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">逻辑加载文件、逻辑开发和编译的环境</text>
+<text x="816.88" y="520.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="541.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">18</text>
+<text x="544.46" y="541.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000"><tspan>开发环境软件及</tspan><tspan>License</tspan></text>
+<text x="816.88" y="541.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">软件文件</text>
+<text x="286.51" y="562.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">19</text>
+<text x="544.46" y="562.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000"><tspan>软件接口说明（含驱动、</tspan><tspan>API</tspan><tspan>，测试接口等）</tspan></text>
+<text x="816.88" y="562.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">文件</text>
+<text x="286.51" y="583.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">20</text>
+<text x="544.46" y="583.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">设备连接简图</text>
+<text x="816.88" y="583.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="603.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">21</text>
+<text x="544.46" y="603.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">机加图纸</text>
+<text x="816.88" y="603.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="624.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">22</text>
+<text x="544.46" y="624.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000"><tspan>PCB</tspan><tspan>包</tspan></text>
+<text x="816.88" y="624.77" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="645.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">23</text>
+<text x="544.46" y="645.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">原理图</text>
+<text x="816.88" y="645.57" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="666.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">24</text>
+<text x="544.46" y="666.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">装焊图</text>
+<text x="816.88" y="666.37" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="687.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">25</text>
+<text x="544.46" y="687.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">元器件清单（整机、模块、试验机箱）</text>
+<text x="816.88" y="687.17" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<text x="286.51" y="707.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">26</text>
+<text x="544.46" y="707.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">接线表（线缆、母板）</text>
+<text x="816.88" y="707.97" text-anchor="middle" xml:space="preserve" font-size="17.33" fill="#000000">图纸</text>
+<use data-icon="imported/flat_slide_85_ill02" data-pptx-asset-role="decoration" /></g></svg>

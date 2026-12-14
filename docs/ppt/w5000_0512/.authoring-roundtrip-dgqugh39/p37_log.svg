@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.7 日志管理</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">日志管理</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">日志管理采用log4cplus作为日志系统，具有线程安全、</text><text x="146.03" y="220.97" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">灵活、多粒度控制的特点，可选择将日志输出到屏幕、</text><text x="146.03" y="247.37" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">文件、NT事件日志甚至远程服务器，并通过指定策略</text><text x="146.03" y="273.77" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">对日志进行定期备份。</text><text x="146.03" y="300.17" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 初始化日志模块：读取并加载日志模块的配置文件；</text><text x="146.03" y="326.57" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 日志显示模块：在软件调试时把日志输出并显示到控</text><text x="146.03" y="352.97" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">制台；</text><text x="146.03" y="379.37" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 日志按功能分类存放：按任务类别把日志存放到不同</text><text x="146.03" y="405.77" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">路径，便于后期查看；</text><text x="146.03" y="432.17" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 日志写入模块：使用log4cplus的Appender按上下文把</text><text x="146.03" y="458.57" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">日志记录到具体的外围设备；</text><text x="146.03" y="484.97" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 运行日志格式统一：每条日志记录包含精确到毫秒的</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">时间戳、日志级别（INFO、WARN、ERROR）以</text><text x="146.03" y="537.77" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">及具体的事件描述；</text><text x="146.03" y="564.17" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 覆盖系统启动、数据库连接建立、语言设置、文件访</text><text x="146.03" y="590.57" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">问等各类运行时行为；</text><text x="146.03" y="616.97" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 运行日志中详细记录了操作的结果反馈及失败原因，</text><text x="146.03" y="643.37" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">并附带线程名称、连接名称、文件路径等上下文信息；</text><text x="146.03" y="669.77" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">◆ 需求要求运行日志记录时间精确到秒，实际实现已精</text><text x="146.03" y="696.17" text-anchor="start" xml:space="preserve" font-size="22" fill="#000000">确到毫秒。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 200.00 360.00 318.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="760.00 200.00 360.00 318.00" href="../images/dg_log.emf" x="760.00" y="200.00" width="360.00" height="318.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

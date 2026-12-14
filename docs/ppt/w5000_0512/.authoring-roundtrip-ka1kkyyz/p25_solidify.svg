@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.3 软件固化</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  软件固化</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">软件固化面向已构型成功的飞控计算机CPU执</text><text x="146.03" y="223.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">行，支持把不同路径的BIN文件写入指定的内存</text><text x="146.03" y="252.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">地址。</text><text x="146.03" y="280.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 固化操作以固化配置表为数据驱动核心：</text><text x="146.03" y="309.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">配置表记录每条固化项的固化文件路径和目标地</text><text x="146.03" y="338.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">址；</text><text x="146.03" y="367.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 固化时由指令下发模块按表逐条组包下发，</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">使固化逻辑与界面交互解耦；</text><text x="146.03" y="424.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 每一个CPU一张固化配置表，支持新建、删</text><text x="146.03" y="453.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">除、全部删除、保存和固化；</text><text x="146.03" y="482.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 新建固化表时发送空间地址查询指令获取CPU</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">的存储空间地址信息，解析反馈后把可用地址列表</text><text x="146.03" y="540.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">回填到地址候选集；</text><text x="146.03" y="568.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 固化执行时依据文件大小按偏移量把文件内容拆</text><text x="146.03" y="597.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">分为多包，组合为固化命令下发；</text><text x="146.03" y="626.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">u 根据接收端的反馈结果确定是否发送下一包，</text><text x="146.03" y="655.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">并更新发送进度。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 210.00 360.00 256.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="760.00 210.00 360.00 256.00" href="../images/sw_fix_ui.png" x="760.00" y="210.00" width="360.00" height="256.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

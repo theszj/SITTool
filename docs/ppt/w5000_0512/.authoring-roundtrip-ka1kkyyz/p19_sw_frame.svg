@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">软件设计整体框架</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="95.95 136.56 174.39 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 95.95 136.56 L 270.34 136.56 L 270.34 187.97 L 95.95 187.97 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="105.55" y="164.02" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  软件框架</text>
+</g>
+<g id="shape-5" data-pptx-object="group" data-pptx-shape-id="5" data-pptx-shape-scope="slide"><rect x="165.35989501" y="233.97375328" width="1742.22425197" height="5.14110236" fill="#000000" /></g><g id="shape-7" data-pptx-object="group" data-pptx-shape-id="7" data-pptx-shape-scope="slide"><rect x="70.33322835" y="187.96745407" width="1965.75412073" height="4.79989501" fill="#000000" /></g><g id="shape-9" data-pptx-object="group" data-pptx-shape-id="9" data-pptx-shape-scope="slide"><rect x="95.95170604" y="174.54540682" width="2167.0064042" height="4.79989501" fill="#000000" /></g><g id="pic-new" data-pptx-object="picture" data-pptx-frame="290.00 200.00 700.00 500.00"><image data-pptx-object="picture" data-pptx-frame="290.00 200.00 700.00 500.00" href="../images/sw_arch.emf" x="290.00" y="200.00" width="700.00" height="500.00" preserveAspectRatio="xMidYMid meet" /></g></svg>

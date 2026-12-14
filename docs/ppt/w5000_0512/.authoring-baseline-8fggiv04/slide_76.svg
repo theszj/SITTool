@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>4.7.3 </tspan><tspan>用户管理</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">76</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="31.3 137.33 500.07 473.99" data-pptx-prst="rect" data-pptx-source-ref="slide:20">
+
+<path d="M 31.3 137.33 L 531.37 137.33 L 531.37 611.33 L 31.3 611.33 Z" fill="none" stroke="none" />
+
+
+<text x="88.9" y="162.53" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">超级权限用户可打开并操作该用户管理界</tspan><tspan x="88.9" dy="36" fill="#000000">面；</tspan></text>
+
+<text x="88.9" y="270.53" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">用户信息界面以表格形式显示用户相关信</tspan><tspan x="88.9" dy="36" fill="#000000">息。</tspan></text>
+
+<text x="88.9" y="378.53" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">用户管理界面提供用户信息的增删改查</tspan><tspan fill="#000000">功</tspan><tspan x="88.9" dy="36" fill="#000000">能</tspan><tspan fill="#000000">。</tspan></text>
+
+<text x="88.9" y="486.53" text-anchor="start" xml:space="preserve" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">其界面设计如图所示：</tspan></text>
+</g>
+<g id="shape-5" data-pptx-object="picture" data-pptx-frame="522.42 118.17 680.33 483.67" data-pptx-source-ref="slide:5">
+<image data-pptx-object="picture" data-pptx-frame="522.42 118.17 680.33 483.67" href="../images/image56.png" x="522.42" y="118.17" width="680.33" height="483.67" preserveAspectRatio="none" />
+</g></svg>

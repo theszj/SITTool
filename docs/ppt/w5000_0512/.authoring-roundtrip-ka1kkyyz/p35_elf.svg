@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.5 ELF符号信息管理</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  ELF符号信息管理</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 613.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 749.43 169.37 L 749.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">ELF符号信息管理是控制律验证功能的前置支撑，</text><text x="146.03" y="219.77" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">实现对飞控计算机ELF文件的配置与解析。</text><text x="146.03" y="244.97" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 第一阶段静态头部扫描（readelf）：读取ELF文件头，</text><text x="146.03" y="270.17" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">获取魔数校验、节区头表偏移与节区数量，</text><text x="146.03" y="295.37" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">确认文件格式与位宽；</text><text x="146.03" y="320.57" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 读取节区头表定位符号表与DWARF调试信息节区；</text><text x="146.03" y="345.77" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">遍历符号条目，筛选绑定属性为全局、符号类型非函数的</text><text x="146.03" y="370.97" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">条目；</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 结合DWARF调试信息中的描述，还原变量的C类型关</text><text x="146.03" y="421.37" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">键字、指针层级、数组维度及结构体/联合体成员链，</text><text x="146.03" y="446.57" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">生成“变量名—类型定义”的中间XML文件；</text><text x="146.03" y="471.77" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 第二阶段动态加载与地址绑定（GDB）：</text><text x="146.03" y="496.97" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">基于第一阶段生成的中间描述文件，调用GDB加载同一</text><text x="146.03" y="522.17" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">ELF文件，利用符号表建立变量名到地址的映射；</text><text x="146.03" y="547.37" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 对数组按元素步长、对结构体/联合体按成员偏移逐级累</text><text x="146.03" y="572.57" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">加，得到数组元素与结构体成员的具体十六进制地址；</text><text x="146.03" y="597.77" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 最终输出“变量—地址”映射XML文件，作为后续变量监</text><text x="146.03" y="622.97" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">控与数据注入的地址基准；</text><text x="146.03" y="648.17" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">u 两阶段解耦：readelf完成静态类型提取、GDB完成动态</text><text x="146.03" y="673.37" text-anchor="start" xml:space="preserve" font-size="21" fill="#000000">地址绑定，以此保障地址基准的准确性。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="770.00 175.00 340.00 378.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="770.00 175.00 340.00 378.00" href="../images/dg_elf.emf" x="770.00" y="175.00" width="340.00" height="378.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

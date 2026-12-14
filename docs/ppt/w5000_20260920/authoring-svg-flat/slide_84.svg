@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">产品交付清单</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">84</text>
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="524.76 123.46 181.15 42.01" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 524.76 123.46 L 705.91 123.46 L 705.91 165.46 L 524.76 165.46 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="534.36" y="153.79" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="26.67" fill="#000000" font-weight="bold"><tspan>产品</tspan><tspan>交付</tspan><tspan>清单</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="graphic-frame" data-pptx-frame="138.46 165.46 1025.54 354.67" data-pptx-import-source="pptx" data-pptx-replacement-status="unsupported-table-style" data-pptx-source-ref="slide:6">
+<use data-icon="imported/flat_slide_84_ill01" data-pptx-asset-role="decoration" /><text x="177.64" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">序号</text>
+<text x="382.52" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">名称</text>
+<text x="690.19" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">规格</text>
+<text x="871.63" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">单位</text>
+<text x="950.55" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">数量</text>
+<text x="1077.01" y="181.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#FFFFFF">备注</text>
+<text x="177.64" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="382.52" y="210.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">机柜</text>
+<text x="690.19" y="210.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">非标定制</text>
+<text x="871.63" y="210.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">套</text>
+<text x="950.55" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="210.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">18U</text>
+<text x="177.64" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">2</text>
+<text x="382.52" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>KVM</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">切换器</tspan></text>
+<text x="690.19" y="240.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">HL-5908</text>
+<text x="871.63" y="240.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">台</text>
+<text x="950.55" y="240.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="240.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<text x="177.64" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">3</text>
+<text x="382.52" y="270" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">电源时序器</text>
+<text x="690.19" y="270" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">RS80S</text>
+<text x="871.63" y="270" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">台</text>
+<text x="950.55" y="270" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="270" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<text x="177.64" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">4</text>
+<text x="382.52" y="299.55" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">可编程直流电源</text>
+<text x="690.19" y="299.55" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">IT6722A</text>
+<text x="871.63" y="299.55" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">台</text>
+<text x="950.55" y="299.55" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">4</text>
+<text x="1077.01" y="299.55" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<text x="177.64" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">5</text>
+<text x="382.52" y="329.11" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">工控机</text>
+<text x="690.19" y="329.11" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">ACP-4010</text>
+<text x="871.63" y="329.11" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">套</text>
+<text x="950.55" y="329.11" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="329.11" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<text x="177.64" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">6</text>
+<text x="382.52" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>1394</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线仿真卡</tspan></text>
+<text x="690.19" y="358.66" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">SY-PCI-1394-3-NODE</text>
+<text x="871.63" y="358.66" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">张</text>
+<text x="950.55" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="358.66" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>PCI</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线</tspan></text>
+<text x="177.64" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">7</text>
+<text x="382.52" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>CAN</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线仿真卡</tspan></text>
+<text x="690.19" y="388.22" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">PCIe-9140I</text>
+<text x="871.63" y="388.22" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">张</text>
+<text x="950.55" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">2</text>
+<text x="1077.01" y="388.22" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>PCIe</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线</tspan></text>
+<text x="177.64" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">8</text>
+<text x="382.52" y="417.77" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">串口卡</text>
+<text x="690.19" y="417.77" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">CP-118EL-A</text>
+<text x="871.63" y="417.77" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">张</text>
+<text x="950.55" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">2</text>
+<text x="1077.01" y="417.77" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>PCIe</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线</tspan></text>
+<text x="177.64" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">9</text>
+<text x="382.52" y="447.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000"><tspan>ARINC818</tspan><tspan>数据卡</tspan></text>
+<text x="690.19" y="447.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">FZ-030103</text>
+<text x="871.63" y="447.33" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">张</text>
+<text x="950.55" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="447.33" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>PCIe</tspan><tspan font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif">总线</tspan></text>
+<text x="177.64" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">10</text>
+<text x="382.52" y="476.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">信号调理设备</text>
+<text x="690.19" y="476.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">非标定制</text>
+<text x="871.63" y="476.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">套</text>
+<text x="950.55" y="476.89" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="1077.01" y="476.89" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<text x="177.64" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">11</text>
+<text x="382.52" y="506.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">配套线缆</text>
+<text x="690.19" y="506.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">非标定制</text>
+<text x="871.63" y="506.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">套</text>
+<text x="950.55" y="506.44" text-anchor="middle" xml:space="preserve" font-family="&quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">5</text>
+<text x="1077.01" y="506.44" text-anchor="middle" xml:space="preserve" font-size="18.67" fill="#000000">无</text>
+<use data-icon="imported/flat_slide_84_ill02" data-pptx-asset-role="decoration" /></g></svg>

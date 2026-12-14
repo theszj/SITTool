@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><g id="shape-46" data-pptx-object="group" data-pptx-frame="70.33 163.38 1197.15 491.78" data-pptx-shape-id="46" data-pptx-shape-scope="slide" data-pptx-shape-name="组合 45" data-name="组合 45">
+<g id="shape-47" data-pptx-object="group" data-pptx-shape-id="47" data-pptx-shape-scope="slide"><rect x="70.33322835" y="215.74712925" width="1137.43159286" height="439.41958991" fill="#000000" /></g>
+<g id="shape-48" data-pptx-object="shape" data-pptx-frame="114.72 226.91 1093.05 271.42" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="48" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 47" data-name="文本框 47">
+<path d="M 114.72 226.91 L 1207.76 226.91 L 1207.76 498.33 L 114.72 498.33 Z" fill="none" data-pptx-part="geometry" />
+
+
+
+<text x="124.32" y="252.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 操作系统：Windows 7专业版；配置文件：XML格式；角色权限：4级；<tspan x="124.32" dy="28.80">◆ 指令响应：≤10ms；心跳周期：5s；变量操作：8/16/32位；数据类型：全部C语言类型；</tspan><tspan x="124.32" dy="28.80">◆ 日志格式：TXT，精确到秒；日志命名：功能缩写+日志类型+记录时间；</tspan><tspan x="124.32" dy="28.80">◆ 软件功能构成：基于角色的权限管理、测试控制功能、控制律验证功能、实时资源管理功能；</tspan><tspan x="124.32" dy="28.80">◆ 支撑功能：平台健康管理功能、日志记录功能；</tspan><tspan x="124.32" dy="28.80">◆ 软件以Windows 7为目标运行平台，开发、编译与运行均在离线环境下进行，</tspan><tspan x="124.32" dy="28.80">不依赖外部网络资源；</tspan><tspan x="124.32" dy="28.80">◆ 软件与测试的配置全部采用XML格式文件，保证研制过程的隔离性与配置数据的本地可控。</tspan></text></g>
+<g id="shape-49" data-pptx-object="shape" data-pptx-frame="94.07 163.38 1173.41 52.43" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="49" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 48" data-name="文本框 48">
+<path d="M 94.07 163.38 L 1267.48 163.38 L 1267.48 215.82 L 94.07 215.82 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="103.67" y="188.58" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="24" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan>软件技术指标</tspan></text>
+</g>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">2 技术要求</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g></svg>

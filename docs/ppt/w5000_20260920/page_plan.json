@@ -1,0 +1,13 @@
+{
+ "schema": "ppt-master.roundtrip-page-plan.v1",
+ "pages": [
+  {
+   "source_slide": 58,
+   "svg": "t_emf.svg"
+  },
+  {
+   "source_slide": 20,
+   "svg": "t_png.svg"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.1 指令下发模块与协议总表</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">19</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">指令下发模块</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 1050.00 474.99" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 132.55 164.31 L 1182.55 164.31 L 1182.55 639.30 L 132.55 639.30 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">指令下发模块实现将构型、固化、脚本等操作以指令形式通过UDP网络通信下发，</text><text x="142.15" y="218.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">支持与至多四台飞控计算机（三台FCC与一台BFCC）交互。</text><text x="142.15" y="247.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">指令下发以“请求—应答”的方式完成一个指令循环：发送前模块按协议总表组装命令</text><text x="142.15" y="275.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">帧，并完成应答的接收、应答合法性验证与执行反馈提取。</text><text x="142.15" y="304.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 帧结构：帧头0x33AA（发送）/0x44AA（回复）；当前包长度；命令类型；</text><text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">目标CPU号；当前包号；总包数；目标地址；负载；校验位；帧尾0x55AA；</text><text x="142.15" y="362.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 命令类型共11种：0x01运行、0x02停止、0x03复位、0x04复位-停止、0x05读取内存、</text><text x="142.15" y="391.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">0x06写入内存、0x07延时、0x08构型、0x09固化、0x10地址查询、0x11空间信息；</text><text x="142.15" y="419.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 目标CPU号0x00～0x07，从FCC1的CPU1一直到BFCC的CPU2，共8个；</text><text x="142.15" y="448.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 负载格式——读取内存：M&lt;elfName&gt;,&lt;地址&gt;,&lt;大小&gt;；写入内存：</text><text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">M&lt;地址&gt;,&lt;大小&gt;,&lt;写入数据&gt;；构型命令：ElfStruct:file1.elf,file2.elf…；</text><text x="142.15" y="506.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 校验位按负载异或计算，组帧采用大端序。</text></g></svg>

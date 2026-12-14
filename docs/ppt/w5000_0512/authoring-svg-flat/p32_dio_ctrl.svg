@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.3.2 离散量采集与输出</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">27</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">离散量采集与输出</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">离散量板卡实现飞控计算机设备的通断控制与状态</text><text x="146.03" y="223.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">采集。</text><text x="146.03" y="252.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 软件支持对离散量进行实时采集并反馈到界面</text><text x="146.03" y="280.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">中；</text><text x="146.03" y="309.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 用户可对单个离散量输出通道独立设置输出状</text><text x="146.03" y="338.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">态，即开或关；</text><text x="146.03" y="367.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 可按飞控计算机（FCC1、FCC2、FCC3、</text><text x="146.03" y="396.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">BFCC）为划分维度，对同一台飞控计算机下的</text><text x="146.03" y="424.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">所有离散量输出通道进行全开或全关的批量操作；</text><text x="146.03" y="453.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 每个CPU使用5路离散量：</text><text x="146.03" y="482.57" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">GSE、DIF_RESET、DIF_ATT、</text><text x="146.03" y="511.37" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">DIF_FAIL_RESET、</text><text x="146.03" y="540.17" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">DIF_FLASH_WR_EN；</text><text x="146.03" y="568.97" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 均为地开信号，不需要外接电源，通过离散量板</text><text x="146.03" y="597.77" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">卡软件控制开关通断即可实现地开动作。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 220.00 360.00 273.00" data-pptx-source-ref="slide:6">
+<image data-pptx-object="picture" data-pptx-frame="760.00 220.00 360.00 273.00" href="../images/sw_di_out_ui.png" x="760.00" y="220.00" width="360.00" height="273.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

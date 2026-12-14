@@ -1,0 +1,685 @@
+{
+  "masters": [
+    {
+      "file": "master_01_slideMaster1.svg",
+      "partPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml"
+    }
+  ],
+  "layouts": [
+    {
+      "file": "layout_01_slideLayout1.svg",
+      "partPath": "ppt/slideLayouts/slideLayout1.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": false
+    },
+    {
+      "file": "layout_02_slideLayout2.svg",
+      "partPath": "ppt/slideLayouts/slideLayout2.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": false
+    },
+    {
+      "file": "layout_03_slideLayout3.svg",
+      "partPath": "ppt/slideLayouts/slideLayout3.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": true
+    },
+    {
+      "file": "layout_04_slideLayout4.svg",
+      "partPath": "ppt/slideLayouts/slideLayout4.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": false
+    },
+    {
+      "file": "layout_05_slideLayout5.svg",
+      "partPath": "ppt/slideLayouts/slideLayout5.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": true
+    },
+    {
+      "file": "layout_06_slideLayout6.svg",
+      "partPath": "ppt/slideLayouts/slideLayout6.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": false
+    },
+    {
+      "file": "layout_07_slideLayout7.svg",
+      "partPath": "ppt/slideLayouts/slideLayout7.xml",
+      "master": "master_01_slideMaster1.svg",
+      "parentPartPath": "ppt/slideMasters/slideMaster1.xml",
+      "themePath": "ppt/theme/theme1.xml",
+      "showMasterShapes": true
+    }
+  ],
+  "slides": [
+    {
+      "file": "slide_01.svg",
+      "index": 1,
+      "layout": "layout_01_slideLayout1.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_02.svg",
+      "index": 2,
+      "layout": "layout_04_slideLayout4.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_03.svg",
+      "index": 3,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_04.svg",
+      "index": 4,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_05.svg",
+      "index": 5,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_06.svg",
+      "index": 6,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_07.svg",
+      "index": 7,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_08.svg",
+      "index": 8,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_09.svg",
+      "index": 9,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_10.svg",
+      "index": 10,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_11.svg",
+      "index": 11,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_12.svg",
+      "index": 12,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_13.svg",
+      "index": 13,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_14.svg",
+      "index": 14,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_15.svg",
+      "index": 15,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_16.svg",
+      "index": 16,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_17.svg",
+      "index": 17,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_18.svg",
+      "index": 18,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_19.svg",
+      "index": 19,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_20.svg",
+      "index": 20,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_21.svg",
+      "index": 21,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_22.svg",
+      "index": 22,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_23.svg",
+      "index": 23,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_24.svg",
+      "index": 24,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_25.svg",
+      "index": 25,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_26.svg",
+      "index": 26,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_27.svg",
+      "index": 27,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_28.svg",
+      "index": 28,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_29.svg",
+      "index": 29,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_30.svg",
+      "index": 30,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_31.svg",
+      "index": 31,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_32.svg",
+      "index": 32,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_33.svg",
+      "index": 33,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_34.svg",
+      "index": 34,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_35.svg",
+      "index": 35,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_36.svg",
+      "index": 36,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_37.svg",
+      "index": 37,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_38.svg",
+      "index": 38,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_39.svg",
+      "index": 39,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_40.svg",
+      "index": 40,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_41.svg",
+      "index": 41,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_42.svg",
+      "index": 42,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_43.svg",
+      "index": 43,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_44.svg",
+      "index": 44,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_45.svg",
+      "index": 45,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_46.svg",
+      "index": 46,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_47.svg",
+      "index": 47,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_48.svg",
+      "index": 48,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_49.svg",
+      "index": 49,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_50.svg",
+      "index": 50,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_51.svg",
+      "index": 51,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_52.svg",
+      "index": 52,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_53.svg",
+      "index": 53,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_54.svg",
+      "index": 54,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_55.svg",
+      "index": 55,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_56.svg",
+      "index": 56,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_57.svg",
+      "index": 57,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_58.svg",
+      "index": 58,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_59.svg",
+      "index": 59,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_60.svg",
+      "index": 60,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_61.svg",
+      "index": 61,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_62.svg",
+      "index": 62,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_63.svg",
+      "index": 63,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_64.svg",
+      "index": 64,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_65.svg",
+      "index": 65,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_66.svg",
+      "index": 66,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_67.svg",
+      "index": 67,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_68.svg",
+      "index": 68,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_69.svg",
+      "index": 69,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_70.svg",
+      "index": 70,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_71.svg",
+      "index": 71,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_72.svg",
+      "index": 72,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_73.svg",
+      "index": 73,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_74.svg",
+      "index": 74,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_75.svg",
+      "index": 75,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_76.svg",
+      "index": 76,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_77.svg",
+      "index": 77,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_78.svg",
+      "index": 78,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_79.svg",
+      "index": 79,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_80.svg",
+      "index": 80,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_81.svg",
+      "index": 81,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_82.svg",
+      "index": 82,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_83.svg",
+      "index": 83,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_84.svg",
+      "index": 84,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_85.svg",
+      "index": 85,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_86.svg",
+      "index": 86,
+      "layout": "layout_02_slideLayout2.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_87.svg",
+      "index": 87,
+      "layout": "layout_07_slideLayout7.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    },
+    {
+      "file": "slide_88.svg",
+      "index": 88,
+      "layout": "layout_06_slideLayout6.svg",
+      "master": "master_01_slideMaster1.svg",
+      "showInheritedShapes": true
+    }
+  ]
+}

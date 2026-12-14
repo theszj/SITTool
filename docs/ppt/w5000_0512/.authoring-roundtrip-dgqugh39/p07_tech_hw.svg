@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;宋体&quot;, sans-serif"><g id="shape-46" data-pptx-object="group" data-pptx-frame="70.33 163.38 1197.15 513.45" data-pptx-shape-id="46" data-pptx-shape-scope="slide" data-pptx-shape-name="组合 45" data-name="组合 45">
+<g id="shape-47" data-pptx-object="group" data-pptx-shape-id="47" data-pptx-shape-scope="slide"><rect x="70.33322835" y="218.05404808" width="1137.43159286" height="458.77986268" fill="#000000" /></g>
+<g id="shape-48" data-pptx-object="shape" data-pptx-frame="114.72 229.71 1093.05 358.67" data-pptx-prst="rect" data-pptx-shape-id="48" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 47" data-name="文本框 47">
+
+<path d="M 114.72 229.71 L 1207.76 229.71 L 1207.76 588.37 L 114.72 588.37 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+<text x="124.32" y="254.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 主控单元：工控机主频3.6GHz；内存≥16GB；硬盘2TB HDD+256G SSD；显示器27寸，</text><text x="124.32" y="283.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">1920×1080；</text><text x="124.32" y="312.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 通讯接口：串口16路全双工RS422，波特率50bps～1.8433Mbps；</text><text x="124.32" y="341.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 通讯接口：离散量32路，地/开类型，高电平≥5V，低电平≤0.8V，响应时间≤10ms；</text><text x="124.32" y="370.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 通讯接口：以太网1000Mbps，网络延迟≤1ms；</text><text x="124.32" y="398.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 电气与结构：供电AC220V/50Hz；具备过流、漏电、欠压、应急断电保护；</text><text x="124.32" y="427.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 电气与结构：连接器GJB599系列、防插错；后出线；标准单人位操作台；</text><text x="124.32" y="456.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 可靠性：MTBF≥3000h；连续工作时间≥90h；</text><text x="124.32" y="485.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 设备共配置16路串口、32路离散量、24口千兆加2个光口，通道数量均有余量。</text></g>
+<g id="shape-49" data-pptx-object="shape" data-pptx-frame="94.07 163.38 1173.41 54.74" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="49" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 48" data-name="文本框 48">
+<path d="M 94.07 163.38 L 1267.48 163.38 L 1267.48 218.13 L 94.07 218.13 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="103.67" y="188.58" text-anchor="start" xml:space="preserve" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif" font-size="24" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan>硬件技术指标</tspan></text>
+</g>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">2 技术要求</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g></svg>

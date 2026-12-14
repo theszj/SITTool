@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="layout-shape-4" data-pptx-object="picture" data-pptx-frame="0 0 1280 720" data-pptx-source-ref="layout:4">
+<image data-pptx-object="picture" data-pptx-frame="0 0 1280 720" href="../images/image4.jpeg" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" />
+</g>
+<g id="shape-5" data-pptx-object="shape" data-pptx-frame="500.43 189.76 569.67 170.24" data-ph-type="ctrTitle" data-pptx-prst="rect" data-pptx-source-ref="slide:5" data-pptx-semantic-object="shape">
+<path d="M 500.43 189.76 L 1070.1 189.76 L 1070.1 360 L 500.43 360 Z" fill="none" data-ph-type="ctrTitle" data-pptx-part="geometry" />
+
+
+<text x="510.03" y="352" text-anchor="start" xml:space="preserve" font-size="64" fill="#75B9F7">谢 谢</text>
+</g>
+<g id="shape-9" data-pptx-object="connector" data-pptx-frame="485.24 263.5 0 193" data-pptx-prst="line" data-pptx-source-ref="slide:9" data-pptx-semantic-object="shape">
+<path d="M 485.24 263.5 L 485.24 456.5" stroke-width="3" stroke="#75B9F7" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="500.43 400.78 569.67 31.1" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 500.43 400.78 L 1070.1 400.78 L 1070.1 431.89 L 500.43 431.89 Z" fill="none" data-ph-type="body" data-pptx-placeholder-index="10" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="510.03" y="432.78" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;微软雅黑&quot;, sans-serif" font-size="32" fill="#75B9F7" font-weight="bold">THANKS!</text>
+</g></svg>

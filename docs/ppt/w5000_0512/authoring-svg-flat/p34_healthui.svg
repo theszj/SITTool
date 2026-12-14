@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">4.4.1 健康自检界面</text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">21</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="132.55 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 132.55 112.9 L 1121.45 112.9 L 1121.45 164.31 L 132.55 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="142.15" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>◆  </tspan><tspan fill="#000000">健康自检界面</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 164.31 440.00 271.42" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 132.55 164.31 L 572.55 164.31 L 572.55 435.73 L 132.55 435.73 Z" fill="none" />
+
+
+
+
+<text x="142.15" y="189.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">健康自检界面展示各类检测项的实时</text><text x="142.15" y="218.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">结果。</text><text x="142.15" y="247.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 检测项包括软件运行环境检查、板</text><text x="142.15" y="275.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">卡连通性检查与网络连通性检查；</text><text x="142.15" y="304.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 在检查项配置中取消对应检查项的</text><text x="142.15" y="333.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">勾选，即可取消该配置项的检查；</text><text x="142.15" y="362.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 检测结果展示内容包括检测操作的</text><text x="142.15" y="391.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">执行时间、检测项名称、检测判定结</text><text x="142.15" y="419.91" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">果（通过/失败）以及检测相关信</text><text x="142.15" y="448.71" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">息；</text><text x="142.15" y="477.51" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">◆ 可生成检测报告，把检测记录、检</text><text x="142.15" y="506.31" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">测日志及平台健康状态日志统一保存</text><text x="142.15" y="535.11" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">为日志报告文件。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="600.00 300.00 600.00 182.00" data-pptx-source-ref="slide:6">
+<image data-pptx-object="picture" data-pptx-frame="600.00 300.00 600.00 182.00" href="../images/sw_health_ui.png" x="600.00" y="300.00" width="600.00" height="182.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

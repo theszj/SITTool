@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720"><g id="shape-6" data-pptx-object="graphic-frame" data-pptx-frame="239.35 452.83 853.33 194.67" data-pptx-import-source="pptx" data-pptx-replace-with="table" data-pptx-native-authority="json" data-pptx-semantic-object="table">
+<rect x="239.35" y="452.83" width="129.67" height="38.93" fill="#768394" />
+<rect x="369.01" y="452.83" width="373" height="38.93" fill="#768394" />
+<rect x="742.01" y="452.83" width="137.33" height="38.93" fill="#768394" />
+<rect x="879.35" y="452.83" width="213.33" height="38.93" fill="#768394" />
+<rect x="239.35" y="491.76" width="129.67" height="38.93" fill="#C8CDD4" />
+<rect x="369.01" y="491.76" width="373" height="38.93" fill="#C8CDD4" />
+<rect x="742.01" y="491.76" width="137.33" height="38.93" fill="#C8CDD4" />
+<rect x="879.35" y="491.76" width="213.33" height="38.93" fill="#C8CDD4" />
+<rect x="239.35" y="530.7" width="129.67" height="38.93" fill="#E4E6EA" />
+<rect x="369.01" y="530.7" width="373" height="38.93" fill="#E4E6EA" />
+<rect x="742.01" y="530.7" width="137.33" height="38.93" fill="#E4E6EA" />
+<rect x="879.35" y="530.7" width="213.33" height="38.93" fill="#E4E6EA" />
+<rect x="239.35" y="569.63" width="129.67" height="38.93" fill="#C8CDD4" />
+<rect x="369.01" y="569.63" width="373" height="38.93" fill="#C8CDD4" />
+<rect x="742.01" y="569.63" width="137.33" height="38.93" fill="#C8CDD4" />
+<rect x="879.35" y="569.63" width="213.33" height="38.93" fill="#C8CDD4" />
+<rect x="239.35" y="608.56" width="129.67" height="38.93" fill="#E4E6EA" />
+<rect x="369.01" y="608.56" width="373" height="38.93" fill="#E4E6EA" />
+<rect x="742.01" y="608.56" width="137.33" height="38.93" fill="#E4E6EA" />
+<rect x="879.35" y="608.56" width="213.33" height="38.93" fill="#E4E6EA" />
+<text x="304.18" y="468.7" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF">序号</text>
+<text x="555.51" y="468.7" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF">测试线缆名称</text>
+<text x="810.68" y="468.7" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF">数量</text>
+<text x="986.01" y="468.7" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#FFFFFF">备注</text>
+<text x="304.18" y="507.63" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">1</text>
+<text x="555.51" y="507.63" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">环境试验线缆</text>
+<text x="810.68" y="507.63" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>2</tspan><tspan>套</tspan></text>
+<text x="986.01" y="507.63" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>长度不小于</tspan><tspan>3</tspan><tspan>米</tspan></text>
+<text x="304.18" y="546.56" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">2</text>
+<text x="555.51" y="546.56" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">加速度试验线缆</text>
+<text x="810.68" y="546.56" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>1</tspan><tspan>套</tspan></text>
+<text x="986.01" y="546.56" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>长度不小于</tspan><tspan>2</tspan><tspan>米</tspan></text>
+<text x="304.18" y="585.5" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">3</text>
+<text x="555.51" y="585.5" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">供电兼容性试验线缆</text>
+<text x="810.68" y="585.5" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>1</tspan><tspan>套</tspan></text>
+<text x="986.01" y="585.5" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>长度不小于</tspan><tspan>0.5</tspan><tspan>米</tspan></text>
+<text x="304.18" y="624.43" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">4</text>
+<text x="555.51" y="624.43" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000">电磁兼容性试验线缆</text>
+<text x="810.68" y="624.43" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>1</tspan><tspan>套</tspan></text>
+<text x="986.01" y="624.43" text-anchor="middle" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif" font-size="18.67" fill="#000000"><tspan>长度不小于</tspan><tspan>10</tspan><tspan>米</tspan></text>
+<line x1="239.35" y1="452.83" x2="369.01" y2="452.83" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="452.83" x2="369.01" y2="491.76" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="491.76" x2="369.01" y2="491.76" stroke-width="4" stroke="#FFFFFF" />
+<line x1="239.35" y1="452.83" x2="239.35" y2="491.76" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="452.83" x2="742.01" y2="452.83" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="452.83" x2="742.01" y2="491.76" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="491.76" x2="742.01" y2="491.76" stroke-width="4" stroke="#FFFFFF" />
+<line x1="742.01" y1="452.83" x2="879.35" y2="452.83" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="452.83" x2="879.35" y2="491.76" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="491.76" x2="879.35" y2="491.76" stroke-width="4" stroke="#FFFFFF" />
+<line x1="879.35" y1="452.83" x2="1092.68" y2="452.83" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="1092.68" y1="452.83" x2="1092.68" y2="491.76" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="491.76" x2="1092.68" y2="491.76" stroke-width="4" stroke="#FFFFFF" />
+<line x1="369.01" y1="491.76" x2="369.01" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="530.7" x2="369.01" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="491.76" x2="239.35" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="491.76" x2="742.01" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="530.7" x2="742.01" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="491.76" x2="879.35" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="530.7" x2="879.35" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="1092.68" y1="491.76" x2="1092.68" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="530.7" x2="1092.68" y2="530.7" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="530.7" x2="369.01" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="569.63" x2="369.01" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="530.7" x2="239.35" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="530.7" x2="742.01" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="569.63" x2="742.01" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="530.7" x2="879.35" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="569.63" x2="879.35" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="1092.68" y1="530.7" x2="1092.68" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="569.63" x2="1092.68" y2="569.63" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="569.63" x2="369.01" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="608.56" x2="369.01" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="569.63" x2="239.35" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="569.63" x2="742.01" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="608.56" x2="742.01" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="569.63" x2="879.35" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="608.56" x2="879.35" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="1092.68" y1="569.63" x2="1092.68" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="608.56" x2="1092.68" y2="608.56" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="608.56" x2="369.01" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="647.5" x2="369.01" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="239.35" y1="608.56" x2="239.35" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="608.56" x2="742.01" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="369.01" y1="647.5" x2="742.01" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="608.56" x2="879.35" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="742.01" y1="647.5" x2="879.35" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="1092.68" y1="608.56" x2="1092.68" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+<line x1="879.35" y1="647.5" x2="1092.68" y2="647.5" stroke-width="1.33333" stroke="#FFFFFF" />
+</g>
+</svg>

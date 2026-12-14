@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;宋体&quot;, &quot;Times New Roman&quot;, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">6.3 待确认项（我方诉求）</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-5" data-pptx-object="shape" data-pptx-frame="113.37 134.92 990.00 351.85" data-pptx-prst="rect" data-pptx-shape-id="5" data-pptx-shape-scope="slide" data-pptx-shape-name="Rectangle 1" data-name="Rectangle 1">
+
+<path d="M 113.37 134.92 L 1103.37 134.92 L 1103.37 486.77 L 113.37 486.77 Z" fill="none" stroke="none" />
+
+
+
+
+
+
+
+
+<text x="154.97" y="187.25" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">以下几项需要与贵方进一步确认的技术接口，直接决定后续详细设计与联调的实现方</text><text x="154.97" y="216.05" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">式：</text><text x="154.97" y="244.85" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">Ø 目标机侧调试代理的接口（ICD）：建议双方尽快冻结调试代理的接口定义，</text><text x="154.97" y="273.65" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">明确协议格式、变量名与地址的对应方式、读写宽度与字节序；</text><text x="154.97" y="302.45" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">Ø 同步运行的精度指标与控制律周期：这两项参数直接决定同步机制的实现方式与可</text><text x="154.97" y="331.25" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">达精度；</text><text x="154.97" y="360.05" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">Ø 波形类故障注入的执行主体：建议由目标机侧按控制周期生成波形、上位机只下发</text><text x="154.97" y="388.85" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">波形参数，因为上位机是非实时系统，无法保证波形所需的等节拍；</text><text x="154.97" y="417.65" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">Ø 固化相关的两个细节：DIF_FLASH_WR_EN写使能信号在固化流程中的时序，</text><text x="154.97" y="446.45" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">以及映像的存储空间划分与恢复通道；</text><text x="154.97" y="475.25" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">Ø 飞控交付ELF的符号与调试信息：变量读写的整条链路依赖符号表与DWARF调试信</text><text x="154.97" y="504.05" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">息，请确认交付的ELF是否保留这些信息。</text><text x="154.97" y="532.85" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">以上几项我方已整理成书面清单，会后可以提交给贵方。</text></g></svg>

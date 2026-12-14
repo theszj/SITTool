@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-pptx-layout="layout_07" data-pptx-layout-name="仅标题" data-pptx-master="master_01" data-pptx-master-name="slideMaster1" data-pptx-show-master-shapes="true" data-pptx-show-inherited-shapes="true" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="2" data-pptx-shape-scope="slide" data-pptx-shape-name="标题 1" data-name="标题 1">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102.00" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000">4.2.4 运行控制：界面模式与脚本模式</text>
+</g>
+<g id="shape-4" data-pptx-object="group" data-pptx-shape-id="4" data-pptx-shape-scope="slide"><rect x="903.99989501" y="655.16671916" width="305.50005249" height="21.66729659" fill="#000000" /></g><g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-semantic-object="shape" data-pptx-shape-id="20" data-pptx-shape-scope="slide" data-pptx-shape-name="矩形 3" data-name="矩形 3">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.31 L 136.43 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold">u  运行控制</text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 169.37 603.00 416.83" data-pptx-prst="rect" data-pptx-shape-id="3" data-pptx-shape-scope="slide" data-pptx-shape-name="文本框 2" data-name="文本框 2">
+
+<path d="M 136.43 169.37 L 739.43 169.37 L 739.43 586.20 L 136.43 586.20 Z" fill="none" />
+
+
+
+
+
+
+
+
+
+
+
+<text x="146.03" y="194.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">运行控制支持界面模式和脚本模式两种工作方式，</text><text x="146.03" y="222.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">底层均复用指令下发模块。</text><text x="146.03" y="249.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 界面模式——同步配置：面向多个目标CPU进行</text><text x="146.03" y="277.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">运行前的写入变量配置，对勾选的多个目标CPU批</text><text x="146.03" y="304.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">量下发同一组写入变量指令；</text><text x="146.03" y="332.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 每条指令按目标CPU号独立组包并经UDP“请求—</text><text x="146.03" y="360.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">应答”确认，保证各CPU在运行前加载一致的变量初</text><text x="146.03" y="387.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">值；</text><text x="146.03" y="415.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 界面模式——动态分析：依据ELF符号解析的变量</text><text x="146.03" y="442.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">名与地址映射，以固定周期向目标CPU轮询变量</text><text x="146.03" y="470.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">值，回填到变量表格的“读取值”列；</text><text x="146.03" y="498.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 界面模式——运行执行：提供运行、停止、复位、</text><text x="146.03" y="525.77" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">复位-停止四个控制按钮，对应控制类命令类型；</text><text x="146.03" y="553.37" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 脚本模式：以序列化指令编排完成测试任务准备，</text><text x="146.03" y="580.97" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">支持测试脚本的新增、删除、修改、查询以及执行；</text><text x="146.03" y="608.57" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">u 脚本命令包括运行、停止、复位、复位-停止、读取</text><text x="146.03" y="636.17" text-anchor="start" xml:space="preserve" font-size="23" fill="#000000">内存、写入内存以及延时指令。</text></g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="760.00 230.00 360.00 184.00" data-pptx-shape-id="6" data-pptx-shape-scope="slide" data-pptx-shape-name="图片 5" data-name="图片 5">
+<image data-pptx-object="picture" data-pptx-frame="760.00 230.00 360.00 184.00" href="../images/sw_script_ui.png" x="760.00" y="230.00" width="360.00" height="184.00" preserveAspectRatio="xMidYMid meet" />
+</g></svg>

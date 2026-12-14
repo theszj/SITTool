@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.6 </tspan><tspan>信号调理设备</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">36</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="136.43 112.9 988.9 52.03" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 136.43 112.9 L 1125.33 112.9 L 1125.33 164.93 L 136.43 164.93 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="146.03" y="140.37" text-anchor="start" xml:space="preserve" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">信号调理设备</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="136.43 165.6 555.93 155.77" data-pptx-prst="rect" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 136.43 165.6 L 692.36 165.6 L 692.36 321.38 L 136.43 321.38 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="178.03" y="190.8" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000" data-pptx-text-model="lines" data-paragraph-line-height="28.8"><tspan><tspan>信号调理设备主要用于信号激励及控制设备中的板</tspan></tspan><tspan data-paragraph-line-break="1">卡信号（电源、<tspan>CAN</tspan><tspan>、串口等）与被测设备接口信</tspan></tspan><tspan data-paragraph-line-break="1">号的集中和转接，另外还具有直流电源、<tspan>CAN</tspan><tspan>总线</tspan></tspan><tspan data-paragraph-line-break="1">信号的开关切换功能以及三个状态指示灯的显示功</tspan><tspan data-paragraph-line-break="1">能<tspan>。</tspan></tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="465.57 309.05 1337.45 4.8" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 465.57 309.05 L 1803.02 309.05 L 1803.02 313.85 L 465.57 313.85 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+</g>
+<image id="shape-7" data-pptx-object="graphic-frame" data-pptx-frame="444.4 309.05 765.1 227.95" x="0" y="0" width="1280" height="720" preserveAspectRatio="none" href="../images/source-object-previews/source-object-fd453ef83b8c941caad47802e107c8047dbd61cc8fe47f23c527feee05ed0fe3.svg" data-pptx-source-ref="slide:7" data-pptx-source-proxy="native-restore" />
+<g id="shape-9" data-pptx-object="shape" data-pptx-frame="136.43 321.38 307.97 271.42" data-pptx-prst="rect" data-pptx-source-ref="slide:9">
+
+<path d="M 136.43 321.38 L 444.4 321.38 L 444.4 592.8 L 136.43 592.8 Z" fill="none" />
+
+
+<text x="146.03" y="346.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000">信号调理设备组成包括：</text>
+<text x="146.03" y="370.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>4U</tspan><tspan>上架式机箱；</tspan></text>
+<text x="146.03" y="394.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>VME</tspan><tspan>背板模块；</tspan></text>
+<text x="146.03" y="418.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>CAN</tspan><tspan>调理模块（</tspan><tspan>2</tspan><tspan>个）；</tspan></text>
+<text x="146.03" y="442.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>开关切换模块；</tspan></text>
+<text x="146.03" y="466.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>串口调理模块（</tspan><tspan>2</tspan><tspan>个）；</tspan></text>
+<text x="146.03" y="490.58" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>接插件：串口控制插座</tspan><tspan x="146.03" dy="24">、电源输入插座、</tspan><tspan>CPAE_1</tspan><tspan x="146.03" dy="24">插座及</tspan><tspan>CPAE_2</tspan><tspan>插座。</tspan></text>
+</g></svg>

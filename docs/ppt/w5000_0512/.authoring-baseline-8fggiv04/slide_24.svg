@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, Arial, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="24" fill="#000000"><tspan>3.2.3 </tspan><tspan>电源时序器</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-family="Arial, &quot;微软雅黑&quot;, sans-serif" font-size="13.33" fill="#808080">24</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="129.64 112.9 988.9 51.41" data-pptx-prst="rect" data-pptx-source-ref="slide:20" data-pptx-semantic-object="shape">
+<path d="M 129.64 112.9 L 1118.55 112.9 L 1118.55 164.31 L 129.64 164.31 Z" fill="none" stroke="none" data-pptx-part="geometry" />
+
+
+<text x="139.24" y="140.37" text-anchor="start" xml:space="preserve" font-family="Tahoma, &quot;宋体&quot;, Arial, sans-serif" font-size="26.67" fill="#36A9AC" font-weight="bold"><tspan>u  </tspan><tspan fill="#000000">电源时序器</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="132.55 169.22 479.57 533.16" data-pptx-prst="rect" data-pptx-source-ref="slide:3">
+
+<path d="M 132.55 169.22 L 612.12 169.22 L 612.12 702.37 L 132.55 702.37 Z" fill="none" />
+
+
+<text x="142.15" y="194.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>电源时序器选用</tspan><tspan>ZMVP-RS80S</tspan><tspan>，其技术参数</tspan><tspan x="142.15" dy="24">如下：</tspan></text>
+<text x="142.15" y="242.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>输入电源：</tspan><tspan>AC90~260V/50~60Hz</tspan><tspan>；</tspan></text>
+<text x="142.15" y="266.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>输出电源插座规格；</tspan><tspan>13A</tspan><tspan>万用插座，磷铜</tspan><tspan x="142.15" dy="24">材质；</tspan></text>
+<text x="142.15" y="314.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>输出继电器触点电流：</tspan><tspan>30A 277 VAC</tspan><tspan>；</tspan></text>
+<text x="142.15" y="338.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>处理变压器规格：内置开关电源，适用</tspan><tspan x="142.15" dy="24">全球电源；</tspan></text>
+<text x="142.15" y="386.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>开关类型：按钮式轻触开关；</tspan></text>
+<text x="142.15" y="410.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>电压显示类型：大屏液晶电压显示表；</tspan></text>
+<text x="142.15" y="434.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>支持随机控制软件以及中控功能；</tspan></text>
+<text x="142.15" y="458.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>通道数量：</tspan><tspan>8</tspan><tspan>路可控与</tspan><tspan>1</tspan><tspan>路直通；</tspan></text>
+<text x="142.15" y="482.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>每路开关间隔时间：默认</tspan><tspan>1s</tspan><tspan>；</tspan></text>
+<text x="142.15" y="506.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>电路板规格：双面喷锡电路板；</tspan></text>
+<text x="142.15" y="530.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>具备单路独立开关功能；</tspan></text>
+<text x="142.15" y="554.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>具备联机功能；</tspan></text>
+<text x="142.15" y="578.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>配置短路过流保护断路器；</tspan></text>
+<text x="142.15" y="602.42" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>u  </tspan><tspan>配置急停开关，一键断电。</tspan></text>
+</g>
+<g id="shape-6" data-pptx-object="picture" data-pptx-frame="599.67 296.97 669.33 192.07" data-pptx-source-ref="slide:6">
+<image data-pptx-object="picture" data-pptx-frame="599.67 296.97 669.33 192.07" href="../images/image12.png" x="599.67" y="296.97" width="669.33" height="192.07" preserveAspectRatio="none" />
+</g></svg>

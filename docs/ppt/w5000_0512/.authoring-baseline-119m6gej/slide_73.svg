@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="720" viewBox="0 0 1280 720" font-family="Arial, &quot;微软雅黑&quot;, sans-serif"><rect x="0" y="0" width="1280" height="720" fill="#FFFFFF" />
+<g id="master-shape-10" data-pptx-object="connector" data-pptx-frame="70.33 108 1139.17 0" data-pptx-prst="line" data-pptx-source-ref="master:10" data-pptx-semantic-object="shape">
+<path d="M 70.33 108 L 1209.5 108" stroke-width="0.33333" stroke="#808080" fill="none" data-pptx-part="geometry" />
+
+</g>
+<g id="master-shape-14" data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" data-pptx-source-ref="master:14">
+<image data-pptx-object="picture" data-pptx-frame="1124.07 37.87 85.47 85.47" href="../images/image1.png" x="1124.07" y="37.87" width="85.47" height="85.47" preserveAspectRatio="none" />
+</g>
+<g id="master-shape-15" data-pptx-object="shape" data-pptx-frame="790.07 74.33 341.27 25.73" data-pptx-prst="rect" data-pptx-source-ref="master:15" data-pptx-semantic-object="shape">
+<path d="M 790.07 74.33 L 1131.33 74.33 L 1131.33 100.07 L 790.07 100.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="1121.73" y="90.47" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#000000">Chengdu Plane Technology Co.,Ltd</text>
+</g>
+<g id="shape-2" data-pptx-object="shape" data-pptx-frame="70.33 0 1139.17 108" data-ph-type="title" data-pptx-prst="rect" data-pptx-source-ref="slide:2" data-pptx-semantic-object="shape">
+<path d="M 70.33 0 L 1209.5 0 L 1209.5 108 L 70.33 108 Z" fill="none" data-ph-type="title" data-pptx-part="geometry" />
+
+
+<text x="79.93" y="102" text-anchor="start" xml:space="preserve" font-size="24" fill="#000000"><tspan>4.7 </tspan><tspan>配置及文件功能</tspan></text>
+</g>
+<g id="shape-4" data-pptx-object="shape" data-pptx-frame="904 655.17 305.5 21.67" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-prst="rect" data-pptx-source-ref="slide:4" data-pptx-semantic-object="shape">
+<path d="M 904 655.17 L 1209.5 655.17 L 1209.5 676.83 L 904 676.83 Z" fill="none" data-ph-type="sldNum" data-pptx-placeholder-index="12" data-pptx-placeholder-size="quarter" data-pptx-part="geometry" />
+
+
+<text x="1199.9" y="671.3" text-anchor="end" xml:space="preserve" font-size="13.33" fill="#808080">73</text>
+</g>
+<g id="shape-20" data-pptx-object="shape" data-pptx-frame="13.5 160.28 474.1 183.18" data-pptx-prst="rect" data-pptx-source-ref="slide:20">
+
+<path d="M 13.5 160.28 L 487.6 160.28 L 487.6 343.46 L 13.5 343.46 Z" fill="none" stroke="none" />
+
+
+<text x="71.1" y="185.48" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">配置及文件功能主要包含有以下功能模</tspan><tspan x="71.1" dy="36" fill="#000000">块：</tspan><tspan fill="#000000">XML</tspan><tspan fill="#000000">文件管理、日志管理、用户管理、</tspan><tspan x="71.1" dy="36" fill="#000000">配电管理、报告生成。</tspan></text>
+<text x="71.1" y="293.48" text-anchor="start" xml:space="preserve" font-family="&quot;Times New Roman&quot;, &quot;宋体&quot;, sans-serif" font-size="24" fill="#36A9AC"><tspan>Ø  </tspan><tspan fill="#000000">其模块具体功能如以下章节所示：</tspan></text>
+</g>
+<g id="shape-3" data-pptx-object="shape" data-pptx-frame="717.25 215.74 44.87 341.4" data-pptx-prst="leftBrace" transform="rotate(180 739.69 386.44) translate(739.69 386.44) scale(-1 1) translate(-739.69 -386.44)" data-pptx-source-ref="slide:3" data-pptx-semantic-object="shape">
+<path d="M 762.12 557.14 A 22.43 3.74 0 0 1 739.69 553.4 L 739.69 390.18 A 22.43 3.74 0 0 0 717.25 386.44 A 22.43 3.74 0 0 0 739.69 382.7 L 739.69 219.48 A 22.43 3.74 0 0 1 762.12 215.74 Z M 762.12 557.14 A 22.43 3.74 0 0 1 739.69 553.4 L 739.69 390.18 A 22.43 3.74 0 0 0 717.25 386.44 A 22.43 3.74 0 0 0 739.69 382.7 L 739.69 219.48 A 22.43 3.74 0 0 1 762.12 215.74" stroke="#768394" stroke-width="1" fill="none" data-pptx-part="geometry" />
+
+
+</g>
+<g id="shape-6" data-pptx-object="shape" data-pptx-frame="771.59 197.41 234.87 386.67" data-pptx-prst="rect" data-pptx-source-ref="slide:6" data-pptx-semantic-object="shape">
+<path d="M 771.59 197.41 L 1006.45 197.41 L 1006.45 584.07 L 771.59 584.07 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="781.19" y="222.61" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394" data-pptx-text-model="paragraphs" data-paragraph-line-height="36"><tspan><tspan>u   </tspan><tspan fill="#404040">XML</tspan><tspan fill="#404040">文件管理</tspan></tspan><tspan data-paragraph-space-before="38.66"><tspan>u   </tspan><tspan fill="#404040">日志管理</tspan></tspan><tspan data-paragraph-space-before="38.67"><tspan>u   </tspan><tspan fill="#404040">用户管理</tspan></tspan><tspan data-paragraph-space-before="38.67"><tspan>u   </tspan><tspan fill="#404040">配电管理</tspan></tspan><tspan data-paragraph-space-before="38.66"><tspan>u   </tspan><tspan fill="#404040">报告生成</tspan></tspan></text>
+
+</g>
+<g id="shape-7" data-pptx-object="shape" data-pptx-frame="497.06 367.4 227.27 51.84" data-pptx-prst="rect" data-pptx-source-ref="slide:7" data-pptx-semantic-object="shape">
+<path d="M 497.06 367.4 L 724.34 367.4 L 724.34 419.24 L 497.06 419.24 Z" fill="none" data-pptx-part="geometry" />
+
+
+<text x="506.66" y="392.6" text-anchor="start" xml:space="preserve" font-size="24" fill="#768394"><tspan>u   </tspan><tspan fill="#404040">配置及文件功能</tspan></text>
+</g></svg>
