@@ -1,0 +1,3 @@
+slot=a
+seq=300
+crc=0x223F

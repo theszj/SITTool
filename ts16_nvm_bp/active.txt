@@ -1,0 +1,3 @@
+slot=a
+seq=200
+crc=0xD0B7
