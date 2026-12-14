@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GVAddress>
+    <ElfFile></ElfFile>
+    <VarNameAddressList>
+        <VarNameAddress name="CurInitPubMsgNum" address="0x49f9cc"/>
+    </VarNameAddressList>
+</GVAddress>

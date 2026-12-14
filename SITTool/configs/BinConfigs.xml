@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S16 / Q-06：binPath 一律写相对 configs 目录的路径（../bin/xxx.bin），
+     换机器、换盘符、搬目录都不用改这里；绝对路径只在"镜像装在安装目录之外"时才用。 -->
+<BinConfigs>
+    <BinInfo cpuName="BFCCCPU1" binPath=""/>
+    <BinInfo cpuName="BFCCCPU2" binPath=""/>
+    <BinInfo cpuName="FCC1CPU1" binPath="../bin/wine.bin"/>
+    <BinInfo cpuName="FCC1CPU2" binPath="../bin/2/sgim_py.bin"/>
+    <BinInfo cpuName="FCC2CPU1" binPath=""/>
+    <BinInfo cpuName="FCC2CPU2" binPath=""/>
+    <BinInfo cpuName="FCC3CPU1" binPath=""/>
+    <BinInfo cpuName="FCC3CPU2" binPath=""/>
+    <BinInfo cpuName="FCC4CPU1" binPath=""/>
+    <BinInfo cpuName="FCC4CPU2" binPath=""/>
+</BinConfigs>

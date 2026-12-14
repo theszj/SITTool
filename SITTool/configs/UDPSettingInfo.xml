@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Root>
+    <UDPSettingInfo>
+        <udpType>Multicast</udpType>
+        <multicastIp>225.0.1.7</multicastIp>
+        <multicastPort>20015</multicastPort>
+        <ptpRemoteIp></ptpRemoteIp>
+        <ptpRemotePort>0</ptpRemotePort>
+        <ptpLocalPort>0</ptpLocalPort>
+    </UDPSettingInfo>
+</Root>

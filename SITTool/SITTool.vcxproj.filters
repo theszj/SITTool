@@ -1,0 +1,1478 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;cxx;c;def</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{D9D6E242-F8AF-46E4-B9FD-80ECBC20BA3E}</UniqueIdentifier>
+      <Extensions>qrc;*</Extensions>
+      <ParseFiles>false</ParseFiles>
+    </Filter>
+    <Filter Include="Generated Files">
+      <UniqueIdentifier>{71ED8ED8-ACB9-4CE9-BBE1-E00B30144E11}</UniqueIdentifier>
+      <Extensions>moc;h;cpp</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Generated Files\Debug">
+      <UniqueIdentifier>{7c24344e-25dc-4672-b367-9b85506d2ae5}</UniqueIdentifier>
+      <Extensions>cpp;moc</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Generated Files\Release">
+      <UniqueIdentifier>{0ab838bb-9dcd-4dbf-a0ce-8324772b3e44}</UniqueIdentifier>
+      <Extensions>cpp;moc</Extensions>
+      <SourceControlFiles>False</SourceControlFiles>
+    </Filter>
+    <Filter Include="Source Files\common">
+      <UniqueIdentifier>{ab50c89e-b77e-4a7e-ae5a-83f5ba197642}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\UI">
+      <UniqueIdentifier>{6741a972-3ca4-4f31-a608-2d140f0c1a93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\RibbonWindow">
+      <UniqueIdentifier>{5b15aa48-e4ac-4bcf-9217-30b4559e46fc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\data">
+      <UniqueIdentifier>{3af0dc55-3f46-4072-b8c1-9e6d8944e9e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UI">
+      <UniqueIdentifier>{9c731708-e359-4c47-affd-1926398b4f61}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\RibbonWindow">
+      <UniqueIdentifier>{d9236214-0bb9-4f44-9358-7ba171f2824e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\data">
+      <UniqueIdentifier>{4333ef69-2e29-49b0-8f85-c68402ea1e14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common">
+      <UniqueIdentifier>{f400d1ef-220d-4fd3-b65c-d22b93f37a8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UI\DockWidget">
+      <UniqueIdentifier>{51f500bf-90c8-4c1d-b90a-e52230a4b830}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\log">
+      <UniqueIdentifier>{99889355-f969-4213-a599-304b28fb9a59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\UI\DockWidget">
+      <UniqueIdentifier>{11e2cba1-09b5-46fb-a59a-61b653738aa3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\tool">
+      <UniqueIdentifier>{cb66f427-5d9e-428c-9184-0b6a4b13b781}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\tool\QtAwesome">
+      <UniqueIdentifier>{93b6042c-7a76-4374-a8ed-c41ed6077a81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\tool">
+      <UniqueIdentifier>{9eeac9df-233a-46a8-8c30-8750e5678e53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\tool\QtAwesome">
+      <UniqueIdentifier>{24459564-96e4-47bd-a162-1a3127128b8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\log">
+      <UniqueIdentifier>{38fb1970-9373-49a3-b85f-a715cec4405a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\UI">
+      <UniqueIdentifier>{33b0425c-7bb4-44a2-abf2-ca7d54f6afe5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\UI\DockWidget">
+      <UniqueIdentifier>{5db74f53-4d33-4ea1-b0c7-455681a228c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UserInUI">
+      <UniqueIdentifier>{d81feaab-999b-4d98-bc78-a9743aa54c93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\UserInUI">
+      <UniqueIdentifier>{78fed45e-3e55-458e-a679-49d5cc7b8769}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\UserInUI">
+      <UniqueIdentifier>{4be0d071-2017-4819-b436-b478b51233d8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\db">
+      <UniqueIdentifier>{763107c7-d90a-4403-b845-8a742ea843b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\db\entity">
+      <UniqueIdentifier>{6f670747-585a-44cd-9e6f-c87a72bac76b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\db">
+      <UniqueIdentifier>{86e3216c-e6ab-498d-9de5-923f0ae43712}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\db\entity">
+      <UniqueIdentifier>{810535d9-aa42-47b6-90fa-a4d60a3ec329}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\db">
+      <UniqueIdentifier>{fc0bcc67-2ae2-475f-9798-adc861ea809f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\db\dbmanager">
+      <UniqueIdentifier>{7c58fb62-fff0-46dc-a030-055324e81e4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\db">
+      <UniqueIdentifier>{94165604-9be4-4b37-b940-ae2eb49a95f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\db\dbmanager">
+      <UniqueIdentifier>{0ac5dd06-4e9b-45e7-9679-2376ff008439}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\HealthManageUI">
+      <UniqueIdentifier>{fea68aa8-1793-4971-96b9-f06d874c790a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\HealthManageUI">
+      <UniqueIdentifier>{3f3a37b5-9b60-428a-a0c5-5c1c89a430ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\TestRunControlUI">
+      <UniqueIdentifier>{88b43ebf-8435-4a3e-861e-ccd3195aa187}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\TestRunControlUI">
+      <UniqueIdentifier>{ee901ba2-4834-455f-956a-9b4c96eab05e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\TestRunControlUI">
+      <UniqueIdentifier>{1424842a-fa15-4a26-a211-871048c748cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\TestRunControlUI\Setting">
+      <UniqueIdentifier>{2ec63451-7f98-4306-a628-edd0183f4ad7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\TestRunControlUI\Setting">
+      <UniqueIdentifier>{b5afee28-da2b-45fc-92aa-78bfc666ff28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\TestRunControlUI\Setting">
+      <UniqueIdentifier>{30b8d380-a4a5-4218-a912-2272c9d06ec4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\PlotUI">
+      <UniqueIdentifier>{790e95f8-84ca-404b-9f92-1f8e76082e63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\PlotUI">
+      <UniqueIdentifier>{c8f4281e-f4ab-4f45-a65e-647be7be8532}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\PlotUI">
+      <UniqueIdentifier>{a22c63db-8827-4988-b376-172b0beb9221}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\Elf">
+      <UniqueIdentifier>{ff9d76d9-554a-4e56-acb8-f9691e8eb46d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Elf">
+      <UniqueIdentifier>{bc6c8eb6-81ff-4713-b54b-e12c953a7685}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Elf">
+      <UniqueIdentifier>{3a531a59-54ac-4c7c-99cb-6a0a2eae3793}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Elf\ElfData">
+      <UniqueIdentifier>{b433336f-b45e-414f-994e-7bddca44f31b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Elf\ElfData">
+      <UniqueIdentifier>{a41b4d89-857c-4d0b-a017-b4d51ca46ddc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Elf\GDB">
+      <UniqueIdentifier>{0890eb25-6b34-48bc-8728-e2d75c6e5f40}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Elf\GDB">
+      <UniqueIdentifier>{a5a9e99f-6a58-4d9f-8965-f0e355f8e203}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\PlotUI\graph">
+      <UniqueIdentifier>{533b35d6-f8ad-42a2-9cb4-83cf8b686036}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\PlotUI\graph">
+      <UniqueIdentifier>{192399d8-34b3-4e7d-9796-166e3c62e259}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\PlotUI\graph">
+      <UniqueIdentifier>{de0c2f51-92e2-44d1-a212-0cff0555b4f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\PlotUI\graph\variable">
+      <UniqueIdentifier>{1f37d82a-475d-4cb0-9e32-854da7c68b65}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\PlotUI\graph\variable">
+      <UniqueIdentifier>{6a09b395-e0a9-40e0-9e88-85a542b328ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\PlotUI\graph\variable">
+      <UniqueIdentifier>{b8188254-78b7-49e4-819c-f9a8bf3385a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\QCustomPlot">
+      <UniqueIdentifier>{67bdd54f-aad7-45d0-a020-6b9a63672293}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\QCustomPlot">
+      <UniqueIdentifier>{ebaae5de-30d7-47a4-87b1-da95d6b47bde}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\CardControlUI">
+      <UniqueIdentifier>{d73e10e4-0d52-4317-bb63-e054a90d63a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\CardControlUI">
+      <UniqueIdentifier>{ef16d4b6-7fdd-4dcd-9c09-b975acf52283}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\CardControlUI">
+      <UniqueIdentifier>{14c2b470-5efe-4e5f-9ad2-7a25c858fd82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\ThreadWork">
+      <UniqueIdentifier>{7497ceca-26fa-42b5-9a38-7b9b550898dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\ThreadWork">
+      <UniqueIdentifier>{3f81f004-568e-47e8-a907-dfbc5e20ef0c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\SolidifyUI">
+      <UniqueIdentifier>{78f4668a-c7ac-46da-a781-cc0990a7d667}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\SolidifyUI">
+      <UniqueIdentifier>{549516e2-6766-4453-b67f-712ebc030fda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\SolidifyUI">
+      <UniqueIdentifier>{0fc8e8e4-3acf-487c-9c2a-75a04a6958b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\SynchroDebug">
+      <UniqueIdentifier>{a9cce63d-dfb0-472c-9a0c-9973f7c2fdb4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\SynchroDebug">
+      <UniqueIdentifier>{cbebf8d9-8c5c-4689-aa68-8a7850dbec9e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\SynchroDebug">
+      <UniqueIdentifier>{0fea4045-9002-41a1-88ea-adde57f26967}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Form Files\LogUI">
+      <UniqueIdentifier>{5a823234-d14e-46fb-af37-c76286633d1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\LogUI">
+      <UniqueIdentifier>{f880670b-d8e4-4b07-89cb-6cafd2256306}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\LogUI">
+      <UniqueIdentifier>{7961458a-bc18-4629-b948-b23684ca449b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\">
+      <UniqueIdentifier>{9412d1f6-f116-4427-8424-dee9f9d02d24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\">
+      <UniqueIdentifier>{62521ac4-f6fb-4b91-a9f3-6da9737758ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\common\">
+      <UniqueIdentifier>{ee756513-88fa-4fb9-a7f4-0c8ad805d9b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\common\">
+      <UniqueIdentifier>{3d9cf9af-48de-49c0-9bf7-59789de40b15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\HealthManageUI">
+      <UniqueIdentifier>{c916fe3e-93a5-4a5d-b06e-b7e3fd95965e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="StyleTools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="UI\DockWidget\MainTabUI.cpp">
+      <Filter>Source Files\UI\DockWidget</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_MainTabUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_MainTabUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="RibbonWindow\GalleryItems.cpp">
+      <Filter>Source Files\RibbonWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="RibbonWindow\RibbonWindow.cpp">
+      <Filter>Source Files\RibbonWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_RibbonWindow.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_RibbonWindow.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\qrc_RibbonWindow.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="data\DataManager.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DataManager.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DataManager.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_QtAwesome.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_QtAwesome.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_QtAwesomeAnim.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_QtAwesomeAnim.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\ApplicationTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\QtAwesome\QtAwesome.cpp">
+      <Filter>Source Files\common\tool\QtAwesome</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\QtAwesome\QtAwesomeAnim.cpp">
+      <Filter>Source Files\common\tool\QtAwesome</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\log\Log.cpp">
+      <Filter>Source Files\common\log</Filter>
+    </ClCompile>
+    <ClCompile Include="SITTool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SITToolSetting.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="SITToolTools.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_SITTool.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_SITTool.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\qrc_SITTool.cpp">
+      <Filter>Generated Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\FileTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="UserInUI\UserDialogUI.cpp">
+      <Filter>Source Files\UserInUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_UserDialogUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_UserDialogUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="UserInUI\UserInUI.cpp">
+      <Filter>Source Files\UserInUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_UserInUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_UserInUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="UserInUI\UserManageUI.cpp">
+      <Filter>Source Files\UserInUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_UserManageUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_UserManageUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="db\entity\UserEntity.cpp">
+      <Filter>Source Files\db\entity</Filter>
+    </ClCompile>
+    <ClCompile Include="db\DBTools.cpp">
+      <Filter>Source Files\db</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\StringTools.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\db\dbManager\DatabaseManager.cpp">
+      <Filter>Source Files\common\db\dbmanager</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthManageUI\CheckItemUI.cpp">
+      <Filter>Source Files\HealthManageUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CheckItemUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CheckItemUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthManageUI\CheckTaskFactory.cpp">
+      <Filter>Source Files\HealthManageUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CheckTaskFactory.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CheckTaskFactory.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthManageUI\HealthManageDialog.cpp">
+      <Filter>Source Files\HealthManageUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_HealthManageDialog.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_HealthManageDialog.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthManageUI\HealthManageUI.cpp">
+      <Filter>Source Files\HealthManageUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_HealthManageUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_HealthManageUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="HealthManageUI\ItemTextLeftDelegate.cpp">
+      <Filter>Source Files\HealthManageUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ItemTextLeftDelegate.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ItemTextLeftDelegate.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_SaveInfoUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_SaveInfoUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\SaveInfoUI.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ConnectConfigUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ConnectConfigUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\Setting\ConnectConfigUI.cpp">
+      <Filter>Source Files\TestRunControlUI\Setting</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\TestRunConfigInfo.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CreateScriptUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CreateScriptUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\CreateScriptUI.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\PlotDetailInfo.cpp">
+      <Filter>Source Files\PlotUI</Filter>
+    </ClCompile>
+    <ClCompile Include="data\PrimitiveTypeTool.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ElfFileChoiceUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ElfFileChoiceUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfFileChoiceUI.cpp">
+      <Filter>Source Files\Elf</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfInfoTool.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfTool.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfFileInfo.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ElfDataManager.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ElfDataManager.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfDataManager.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ElfParseTool.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ElfParseTool.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfParseTool.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ElfDataProc.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ElfDataProc.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfDataProc.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\GlobalVarInfo.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\SymbolTableInfo.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ElfSymbolFilter.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ReadElfTool.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ReadElfTool.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\ReadElfTool.cpp">
+      <Filter>Source Files\Elf\ElfData</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_GdbExtractAddressTool.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_GdbExtractAddressTool.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_GdbParseVarTypeTool.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_GdbParseVarTypeTool.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\GDB\GdbExtractAddressTool.cpp">
+      <Filter>Source Files\Elf\GDB</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\GDB\GdbParseVarTypeTool.cpp">
+      <Filter>Source Files\Elf\GDB</Filter>
+    </ClCompile>
+    <ClCompile Include="Elf\ElfData\GDB\GVAddressInfo.cpp">
+      <Filter>Source Files\Elf\GDB</Filter>
+    </ClCompile>
+    <ClCompile Include="data\ConfigInfo.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="..\shared\proto\crc16.c">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugConfigValidator.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DcVarMapper.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DcPointDerive.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DcCpuFanout.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugConfigCompiler.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugConfigXmlIO.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\MiniXml.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\PlatformProfile.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\ConfigTransmitter.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\RunParams.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugStatus.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\ConfigTxAdapter.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\TxFrameReceiver.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugDataBus.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\TxVarDataSource.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\ReplayVarDataSource.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\TimeAligner.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\SolidifyFlow.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\PermissionGate.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\ElfAbiProbe.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\SolidifyPresetIo.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\TimeAlignDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_PlotUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_PlotUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\PlotUI.cpp">
+      <Filter>Source Files\PlotUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CreateInfoUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CreateInfoUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\CreateInfoUI.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_GVNameTypeSelectUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_GVNameTypeSelectUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\graph\variable\GVNameTypeSelectUI.cpp">
+      <Filter>Source Files\PlotUI\graph\variable</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\CpuBaseWidgetUI.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CpuBaseWidgetUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CpuBaseWidgetUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ElfMCCSetUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ElfMCCSetUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\graph\ElfMCCSetUI.cpp">
+      <Filter>Source Files\PlotUI\graph</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_BaseGraphUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_BaseGraphUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\graph\BaseGraphUI.cpp">
+      <Filter>Source Files\PlotUI\graph</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DataSaveWorker.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DataSaveWorker.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="data\DataSaveWorker.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\graph\CustomPlotWG.cpp">
+      <Filter>Source Files\PlotUI\graph</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_qcustomplot.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_qcustomplot.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\QCustomPlot\qcustomplot.cpp">
+      <Filter>Source Files\common\QCustomPlot</Filter>
+    </ClCompile>
+    <ClCompile Include="data\GraphDataManager.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_GraphDataManager.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_GraphDataManager.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\common\tool\ArithmeticFourOper.cpp">
+      <Filter>Source Files\common\tool</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CardControlUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CardControlUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_BaseWidgetUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_BaseWidgetUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DiscreteMagnitudeUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DiscreteMagnitudeUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DiscreteSignalDataUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DiscreteSignalDataUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\DiscreteSignalDataUI.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\DiscreteOutputManager.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\ArtDaqOut.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugConfigTableModel.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugConfigCodec.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\DebugConfigUI.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\ConfigDownloadState.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\ExceptionLog.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="data\debugconfig\DebugRecorder.cpp">
+      <Filter>Source Files\data</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\DeviceStatusBar.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\PointTableEditor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\DcVarPickerDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\DcPreviewPanel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DebugConfigUI\DcSamplePicker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\DiscreteMagnitudeUI.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\CardControlUI.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="CardControlUI\BaseWidgetUI.cpp">
+      <Filter>Source Files\CardControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_OneClickStructureUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_OneClickStructureUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\OneClickStructureUI.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ScriptEditWidget.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ScriptEditWidget.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="TestRunControlUI\ScriptEditWidget.cpp">
+      <Filter>Source Files\TestRunControlUI</Filter>
+    </ClCompile>
+    <ClCompile Include="ThreadWork\MulticastThreadWork.cpp">
+      <Filter>Source Files\ThreadWork</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_MulticastThreadWork.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_MulticastThreadWork.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="SolidifyUI\SolidifyUI.cpp">
+      <Filter>Source Files\SolidifyUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_SolidifyUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_SolidifyUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_SolidifyBaseUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_SolidifyBaseUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="SolidifyUI\SolidifyBaseUI.cpp">
+      <Filter>Source Files\SolidifyUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_solidifyTabUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_solidifyTabUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="SolidifyUI\SolidifyTabUI.cpp">
+      <Filter>Source Files\SolidifyUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_SynchroDebugManagerUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_SynchroDebugManagerUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_TimeAlignDialog.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_TimeAlignDialog.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="SynchroDebug\SynchroDebugManagerUI.cpp">
+      <Filter>Source Files\SynchroDebug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_VariablePlotUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_VariablePlotUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DebugConfigUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_DeviceStatusBar.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DebugConfigUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_DeviceStatusBar.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="PlotUI\VariablePlotUI.cpp">
+      <Filter>Source Files\PlotUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_LogUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_LogUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="LogUI\LogUI.cpp">
+      <Filter>Source Files\LogUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_ConsoleUI.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_ConsoleUI.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="LogUI\ConsoleUI.cpp">
+      <Filter>Source Files\LogUI</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_CPURunControlManager.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_CPURunControlManager.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="SynchroDebug\CPURunControlManager.cpp">
+      <Filter>Source Files\SynchroDebug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Debug\moc_UDPOperWorker.cpp">
+      <Filter>Generated Files\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="GeneratedFiles\Release\moc_UDPOperWorker.cpp">
+      <Filter>Generated Files\Release</Filter>
+    </ClCompile>
+    <ClCompile Include="Communication\UDPOperWorker.cpp">
+      <Filter>Source Files\common\</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="UI\DockWidget\MainTabUI.ui">
+      <Filter>Form Files\UI\DockWidget</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UI\DockWidget\MainTabUI.h">
+      <Filter>Header Files\UI\DockWidget</Filter>
+    </CustomBuild>
+    <CustomBuild Include="RibbonWindow\RibbonWindow.qrc">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="RibbonWindow\RibbonWindow.h">
+      <Filter>Header Files\RibbonWindow</Filter>
+    </CustomBuild>
+    <CustomBuild Include="data\DataManager.h">
+      <Filter>Header Files\data</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\tool\QtAwesome\QtAwesome.h">
+      <Filter>Header Files\common\tool\QtAwesome</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\tool\QtAwesome\QtAwesomeAnim.h">
+      <Filter>Header Files\common\tool\QtAwesome</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SITTool.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SITTool.ui">
+      <Filter>Form Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SITTool.qrc">
+      <Filter>Resource Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserDialogUI.ui">
+      <Filter>Form Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserInUI.ui">
+      <Filter>Form Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserManage.ui">
+      <Filter>Form Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserManageUI.ui">
+      <Filter>Form Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserDialogUI.h">
+      <Filter>Header Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserManageUI.h">
+      <Filter>Header Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="UserInUI\UserInUI.h">
+      <Filter>Header Files\UserInUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\CheckItemUI.ui">
+      <Filter>Form Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\HealthManageDialog.ui">
+      <Filter>Form Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\HealthManageUI.ui">
+      <Filter>Form Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\CheckItemUI.h">
+      <Filter>Header Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\CheckTaskFactory.h">
+      <Filter>Header Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\HealthManageDialog.h">
+      <Filter>Header Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\HealthManageUI.h">
+      <Filter>Header Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="HealthManageUI\ItemTextLeftDelegate.h">
+      <Filter>Header Files\HealthManageUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\SaveInfoUI.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\SaveInfoUI.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\Setting\ConnectConfigUI.ui">
+      <Filter>Form Files\TestRunControlUI\Setting</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\Setting\ConnectConfigUI.h">
+      <Filter>Header Files\TestRunControlUI\Setting</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CreateScriptUI.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CreateScriptUI.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfFileChoiceUI.h">
+      <Filter>Header Files\Elf</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\ElfDataManager.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\ElfParseTool.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\ElfDataProc.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\ReadElfTool.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\GDB\GdbExtractAddressTool.h">
+      <Filter>Header Files\Elf\GDB</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfData\GDB\GdbParseVarTypeTool.h">
+      <Filter>Header Files\Elf\GDB</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Elf\ElfFileChoiceUI.ui">
+      <Filter>Form Files\Elf</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\PlotUI.ui">
+      <Filter>Form Files\PlotUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\PlotUI.h">
+      <Filter>Header Files\PlotUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CreateInfoUI.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CreateInfoUI.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\graph\variable\GVNameTypeSelectUI.h">
+      <Filter>Header Files\PlotUI\graph\variable</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\graph\variable\GVNameTypeSelectUI.ui">
+      <Filter>Form Files\PlotUI\graph\variable</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CpuBaseWidgetUI.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\CpuBaseWidgetUI.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\graph\ElfMCCSetUI.h">
+      <Filter>Header Files\PlotUI\graph</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\graph\ElfMCCSetUI.ui">
+      <Filter>Form Files\PlotUI\graph</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\graph\BaseGraphUI.h">
+      <Filter>Header Files\PlotUI\graph</Filter>
+    </CustomBuild>
+    <CustomBuild Include="data\DataSaveWorker.h">
+      <Filter>Header Files\data</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\..\common\QCustomPlot\qcustomplot.h">
+      <Filter>Header Files\common\QCustomPlot</Filter>
+    </CustomBuild>
+    <CustomBuild Include="data\GraphDataManager.h">
+      <Filter>Header Files\data</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\CardControlUI.ui">
+      <Filter>Form Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\BaseWidgetUI.ui">
+      <Filter>Form Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\DiscreteMagnitudeUI.ui">
+      <Filter>Form Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\DiscreteSignalDataUI.ui">
+      <Filter>Form Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\DiscreteMagnitudeUI.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\DiscreteSignalDataUI.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="DebugConfigUI\DebugConfigUI.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="DebugConfigUI\DeviceStatusBar.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\CardControlUI.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="CardControlUI\BaseWidgetUI.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\OneClickStructure.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\OneClickStructureUI.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\ScriptEditWidget.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="TestRunControlUI\ScriptEditWidget.ui">
+      <Filter>Form Files\TestRunControlUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="ThreadWork\MulticastThreadWork.h">
+      <Filter>Header Files\ThreadWork</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\SolidifyUI.ui">
+      <Filter>Form Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\SolidifyUI.h">
+      <Filter>Header Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\SolidifyBaseUI.ui">
+      <Filter>Form Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\SolidifyBaseUI.h">
+      <Filter>Header Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\solidifyTabUI.h">
+      <Filter>Header Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SolidifyUI\SolidifyTabUI.ui">
+      <Filter>Form Files\SolidifyUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SynchroDebug\SynchroDebugManagerUI.ui">
+      <Filter>Form Files\SynchroDebug</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SynchroDebug\SynchroDebugManagerUI.h">
+      <Filter>Header Files\SynchroDebug</Filter>
+    </CustomBuild>
+    <CustomBuild Include="DebugConfigUI\TimeAlignDialog.h">
+      <Filter>Header Files</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\VariablePlotUI.ui">
+      <Filter>Form Files\PlotUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="PlotUI\VariablePlotUI.h">
+      <Filter>Header Files\PlotUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="LogUI\LogUI.ui">
+      <Filter>Form Files\LogUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="LogUI\LogUI.h">
+      <Filter>Header Files\LogUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="LogUI\ConsoleUI.ui">
+      <Filter>Form Files\LogUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="LogUI\ConsoleUI.h">
+      <Filter>Header Files\LogUI</Filter>
+    </CustomBuild>
+    <CustomBuild Include="SynchroDebug\CPURunControlManager.h">
+      <Filter>Header Files\SynchroDebug</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Communication\UDPOperWorker.h">
+      <Filter>Header Files\common\</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="StyleTools.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_MainTabUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RibbonWindow\GalleryItems.h">
+      <Filter>Header Files\RibbonWindow</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\ApplicationTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\log\Log.h">
+      <Filter>Header Files\common\log</Filter>
+    </ClInclude>
+    <ClInclude Include="SITToolForward.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SITToolSetting.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SITToolTools.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SITTool.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\FileTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_UserDialogUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_UserInUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_UserManage.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_UserManageUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="db\entity\UserEntity.h">
+      <Filter>Header Files\db\entity</Filter>
+    </ClInclude>
+    <ClInclude Include="db\DBTools.h">
+      <Filter>Header Files\db</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\StringTools.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\db\dbManager\DatabaseManager.h">
+      <Filter>Header Files\common\db\dbmanager</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_CheckItemUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_HealthManageDialog.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_HealthManageUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SaveInfoUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_ConnectConfigUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TestRunControlUI\TestRunConfigInfo.h">
+      <Filter>Header Files\TestRunControlUI</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_CreateScriptUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PlotUI\PlotDetailInfo.h">
+      <Filter>Header Files\PlotUI</Filter>
+    </ClInclude>
+    <ClInclude Include="data\MultiChannelInfo.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\PrimitiveTypeTool.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\ElfInfoTool.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\ElfTool.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\ElfFileInfo.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\GlobalVarInfo.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\SymbolTableInfo.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\ElfSymbolFilter.h">
+      <Filter>Header Files\Elf\ElfData</Filter>
+    </ClInclude>
+    <ClInclude Include="Elf\ElfData\GDB\GVAddressInfo.h">
+      <Filter>Header Files\Elf\GDB</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_ElfFileChoiceUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="data\ConfigInfo.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\VarDataSource.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="..\shared\proto\crc16.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfig.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfigValidator.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DcVarMapper.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DcPointDerive.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DcCpuFanout.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfigCompiler.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfigXmlIO.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\MiniXml.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\PlatformProfile.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\ConfigTransmitter.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\RunParams.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugStatus.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugStatusMeta.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\ConfigTxAdapter.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\TxFrameReceiver.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugDataBus.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\TxVarDataSource.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\ReplayVarDataSource.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\TimeAligner.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\SolidifyFlow.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\PermissionGate.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\ElfAbiProbe.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\SolidifyPresetIo.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="CardControlUI\DiscreteMap.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </ClInclude>
+    <ClInclude Include="CardControlUI\DiscreteOutputManager.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </ClInclude>
+    <ClInclude Include="CardControlUI\ArtDaqOut.h">
+      <Filter>Header Files\CardControlUI</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfigTableModel.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugConfigCodec.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\DebugConfigUI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\ConfigDownloadState.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\ExceptionLog.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="data\debugconfig\DebugRecorder.h">
+      <Filter>Header Files\data</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\DeviceStatusBar.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\PointTableEditor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\DcVarPickerDialog.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\DcPreviewPanel.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="DebugConfigUI\DcSamplePicker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_PlotUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_CreateInfoUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_GVNameTypeSelectUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_CpuBaseWidgetUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_ElfMCCSetUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PlotUI\graph\CustomPlotWG.h">
+      <Filter>Header Files\PlotUI\graph</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\common\tool\ArithmeticFourOper.h">
+      <Filter>Header Files\common\tool</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_CardControlUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_BaseWidgetUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_DiscreteMagnitudeUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_DiscreteSignalDataUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_OneClickStructure.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_ScriptEditWidget.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SolidifyUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SolidifyBaseUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SolidifyTabUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_SynchroDebugManagerUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_VariablePlotUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_LogUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneratedFiles\ui_ConsoleUI.h">
+      <Filter>Generated Files</Filter>
+    </ClInclude>
+    <ClInclude Include="data\UDPSettingInfo.h">
+      <Filter>Header Files\common\</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="RibbonWindow\res\ribbonMaximize.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="RibbonWindow\res\ribbonMinimize.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="RibbonWindow\res\about.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="RibbonWindow\res\aboutDark.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Font Include="Resources\fonts\fontawesome-4.7.0.ttf">
+      <Filter>Resource Files</Filter>
+    </Font>
+  </ItemGroup>
+</Project>

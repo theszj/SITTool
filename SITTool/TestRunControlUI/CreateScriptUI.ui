@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CreateScriptUI</class>
+ <widget class="QDialog" name="CreateScriptUI">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>471</width>
+    <height>168</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string/>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="0" column="0">
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_5">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QLabel" name="label_2">
+             <property name="text">
+              <string>目标CPU：</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cpuComboBox">
+             <property name="minimumSize">
+              <size>
+               <width>150</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_2">
+           <item>
+            <widget class="QLabel" name="label_7">
+             <property name="text">
+              <string>目标ELF：</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="elfComboBox">
+             <property name="minimumSize">
+              <size>
+               <width>150</width>
+               <height>0</height>
+              </size>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_8">
+         <item>
+          <widget class="QLabel" name="typeNameLabel">
+           <property name="maximumSize">
+            <size>
+             <width>54</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>测试项：</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="typeNameComboBox">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>200</width>
+             <height>0</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_5">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::Preferred</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_3">
+         <item>
+          <widget class="QLabel" name="label_3">
+           <property name="maximumSize">
+            <size>
+             <width>48</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>变量：</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="varLineEdit"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="select">
+           <property name="minimumSize">
+            <size>
+             <width>50</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>50</width>
+             <height>16777215</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">/****************按钮部件*******************/
+QPushButton{
+/*背景色*/
+background-color: #159AFF; 
+/*边框样式*/
+border-style:none /*none solid none*/;
+/*边框宽度为2像素*/
+border-width: 2px;
+/*边框圆角半径*/
+border-radius: 7px; 
+/*边框颜色*/
+border-color: rgba(59,195,147,1);
+/*字体颜色*/
+color: white;
+}
+
+/*鼠标悬停在按钮上时*/
+QPushButton:hover{
+/*背景色*/
+background-color: #ffaaff;
+/*边框颜色*/
+border-color: rgba(33,137,255,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+border-bottom:3px;
+}
+
+/*按钮被按下时*/
+QPushButton:pressed {
+/*背景色*/
+background-color: rgba(33,112,229,1);
+/*边框颜色*/
+border-color: rgba(33,112,229,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+text-decoration: underline;
+}</string>
+           </property>
+           <property name="text">
+            <string>浏览</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayout_4">
+         <item>
+          <widget class="QLabel" name="label_4">
+           <property name="text">
+            <string>写入(延时)值：</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="parameterLineEdit"/>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_6">
+       <item>
+        <spacer name="horizontalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="savePushButton">
+         <property name="minimumSize">
+          <size>
+           <width>75</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/****************按钮部件*******************/
+QPushButton{
+/*背景色*/
+background-color: #159AFF; 
+/*边框样式*/
+border-style:none /*none solid none*/;
+/*边框宽度为2像素*/
+border-width: 2px;
+/*边框圆角半径*/
+border-radius: 7px; 
+/*边框颜色*/
+border-color: rgba(59,195,147,1);
+/*字体颜色*/
+color: white;
+}
+
+/*鼠标悬停在按钮上时*/
+QPushButton:hover{
+/*背景色*/
+background-color: #ffaaff;
+/*边框颜色*/
+border-color: rgba(33,137,255,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+border-bottom:3px;
+}
+
+/*按钮被按下时*/
+QPushButton:pressed {
+/*背景色*/
+background-color: rgba(33,112,229,1);
+/*边框颜色*/
+border-color: rgba(33,112,229,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+text-decoration: underline;
+}</string>
+         </property>
+         <property name="text">
+          <string>保存</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="cancelPushButton">
+         <property name="minimumSize">
+          <size>
+           <width>75</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">/****************按钮部件*******************/
+QPushButton{
+/*背景色*/
+background-color: #159AFF; 
+/*边框样式*/
+border-style:none /*none solid none*/;
+/*边框宽度为2像素*/
+border-width: 2px;
+/*边框圆角半径*/
+border-radius: 7px; 
+/*边框颜色*/
+border-color: rgba(59,195,147,1);
+/*字体颜色*/
+color: white;
+}
+
+/*鼠标悬停在按钮上时*/
+QPushButton:hover{
+/*背景色*/
+background-color: #ffaaff;
+/*边框颜色*/
+border-color: rgba(33,137,255,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+border-bottom:3px;
+}
+
+/*按钮被按下时*/
+QPushButton:pressed {
+/*背景色*/
+background-color: rgba(33,112,229,1);
+/*边框颜色*/
+border-color: rgba(33,112,229,1);
+/*字体颜色*/
+color:rgba(255,255,255,1);
+
+text-decoration: underline;
+}</string>
+         </property>
+         <property name="text">
+          <string>取消</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>

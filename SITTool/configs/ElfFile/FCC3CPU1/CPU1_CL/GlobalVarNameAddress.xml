@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GVAddress>
+    <ElfFile></ElfFile>
+    <VarNameAddressList>
+        <VarNameAddress name="CPUID" address="0x49f9c8"/>
+        <VarNameAddress name="CurInitPubMsgNum" address="0x49f9cc"/>
+        <VarNameAddress name="VMCVersion[1]" address="0x4a98a1"/>
+        <VarNameAddress name="_IO_stdin_used" address="0x466d08"/>
+        <VarNameAddress name="LOCK" address="0x49f9e0"/>
+        <VarNameAddress name="CurInitSubMsgNum" address="0x49f9d8"/>
+    </VarNameAddressList>
+</GVAddress>

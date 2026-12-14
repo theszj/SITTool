@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Multicast>
+	<LocalIP>192.168.1.8</LocalIP>
+    <MulticastIP>225.0.1.7</MulticastIP>
+    <MulticastPort>
+        <!-- CC1 CPU1 -->
+        <PortInfo FCCName="FCC1" id="0">
+            <PortNumber>20001</PortNumber>
+            <DataType>CPU1</DataType>
+        </PortInfo>
+
+        <!-- CC1 CPU2 -->
+        <PortInfo FCCName="FCC1" id="1">
+            <PortNumber>20002</PortNumber>
+            <DataType>CPU2</DataType>
+        </PortInfo>
+
+        <!-- CC2 CPU1 -->
+        <PortInfo FCCName="FCC2" id="2">
+            <PortNumber>20003</PortNumber>
+            <DataType>CPU1</DataType>
+        </PortInfo>
+
+        <!-- CC2 CPU2 -->
+        <PortInfo FCCName="FCC2" id="3">
+            <PortNumber>20004</PortNumber>
+            <DataType>CPU2</DataType>
+        </PortInfo>
+
+        <!-- CC3 CPU1 -->
+        <PortInfo FCCName="FCC3" id="4">
+            <PortNumber>20005</PortNumber>
+            <DataType>CPU1</DataType>
+        </PortInfo>
+
+        <!-- CC3 CPU2 -->
+        <PortInfo FCCName="FCC3" id="5">
+            <PortNumber>20006</PortNumber>
+            <DataType>CPU2</DataType>
+        </PortInfo>
+
+        <!-- CC4 CPU1：BFCC 无以太网、无操作系统（F-42），
+             保留条目仅用于离散量设备归属，ethernet="false" 表示不建收发线程 -->
+        <PortInfo FCCName="BFCC" id="6" ethernet="false">
+            <PortNumber>20007</PortNumber>
+            <DataType>CPU1</DataType>
+        </PortInfo>
+
+        <!-- CC4 CPU2：同上，BFCC 无以太网 -->
+        <PortInfo FCCName="BFCC" id="7" ethernet="false">
+            <PortNumber>20008</PortNumber>
+            <DataType>CPU2</DataType>
+        </PortInfo>
+    </MulticastPort>
+</Multicast>

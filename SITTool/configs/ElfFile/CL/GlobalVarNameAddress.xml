@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GVAddress>
+    <ElfFile></ElfFile>
+    <VarNameAddressList>
+        <VarNameAddress name="_IO_stdin_used" address="0x466d08"/>
+        <VarNameAddress name="addrlen" address="0x49fbb0"/>
+        <VarNameAddress name="bufLength" address="0x4a99f8"/>
+        <VarNameAddress name="LOCK" address="0x49f9e0"/>
+    </VarNameAddressList>
+</GVAddress>

@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/RibbonWindow">
+        <file>res/ribbonMaximize.png</file>
+        <file>res/ribbonMinimize.png</file>
+        <file>res/about.png</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ElfConfigs>
+    <ElfInfo cpuName="BFCCCPU1" elfPath="ElfFile/FCCCPU1_ELF"/>
+    <ElfInfo cpuName="BFCCCPU2" elfPath="ElfFile/FCCCPU2_ELF"/>
+    <ElfInfo cpuName="FCC1CPU1" elfPath="ElfFile/FCCCPU1_ELF"/>
+    <ElfInfo cpuName="FCC1CPU2" elfPath="ElfFile/FCCCPU2_ELF"/>
+    <ElfInfo cpuName="FCC2CPU1" elfPath="ElfFile/FCCCPU1_ELF"/>
+    <ElfInfo cpuName="FCC2CPU2" elfPath="ElfFile/FCCCPU2_ELF"/>
+    <ElfInfo cpuName="FCC3CPU1" elfPath="ElfFile/FCCCPU1_ELF"/>
+    <ElfInfo cpuName="FCC3CPU2" elfPath="ElfFile/FCCCPU2_ELF"/>
+</ElfConfigs>

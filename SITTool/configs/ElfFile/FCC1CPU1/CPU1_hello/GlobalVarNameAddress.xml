@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GVAddress>
+    <ElfFile></ElfFile>
+    <VarNameAddressList>
+        <VarNameAddress name="g_char_var" address="0xfc90"/>
+        <VarNameAddress name="g_int_var" address="0xfc88"/>
+        <VarNameAddress name="g_array[0][1]" address="0xfca4"/>
+        <VarNameAddress name="g_array[1][1]" address="0xfcac"/>
+    </VarNameAddressList>
+</GVAddress>

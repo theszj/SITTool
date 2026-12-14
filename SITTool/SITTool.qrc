@@ -1,0 +1,30 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Resources/fonts/fontawesome-4.7.0.ttf</file>
+        <file>RibbonWindow/res/ribbonMaximize.png</file>
+        <file>RibbonWindow/res/ribbonMinimize.png</file>
+        <file>RibbonWindow/res/about.png</file>
+        <file>RibbonWindow/res/aboutDark.png</file>
+        <file>Resources/checkFinish.png</file>
+        <file>Resources/UI/fail.png</file>
+        <file>Resources/UI/pass.png</file>
+        <file>Resources/plotLayout.png</file>
+    </qresource>
+    <qresource prefix="/UI">
+        <file>Resources/UI/analog.png</file>
+        <file>Resources/UI/cardConfig.png</file>
+        <file>Resources/UI/commConfig.png</file>
+        <file>Resources/UI/dataSend.png</file>
+        <file>Resources/UI/discrete.png</file>
+        <file>Resources/UI/ICDconfig.png</file>
+        <file>Resources/UI/icon.png</file>
+        <file>Resources/UI/system.png</file>
+        <file>Resources/UI/systemControl.png</file>
+        <file>Resources/UI/icon.ico</file>
+        <file>Resources/UI/lightLink.png</file>
+        <file>Resources/UI/lightUnLink.png</file>
+        <file>Resources/UI/red.png</file>
+        <file>Resources/UI/grey.png</file>
+        <file>Resources/UI/ready.png</file>
+    </qresource>
+</RCC>
