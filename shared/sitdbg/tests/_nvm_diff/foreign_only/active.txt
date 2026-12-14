@@ -1,0 +1,3 @@
+slot=a
+seq=4242
+crc=0xAFB7

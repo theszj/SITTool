@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{1b2f4c66-8a3d-4d21-9c0e-51a7b0d9e301}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\sitdbg">
+      <UniqueIdentifier>{2c3a5d77-9b4e-4e32-8d1f-62b8c1e0f412}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{3d4b6e88-ac5f-4f43-9e20-73c9d2f10523}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\sitdbg">
+      <UniqueIdentifier>{4e5c7f99-bd60-4054-af31-84dae3a21634}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\sitdbg\platform">
+      <UniqueIdentifier>{5f6d80aa-ce71-4165-b042-95ebf4b32745}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\action.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cfg_parse.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cfg_recv.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\cmd.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\early_init.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\exchange.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hook.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\nvm.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\pre_post.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\proto_codec.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\task.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\trace.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\tx.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="src\wave.c">
+      <Filter>Source Files\sitdbg</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\pc\plat_pc.c">
+      <Filter>Source Files\sitdbg\platform</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\sitdbg.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_cfg.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_ctx.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_exchange.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_nvm.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_proto.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_types.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="include\sitdbg_wave.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\platform.h">
+      <Filter>Header Files\sitdbg</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

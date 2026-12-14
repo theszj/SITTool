@@ -1,0 +1,3 @@
+slot=a
+seq=777
+crc=0x605B
