@@ -66,17 +66,16 @@ struct SimTiming
 };
 
 /* ------------------------------------------------------------------
- * TS19b-3：命令行开关（默认值见 §2.13.3 / §2.13.4-A）
+ * TS19e：命令行开关（默认值见 §2.13.3 / §2.13.4 已裁定口径）
  *
  * 解析在 main()，实例只读；不加锁，因为 set 只发生在创建实例之前。
  * ------------------------------------------------------------------ */
 struct RunOptions
 {
-	bool     legacyEngine;		/* --legacy-engine：走旧 Ts* 链路（19e 后删除） */
-	bool     debugTaskThread;	/* --debug-task-thread：调试任务独立线程（19b-3b） */
+	bool     debugTaskThread;	/* 默认 true（独立调试线程）；--same-thread 切回同线程 */
 	uint32_t preDelayUs;		/* --pre-delay-us=N：pre 段后忙等，造 pre 迟到 */
 
-	RunOptions() : legacyEngine(false), debugTaskThread(false), preDelayUs(0) {}
+	RunOptions() : debugTaskThread(true), preDelayUs(0) {}
 };
 
 const RunOptions &runOptions();

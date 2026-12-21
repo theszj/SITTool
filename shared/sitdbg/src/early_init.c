@@ -282,24 +282,29 @@ static int early_reg_breakpoints(sitdbg_ctx_t *ctx)
 }
 
 /* ------------------------------------------------------------------
- * 第 7 步：使能所有已注册通道，回读验证
+ * 第 7 步：使能所有已注册通道，回读地址验证；若退点则重建分发表与期望掩码
  * ------------------------------------------------------------------ */
-static void early_enable_all(sitdbg_ctx_t *ctx)
+static int early_enable_all(sitdbg_ctx_t *ctx)
 {
     uint8_t pp;
+    int dropped = 0;
 
     for (pp = 0u; pp < (uint8_t)SIT_PP_MAX; ++pp) {
         const int8_t ch = ctx->disp.ch_of_pp[pp];
+        const uint32_t expect = early_point_addr(ctx, pp);
         uint32_t back = 0u;
 
         if (ch < 0) {
             continue;
         }
         if (plat_dbgreg_enable(ctx->init.plat_user, (uint8_t)ch) != 0
-            || plat_dbgreg_readback(ctx->init.plat_user, (uint8_t)ch, &back) != 0) {
+            || plat_dbgreg_readback(ctx->init.plat_user, (uint8_t)ch, &back) != 0
+            || back != expect) {
             /* 降级：记入 unregMask，绝不留半使能的点 */
             ++ctx->diag.dbgreg_fail;
-            --ctx->diag.point_reg;
+            if (ctx->diag.point_reg > 0u) {
+                --ctx->diag.point_reg;
+            }
             ++ctx->diag.point_unreg;
             ctx->disp.pp[pp].registered = 0u;
             ctx->disp.ch_of_pp[pp] = -1;
@@ -307,9 +312,15 @@ static void early_enable_all(sitdbg_ctx_t *ctx)
                 (uint16_t)(ctx->disp.registered_mask & (uint16_t)~(uint16_t)(1u << pp));
             ctx->disp.unreg_mask =
                 (uint16_t)(ctx->disp.unreg_mask | (uint16_t)(1u << pp));
+            ++dropped;
         }
     }
-    early_bind_entry_exit(ctx);
+    if (dropped != 0) {
+        early_bind_entry_exit(ctx);
+        (void)cfg_build_dispatch_table(ctx);
+        ctx->r1.expected_mask = calc_expected_mask(ctx, 1u);
+    }
+    return dropped;
 }
 
 /* ------------------------------------------------------------------
@@ -328,9 +339,28 @@ int sitdbg_early_init(sitdbg_ctx_t *ctx, const sitdbg_init_cfg_t *init_cfg)
     memset(ctx, 0, sizeof(*ctx));
     ctx->init = *init_cfg;
 
-    /* ---------- 1) NVM A/B -> 解析 ---------- */
+    /* ---------- 1) GSE 总门检查 + NVM A/B -> 解析 ---------- */
     (void)plat_nvm_inc_boot_seq(ctx->init.plat_user, &boot);
     ctx->diag.boot_seq = boot;
+    if (plat_di_gse(ctx->init.plat_user) == 0) {
+        /* U3：GSE=低硬件总门旁路 -> 跳过读 NVM、不写调试寄存器、不装钩子，进正常 SAFE_MODE */
+        ex_init_area(ctx);
+        ctx->diag.boot_seq = boot;
+        {
+            uint8_t lim = (ctx->init.bp_limit != 0u)
+                        ? ctx->init.bp_limit
+                        : plat_dbgreg_count(ctx->init.plat_user);
+            if (lim > (uint8_t)SIT_PP_MAX) {
+                lim = (uint8_t)SIT_PP_MAX;
+            }
+            ctx->diag.bp_limit_eff = lim;
+        }
+        ctx->cfg.loaded = 0u;
+        ctx->cfg.valid = 0u;
+        ctx->diag.state = (uint8_t)SITDBG_ST_SAFE_MODE;
+        trace_log_throttled(ctx, 1u, "sitdbg: GSE low -> bypass debug (SAFE_MODE)");
+        return SITDBG_E_NOCFG;
+    }
     loaded = (nvm_load_best(ctx) == SITDBG_OK) ? 1 : 0;
 
     /* ---------- 2) 清 R0..R5 + diag ---------- */
@@ -345,6 +375,15 @@ int sitdbg_early_init(sitdbg_ctx_t *ctx, const sitdbg_init_cfg_t *init_cfg)
         ctx->diag.nvm_pick = pick;
         ctx->diag.nvm_gen = nvm_gen;
         ctx->diag.nvm_gen_todo = 0u;
+        {
+            uint8_t lim = (ctx->init.bp_limit != 0u)
+                        ? ctx->init.bp_limit
+                        : plat_dbgreg_count(ctx->init.plat_user);
+            if (lim > (uint8_t)SIT_PP_MAX) {
+                lim = (uint8_t)SIT_PP_MAX;
+            }
+            ctx->diag.bp_limit_eff = lim;
+        }
     }
 
     if (loaded == 0) {
@@ -354,6 +393,17 @@ int sitdbg_early_init(sitdbg_ctx_t *ctx, const sitdbg_init_cfg_t *init_cfg)
         ctx->diag.state = (uint8_t)SITDBG_ST_SAFE_MODE;
         ++ctx->diag.cfg_reject;
         return SITDBG_E_NOCFG;
+    }
+
+    if (ctx->cfg.point_cnt == 0u && ctx->cfg.sample_cnt == 0u
+        && ctx->cfg.write_cnt == 0u && ctx->cfg.wave_cnt == 0u) {
+        /* U3：上位机下发的主动空配置 -> 恢复正常态（0 断点、不写调试寄存器、不装钩子，
+         * 保留 cfg.seq / nvm_pick / nvm_gen 以供 0x14 确认且随时接收下一轮 0x12） */
+        ctx->cfg.loaded = 0u;
+        ctx->cfg.valid = 0u;
+        ctx->diag.state = (uint8_t)SITDBG_ST_SAFE_MODE;
+        trace_log_throttled(ctx, 2u, "sitdbg: empty config -> normal SAFE_MODE (0 bp)");
+        return SITDBG_OK;
     }
 
     /* ---------- 3) 三步骤注册 ---------- */
@@ -366,7 +416,11 @@ int sitdbg_early_init(sitdbg_ctx_t *ctx, const sitdbg_init_cfg_t *init_cfg)
     wave_init_slots(ctx);
 
     /* ---------- 5) 初始放行 ---------- */
-    if (ctx->cfg.go_mode == 0u && ctx->cfg.auto_go_cycle == 0u) {
+    if (ctx->cfg.go_mode == 1u) {
+        /* TS19 2.6.1：上位机正常流程不下发 0x01，manual 模式必须显式告警 */
+        trace_log_throttled(ctx, 0u, "sitdbg: go_mode=manual requires 0x01 GO");
+    } else if (ctx->cfg.go_mode == 0u && ctx->cfg.auto_go_cycle == 0u
+               && plat_di_gse(ctx->init.plat_user) != 0) {
         ctx->r1.go_released = 1u;
     }
 
@@ -377,8 +431,33 @@ int sitdbg_early_init(sitdbg_ctx_t *ctx, const sitdbg_init_cfg_t *init_cfg)
 
     /* ---------- 7) dmb -> install -> 全部使能 -> isb ---------- */
     plat_dmb();
-    (void)plat_hook_install(ctx->init.plat_user, early_hook_trampoline, (void *)ctx);
-    early_enable_all(ctx);
+    if (plat_hook_install(ctx->init.plat_user, early_hook_trampoline, (void *)ctx) != 0) {
+        uint8_t pp;
+
+        plat_hook_disable_all(ctx->init.plat_user);
+        plat_isb();
+        for (pp = 0u; pp < (uint8_t)SIT_PP_MAX; ++pp) {
+            if (ctx->disp.pp[pp].registered != 0u) {
+                ctx->disp.pp[pp].registered = 0u;
+                ctx->disp.ch_of_pp[pp] = -1;
+                ctx->disp.unreg_mask =
+                    (uint16_t)(ctx->disp.unreg_mask | (uint16_t)(1u << pp));
+                ++ctx->diag.point_unreg;
+            }
+        }
+        ctx->disp.registered_mask = 0u;
+        ctx->diag.point_reg = 0u;
+        ++ctx->diag.dbgreg_fail;
+        early_bind_entry_exit(ctx);
+        (void)cfg_build_dispatch_table(ctx);
+        ctx->r1.expected_mask = 0u;
+        ctx->r1.go_released = 0u;
+        ctx->diag.state = (uint8_t)SITDBG_ST_FAULT;
+        return SITDBG_E_IO;
+    }
+    if (early_enable_all(ctx) != 0) {
+        plat_dmb();
+    }
     plat_isb();
 
     ctx->diag.state = (ctx->r1.go_released != 0u)

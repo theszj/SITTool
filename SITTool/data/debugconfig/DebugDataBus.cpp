@@ -17,7 +17,9 @@ DebugDataBus::DebugDataBus()
 
 void DebugDataBus::reset()
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	m_ring.clear();
+	m_ring.reserve(kRingCap);
 	m_ringHead = 0;
 	for (int c = 0; c < kMaxCpu; c++)
 	{
@@ -25,6 +27,7 @@ void DebugDataBus::reset()
 		memset(m_cpu[c].slotValid, 0, sizeof(m_cpu[c].slotValid));
 		memset(m_cpu[c].slotGap,   0, sizeof(m_cpu[c].slotGap));
 		memset(m_cpu[c].dirty,     0, sizeof(m_cpu[c].dirty));
+		m_cpu[c].hasNewFrame = false;
 		m_cpu[c].groups.clear();
 		m_cpu[c].lastRxMs = 0;
 		m_cpu[c].stat = Stats();
@@ -33,12 +36,19 @@ void DebugDataBus::reset()
 
 void DebugDataBus::setGroupTable(uint8_t cpuId, const std::vector<DbusGroupRange> &groups)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return;
 	m_cpu[cpuId].groups = groups;
+	if (groups.empty())
+	{
+		m_cpu[cpuId].hasNewFrame = false;
+		memset(m_cpu[cpuId].dirty, 0, sizeof(m_cpu[cpuId].dirty));
+	}
 }
 
 void DebugDataBus::setPushCallback(PushFn fn, void *ctx)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	m_pushFn = fn;
 	m_pushCtx = ctx;
 }
@@ -49,6 +59,7 @@ void DebugDataBus::onFrameReceived(uint8_t cpuId, uint8_t groupId, uint8_t flags
                                     const uint8_t *payload, uint16_t payloadLen,
                                     uint64_t nowMs)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || payload == nullptr)
 		return;
 
@@ -97,9 +108,10 @@ void DebugDataBus::onFrameReceived(uint8_t cpuId, uint8_t groupId, uint8_t flags
 		}
 	}
 
-	/* TXF_INCOMPLETE → 本组未覆盖的槽位标 gap（03 §3.4.3） */
+	/* TXF_INCOMPLETE / DEGRADED / SEQLOCK_DROP 统计与缺口标记（H-P1-3） */
 	if (flags & SIT_TXF_INCOMPLETE)
 	{
+		cs.stat.incompleteFrames++;
 		for (uint16_t i = n; i < g->count; i++)
 		{
 			const uint16_t slot = uint16_t(g->firstSlot + i);
@@ -110,33 +122,69 @@ void DebugDataBus::onFrameReceived(uint8_t cpuId, uint8_t groupId, uint8_t flags
 			}
 		}
 	}
+	if (flags & SIT_TXF_DEGRADED)
+		cs.stat.degradedFrames++;
+	if (flags & SIT_TXF_SEQLOCK_DROP)
+		cs.stat.seqlockDrops++;
 
+	cs.hasNewFrame = true;
 	cs.lastRxMs = nowMs;
 }
 
 /* ---- 20 ms tick：合并推送 ---- */
 void DebugDataBus::tick()
 {
-	for (int c = 0; c < kMaxCpu; c++)
+	struct PendingPush
 	{
-		CpuState &cs = m_cpu[c];
-		uint32_t dirtyCount = 0;
-		for (int s = 0; s < kMaxSlot; s++)
+		bool fire;
+		uint32_t dirtyCount;
+	} pending[kMaxCpu];
+
+	PushFn fn = nullptr;
+	void *ctx = nullptr;
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		fn = m_pushFn;
+		ctx = m_pushCtx;
+		for (int c = 0; c < kMaxCpu; c++)
 		{
-			if (cs.dirty[s])
+			pending[c].fire = false;
+			pending[c].dirtyCount = 0;
+
+			CpuState &cs = m_cpu[c];
+			const bool hadNewFrame = cs.hasNewFrame;
+			cs.hasNewFrame = false;
+			uint32_t dirtyCount = 0;
+			for (int s = 0; s < kMaxSlot; s++)
 			{
-				dirtyCount++;
-				cs.dirty[s] = false;
+				if (cs.dirty[s])
+				{
+					dirtyCount++;
+					cs.dirty[s] = false;
+				}
+			}
+			if (dirtyCount > 0 || hadNewFrame)
+			{
+				cs.stat.pushCount++;
+				if (dirtyCount > cs.stat.dirtyPeak)
+					cs.stat.dirtyPeak = dirtyCount;
+
+				if (fn != nullptr)
+				{
+					pending[c].fire = true;
+					pending[c].dirtyCount = dirtyCount;
+				}
 			}
 		}
-		if (dirtyCount > 0 || cs.stat.framesReceived > 0)
-		{
-			cs.stat.pushCount++;
-			if (dirtyCount > cs.stat.dirtyPeak)
-				cs.stat.dirtyPeak = dirtyCount;
+	}
 
-			if (m_pushFn)
-				m_pushFn(m_pushCtx, (uint8_t)c, dirtyCount);
+	/* H-P0-5：锁外回调，防止 pushCallback 内重入 readSlot/stats 产生死锁 */
+	if (fn != nullptr)
+	{
+		for (int c = 0; c < kMaxCpu; c++)
+		{
+			if (pending[c].fire)
+				fn(ctx, (uint8_t)c, pending[c].dirtyCount);
 		}
 	}
 }
@@ -144,30 +192,35 @@ void DebugDataBus::tick()
 /* ---- 快照读取 ---- */
 uint32_t DebugDataBus::readSlot(uint8_t cpuId, uint16_t slot) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || slot >= kMaxSlot) return 0;
 	return m_cpu[cpuId].slotValue[slot];
 }
 
 bool DebugDataBus::isSlotValid(uint8_t cpuId, uint16_t slot) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || slot >= kMaxSlot) return false;
 	return m_cpu[cpuId].slotValid[slot];
 }
 
 bool DebugDataBus::isSlotGap(uint8_t cpuId, uint16_t slot) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || slot >= kMaxSlot) return false;
 	return m_cpu[cpuId].slotGap[slot];
 }
 
 bool DebugDataBus::hasData(uint8_t cpuId) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return false;
 	return m_cpu[cpuId].stat.slotsFilled > 0;
 }
 
 uint64_t DebugDataBus::lastRxMs(uint8_t cpuId) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return 0;
 	return m_cpu[cpuId].lastRxMs;
 }
@@ -175,6 +228,7 @@ uint64_t DebugDataBus::lastRxMs(uint8_t cpuId) const
 /* ---- 周期边界 ---- */
 void DebugDataBus::beginNewCycle(uint8_t cpuId)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return;
 	CpuState &cs = m_cpu[cpuId];
 	for (int s = 0; s < kMaxSlot; s++)
@@ -188,6 +242,7 @@ void DebugDataBus::beginNewCycle(uint8_t cpuId)
 /* ---- 统计 ---- */
 DebugDataBus::Stats DebugDataBus::stats(uint8_t cpuId) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return Stats();
 	return m_cpu[cpuId].stat;
 }
@@ -195,15 +250,31 @@ DebugDataBus::Stats DebugDataBus::stats(uint8_t cpuId) const
 /* ---- 环形缓冲 ---- */
 size_t DebugDataBus::rawRingSize() const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	return m_ring.size();
 }
 
 const DebugDataBus::RawEntry *DebugDataBus::rawRingAt(size_t idx) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (idx >= m_ring.size()) return nullptr;
 	/* 环形索引 → 线性下标 */
 	if (m_ring.size() < kRingCap)
 		return &m_ring[idx];
 	size_t phys = (m_ringHead + idx) % kRingCap;
 	return &m_ring[phys];
+}
+
+bool DebugDataBus::copyRawRingAt(size_t idx, RawEntry &out) const
+{
+	std::lock_guard<std::mutex> lock(m_mutex);
+	if (idx >= m_ring.size()) return false;
+	if (m_ring.size() < kRingCap)
+	{
+		out = m_ring[idx];
+		return true;
+	}
+	const size_t phys = (m_ringHead + idx) % kRingCap;
+	out = m_ring[phys];
+	return true;
 }

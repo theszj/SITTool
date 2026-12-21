@@ -43,6 +43,7 @@ void ConfigDownloadState::onTxFailed(int failReason)
 	case 3: m_failReason = DL_FAIL_COMMIT_TIMEOUT; break;
 	case 4: m_failReason = DL_FAIL_COMMIT_NVM; break;
 	case 5: m_failReason = DL_FAIL_COMMIT_CRC; break;
+	case 6: m_failReason = DL_FAIL_BUSY; break;
 	default: m_failReason = DL_FAIL_FRAG_TIMEOUT; break;
 	}
 }

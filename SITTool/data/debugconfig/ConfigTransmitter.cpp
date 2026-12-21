@@ -16,6 +16,7 @@ static const char *const LOG_TIMEOUT_FRAG = "tx.timeout_frag";
 static const char *const LOG_TIMEOUT_COMMIT = "tx.timeout_commit";
 static const char *const LOG_ROUND_LIMIT = "tx.round_limit";
 static const char *const LOG_IGNORE = "tx.ignore";
+static const char *const LOG_BUSY = "tx.busy";
 
 /* ------------------------------------------------------------------
  * 头写入：固定大端、无填充（proto_def.h 的 SIT_PROTO_BIG_ENDIAN，现网大端）。
@@ -381,6 +382,19 @@ void ConfigTransmitter::onCommitResult(bool ok, uint32_t nvmCode, bool isCrcErro
 	enterFailed(TX_FAIL_COMMIT_NVM);
 }
 
+void ConfigTransmitter::onBusy(uint16_t fragIdx, uint32_t nowMs)
+{
+	(void)nowMs;
+	/* H-P0-3：对端在 RUN/WAIT_GO 门禁返回 SIT_CFG_ACK_BUSY，立即中止不重传 */
+	if (m_state != TX_SENDING && m_state != TX_WAIT_COMMIT)
+	{
+		log(LOG_IGNORE, 5, fragIdx);
+		return;
+	}
+	log(LOG_BUSY, 1, fragIdx);
+	enterFailed(TX_FAIL_BUSY);
+}
+
 /* ------------------------------------------------------------------
  * 观测
  * ------------------------------------------------------------------ */
@@ -393,6 +407,11 @@ TxState ConfigTransmitter::state() const
 TxFailReason ConfigTransmitter::failReason() const
 {
 	return m_failReason;
+}
+
+uint32_t ConfigTransmitter::seq() const
+{
+	return m_seq;
 }
 
 uint16_t ConfigTransmitter::currentFragIdx() const

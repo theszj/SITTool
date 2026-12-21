@@ -72,10 +72,13 @@ class DcVarPickerDialog : public QDialog
 {
 public:
 	/* profilePoints：平台表里的程序点（左栏候选）。空表会让左栏空着，
-	   用户就"没有执行位置"可选，确定按钮会拦住。 */
+	   用户就"没有执行位置"可选，确定按钮会拦住。
+	   targetGroup：当前编辑的组（2=变量采集 / 3=常值写回 / 4=波形注入）。
+	   常值写回与波形注入的单变量宽度上限是 4 字节（协议目标值只有 4 字节，不支持 f64），
+	   所以"下发宽度"是否可用的判定必须带上目标组。 */
 	DcVarPickerDialog(const QString &cpuFullName, const QString &elfBaseName,
 					  const std::vector<ProfilePoint> &profilePoints,
-					  QWidget *parent = nullptr);
+					  int targetGroup = 2, QWidget *parent = nullptr);
 
 	QList<DcPickedVar> pickedVars() const { return m_picked; }
 	/* 左栏选中的程序点（确定时一定有值：没选就拦住） */
@@ -105,6 +108,13 @@ private:
 	void resolveAddresses();
 	void onAccept();
 
+	/* 按目标组判定"下发宽度"是否可用。
+	   true = 可用（mapped 有效）；false = 不可用（mapped 清零）：
+	     shortReason = 列内短标签（如 "不支持8B整型"），
+	     fullTip     = 完整中文原因（"变量名：原因"，tooltip / 信息栏用）。 */
+	bool evaluateVarWidth(const DcPickedVar &picked, DcVarMapped *mapped,
+						  QString *shortReason, QString *fullTip) const;
+
 	/* 树节点 → 变量路径：a[3] → a[]，a.b[2].c → a.b[].c（与同步调试的拼法一致），
 	   同时把每一维的尺寸记进 arraySizes。 */
 	bool itemToVarPath(QStandardItem *item, DcVarPath &path) const;
@@ -129,9 +139,11 @@ private:
 	bool m_hasSelectedPoint = false;
 	bool m_manualAddr = false;
 
+	int m_targetGroup = 2;			// 2=采集 / 3=常值写回 / 4=波形注入（决定 4 字节宽度上限）
+
 	QComboBox *mp_elfCombo = nullptr;
 	QTableWidget *mp_pointTable = nullptr;
-	QLabel *mp_pointInfo = nullptr;		/* "当前程序点：1  地址 0x…  采集 + 描述" */
+	QLabel *mp_pointInfo = nullptr;		/* "当前程序点：1    地址 0x…" + 描述 */
 	QLineEdit *mp_filter = nullptr;
 	QTreeView *mp_tree = nullptr;
 	QTableWidget *mp_list = nullptr;

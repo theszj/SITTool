@@ -112,6 +112,8 @@ int nvm_load_best(sitdbg_ctx_t *ctx)
                 ok[slot] = 1u;
                 gen[slot] = 0u;
                 seq[slot] = ctx->cfg.seq;    /* 旧格式：由 seq 决定 */
+            } else {
+                ctx->diag.cfg_err_code = (uint32_t)e;
             }
             continue;
         }
@@ -167,6 +169,7 @@ int nvm_load_best(sitdbg_ctx_t *ctx)
         return SITDBG_E_NOCFG;
     }
 
+    ctx->diag.cfg_err_code = 0u;             /* 已成功择优载入有效槽，清非活跃槽残留错码 */
     ctx->diag.nvm_pick = (uint8_t)(best + 1u);
     return SITDBG_OK;
 }
@@ -179,6 +182,7 @@ int nvm_verify_slot_blob(sitdbg_ctx_t *ctx, uint8_t slot, const uint8_t *blob,
                          uint32_t len)
 {
     uint32_t got = 0u;
+    nvm_hdr_t h;
 
     if (ctx == NULL || blob == NULL || slot > 1u) {
         return SITDBG_E_PARAM;
@@ -186,6 +190,13 @@ int nvm_verify_slot_blob(sitdbg_ctx_t *ctx, uint8_t slot, const uint8_t *blob,
     if (plat_nvm_read_slot(ctx->init.plat_user, slot, ctx->nvm_check,
                            (uint32_t)sizeof(ctx->nvm_check), &got) != 0) {
         return SITDBG_E_IO;
+    }
+    if (hdr_read(ctx->nvm_check, got, &h) != 0) {
+        if (h.blob_len != len || got != (uint32_t)SITDBG_NVM_HDR_LEN + len) {
+            return SITDBG_E_IO;
+        }
+        return (memcmp(ctx->nvm_check + SITDBG_NVM_HDR_LEN, blob, (size_t)len) == 0)
+            ? SITDBG_OK : SITDBG_E_IO;
     }
     if (got != len) {
         return SITDBG_E_IO;

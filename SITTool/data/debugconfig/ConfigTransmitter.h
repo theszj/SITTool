@@ -38,7 +38,8 @@ enum TxFailReason
 	TX_FAIL_NAK,				// 对端回 NAK 且已按规则重发完
 	TX_FAIL_COMMIT_TIMEOUT,		// 整包回执超时（重发末片后仍无）
 	TX_FAIL_COMMIT_NVM,			// 回执带 NVM 写失败
-	TX_FAIL_COMMIT_CRC			// 整包 CRC 错且整包重来轮数用尽（轮数信息走 onLog）
+	TX_FAIL_COMMIT_CRC,			// 整包 CRC 错且整包重来轮数用尽（轮数信息走 onLog）
+	TX_FAIL_BUSY				// 对端在 RUN/WAIT_GO 门禁拒绝 0x12（SIT_CFG_ACK_BUSY = 5），不重传
 };
 
 enum TxState
@@ -102,10 +103,12 @@ public:
 	void onFragAck(uint16_t fragIdx, uint32_t nowMs);
 	void onNak(uint16_t fragIdx, bool isCommitStage, uint32_t nowMs);
 	void onCommitResult(bool ok, uint32_t nvmCode, bool isCrcError, uint32_t nowMs);
+	void onBusy(uint16_t fragIdx, uint32_t nowMs);
 
 	/* 观测 */
 	TxState state() const;
 	TxFailReason failReason() const;
+	uint32_t seq() const;
 	uint16_t currentFragIdx() const;
 	uint16_t fragCount() const;					// 本次下发的总片数（0 = 未启动）；进度显示 i/N 的 N
 	uint32_t sentCountOfCurrentFrag() const;	// 当前片已发次数；停等路径上限 3（首发 1 + 重发 2），

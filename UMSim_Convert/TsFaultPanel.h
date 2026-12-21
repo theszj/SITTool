@@ -33,6 +33,7 @@ public:
 	~TsFaultPanel();
 
 	int selectedCpu() const;			/* -1 = 全部；0~5 = CPU */
+	void setSelectedCpu(int cpuId);		/* U1：卡片点击联动切换（0~5，-1 = 全部） */
 	void setStatsText(const QString &text);
 	void resetToDefaults();				/* 实例重建后调用：面板回默认，不下发 */
 

@@ -104,11 +104,26 @@ void ConfigTxAdapter::onCfgAck(const uint8_t *payload, size_t len, uint32_t nowM
 	if (ackMagic != SIT_CFG_ACK_MAGIC)
 		return;
 
-	/* const uint8_t ackCpuId = payload[2]; —— 由底层 cpuId 路由保证，此处可做校验 */
+	const uint8_t ackCpuId = payload[2];
+	if (ackCpuId != m_cpuId)
+		return;
+
 	const uint8_t result  = payload[3];
 	const uint16_t fragIdx = readBE16(payload + 4);
-	/* const uint32_t seq = readBE32(payload + 6); —— U17 状态条用 */
+	const uint32_t ackSeq = readBE32(payload + 6);
 	/* const uint16_t crc  = readBE16(payload + 10); —— 供 U18 诊断 */
+
+	/* H-P0-3：校验回执序号（目标机在早期格式/CRC错分片上允许回 ackSeq==0，故放行 0；
+	   非零且与当前会话 m_tx.seq() 不一致则视为旧会话/错序回执，拒绝驱动状态机） */
+	if (ackSeq != 0u && m_tx.seq() != 0u && ackSeq != m_tx.seq())
+		return;
+
+	/* H-P0-3：必须在单分片推进前拦截 BUSY（RUN/WAIT_GO 门禁拒绝 0x12），避免误重传或误推进 */
+	if (result == SIT_CFG_ACK_BUSY)
+	{
+		m_tx.onBusy(fragIdx, nowMs);
+		return;
+	}
 
 	const bool isCommit = (fragIdx == SIT_CFG_ACK_FRAG_COMMIT);
 

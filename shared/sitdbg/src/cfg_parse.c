@@ -24,6 +24,7 @@
 
 #include "sitdbg_cfg.h"
 #include "sitdbg_ctx.h"
+#include "sitdbg_wave.h"
 
 #include "crc16.h"
 
@@ -183,6 +184,8 @@ sitdbg_cfg_err_t cfg_validate_all(const sitdbg_cfg_t *cfg)
     uint16_t i;
     uint16_t k;
     uint16_t need;
+    uint8_t  wocc[(SIT_R3_CAP + 7) / 8];
+    uint8_t  vocc[(SIT_R4_CAP + 7) / 8];
 
     if (cfg == NULL) {
         return SITDBG_CFG_E_ARG;
@@ -226,42 +229,10 @@ sitdbg_cfg_err_t cfg_validate_all(const sitdbg_cfg_t *cfg)
         }
     }
 
-/* ---- points：第一个和最后一个使能点会成为入口 / 出口
- * （early_init 在“已注册集合”上绑定最小 / 最大 pp_id），且两者
- * 必须每周期都命中：它们负责推进 cycle_counter 和置位
- * cycle_done。这两个点若触发稀疏，心跳时钟就会跳周期，
- * 从而悄悄改变每个写入窗口、波形相位和超时
- * 预算 —— 而且没有别的东西会发现。0 和 1 都表示“每周期”
- * （Q-46），所以规则是 “<= 1”。 */
-    {
-        uint8_t  seen = 0u;
-        uint8_t  min_id = 0xFFu;
-        uint8_t  max_id = 0u;
-        uint32_t min_trig = 0u;
-        uint32_t max_trig = 0u;
+    /* Q-37：心跳记账（hook.c 步骤 ③/⑧）与 on_trigger（步骤 ⑤）已解耦，
+     * 不再对首/末使能点施加 trigger_cycle <= 1 拒载。 */
 
-        for (i = 0u; i < cfg->point_cnt; ++i) {
-            const sitdbg_pp_t *p = &cfg->points[i];
-
-            if (p->enable == 0u) {
-                continue;
-            }
-            if (seen == 0u || p->pp_id < min_id) {
-                min_id = p->pp_id;
-                min_trig = p->trigger_cycle;
-            }
-            if (seen == 0u || p->pp_id > max_id) {
-                max_id = p->pp_id;
-                max_trig = p->trigger_cycle;
-            }
-            seen = 1u;
-        }
-        if (seen != 0u && (min_trig > 1u || max_trig > 1u)) {
-            return SITDBG_CFG_E_TRIGGER;
-        }
-    }
-
-    /* ---- samples：只做格式校验；cpu_id 归属稍后再过滤 ---- */
+    /* ---- samples：只做格式校验；cpu_id 归属与 pp 使能检查在过滤后完成 ---- */
     for (i = 0u; i < cfg->sample_cnt; ++i) {
         const sitdbg_sample_t *s = &cfg->samples[i];
 
@@ -287,6 +258,7 @@ sitdbg_cfg_err_t cfg_validate_all(const sitdbg_cfg_t *cfg)
     }
 
     /* ---- writes ---- */
+    memset(wocc, 0, sizeof(wocc));
     for (i = 0u; i < cfg->write_cnt; ++i) {
         const sitdbg_write_t *w = &cfg->writes[i];
 
@@ -308,14 +280,25 @@ sitdbg_cfg_err_t cfg_validate_all(const sitdbg_cfg_t *cfg)
         if (w->slot >= (uint16_t)SIT_R3_CAP) {
             return SITDBG_CFG_E_SLOT;
         }
+        if ((wocc[w->slot >> 3] & (uint8_t)(1u << (w->slot & 7u))) != 0u) {
+            return SITDBG_CFG_E_SLOT;
+        }
+        wocc[w->slot >> 3] =
+            (uint8_t)(wocc[w->slot >> 3] | (uint8_t)(1u << (w->slot & 7u)));
     }
 
     /* ---- waves ---- */
+    memset(vocc, 0, sizeof(vocc));
     for (i = 0u; i < cfg->wave_cnt; ++i) {
         const sitdbg_wave_t *w = &cfg->waves[i];
 
         if (w->target_addr == 0u) {
             return SITDBG_CFG_E_ADDR;
+        }
+        if (w->wave_type < (uint8_t)SITDBG_WAVE_STEP
+            || w->wave_type > (uint8_t)SITDBG_WAVE_SWEEP
+            || w->inject_mode > 1u) {
+            return SITDBG_CFG_E_TYPE;
         }
         if (cfg_type_width_ok(w->target_type, w->target_width, &need) == 0
             || need > 1u) {
@@ -336,6 +319,11 @@ sitdbg_cfg_err_t cfg_validate_all(const sitdbg_cfg_t *cfg)
         if (w->slot >= (uint16_t)SIT_R4_CAP) {
             return SITDBG_CFG_E_SLOT;
         }
+        if ((vocc[w->slot >> 3] & (uint8_t)(1u << (w->slot & 7u))) != 0u) {
+            return SITDBG_CFG_E_SLOT;
+        }
+        vocc[w->slot >> 3] =
+            (uint8_t)(vocc[w->slot >> 3] | (uint8_t)(1u << (w->slot & 7u)));
     }
 
     return SITDBG_CFG_OK;
@@ -456,6 +444,9 @@ static sitdbg_cfg_err_t cfg_parse_payload(cfg_reader_t *r, sitdbg_cfg_t *cfg)
     if (r->bad != 0) {
         return SITDBG_CFG_E_TRUNCATED;
     }
+    if (r->off != r->n) {
+        return SITDBG_CFG_E_LENGTH;          /* 尾部残留多余字节 */
+    }
 
     return SITDBG_CFG_OK;
 }
@@ -520,6 +511,9 @@ sitdbg_cfg_err_t cfg_parse_blob(sitdbg_ctx_t *ctx, const uint8_t *blob,
         if (s.cpu_id != ctx->init.cpu_id) {
             ++ctx->cfg.sample_rejected;
             continue;
+        }
+        if (cfg_pp_enabled(&ctx->cfg, s.pp_id) == 0) {
+            return SITDBG_CFG_E_ACTION_PP;   /* 本机采样引用了未使能的点（Q-20） */
         }
 
         {

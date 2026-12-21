@@ -83,9 +83,22 @@ public:
 	/* S10：换数据源（回放 ↔ 实时），返回旧 source（调用方负责保存/恢复） */
 	VarDataSource *swapSnapshotSource(int cpuId, VarDataSource *newSource);
 
-	/* S10：回放模式 —— 切换 x 轴时间基准（实时=真实经过时间，回放=录制时间） */
-	void setReplayMode(bool on) { m_replayMode = on; if (on) m_snapshotBaseMs = -1; }
+	/* R2/D5：整套绑定上下文切换（离线回放免在线绑定：先取走在线绑定，注入回放绑定；停止回放再恢复） */
+	QMap<int, SnapshotBinding> copySnapshotBindings() const { return m_snapshotBindings; }
+	QMap<int, SnapshotBinding> takeSnapshotBindings() { QMap<int, SnapshotBinding> copy = m_snapshotBindings; m_snapshotBindings.clear(); return copy; }
+	void restoreSnapshotBindings(const QMap<int, SnapshotBinding> &bindings) { m_snapshotBindings = bindings; }
+	QString snapshotCpuFullName(int cpuId) const;
+
+	/* S10/D5：回放模式 —— 切换 x 轴时间基准（实时=真实经过时间，回放=录制时间） */
+	void setReplayMode(bool on) { m_replayMode = on; m_snapshotBaseMs = -1; m_replayTimeSec = 0.0; }
 	bool isReplayMode() const { return m_replayMode; }
+
+	/* D5：清空全部绘图曲线并重置时间轴（回放前/停止回放时调用，不删除图控件） */
+	void clearPlotData();
+	/* D5：取某 CPU 的绑定是否存在、CPU 全名与 变量名→槽位 映射（回放校验用） */
+	bool snapshotBindingVarSlots(int cpuId, QString &cpuFullName, QHash<QString, quint16> &varSlots) const;
+	/* D5：某 CPU 当前绑定数据源是否已有实时/回放数据 */
+	bool snapshotHasData(int cpuId) const;
 	/* 回放时间（秒）。由 SynchroDebugManagerUI 的回放定时器在每步推进后调用 */
 	void setReplayTime(double seconds) { m_replayTimeSec = seconds; }
 

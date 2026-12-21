@@ -29,7 +29,7 @@ namespace ts
 
 enum
 {
-	kFaultBpLimitDefault = 8,
+	kFaultBpLimitDefault = 5,		/* TS19 §2.13.3：实机 5 通道（原 8 → 5） */
 	kFaultBpLimitMax = 16,
 	kFaultNoAckAll = -1
 };
@@ -56,7 +56,7 @@ struct FaultSwitches
 
 	FaultSwitches();
 
-	/* 回到默认值；bp 默认 8（与 TsInstance 的仿真约定一致） */
+	/* 回到默认值；bp 默认 5（与 TsInstance 的实机 5 通道口径一致，TS19 §2.13.3） */
 	void reset(int bpLimitDefault = kFaultBpLimitDefault);
 
 	/* 整组写（UI 的"应用"用）；逐字段 store，读方可能看到中间态，可接受 */

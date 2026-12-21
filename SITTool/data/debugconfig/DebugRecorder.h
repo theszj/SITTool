@@ -27,6 +27,17 @@ struct RecordEntry
 	uint32_t value;		// 原始 4 字节（f32 按位模式）
 };
 
+/* 录制配置快照中的槽位变量定义（record.json v2 的 varDefs / 回放绑定构建用） */
+struct DeployedVarDef
+{
+	uint16_t slot = 0;			// 起始槽位号（与 compiled.plan.slotOfSample[k] 一致）
+	std::string varName;		// 变量全名（UTF-8）
+	uint8_t type = 0;			// sit_var_type_t 枚举值
+	uint8_t width = 0;			// 字节宽度（1/2/4/8；f64 占 2 槽）
+	uint32_t addr = 0;			// ELF 符号地址（手工地址时为填写地址）
+	uint8_t ppId = 0;			// 所属程序点 ID
+};
+
 /* 元数据 */
 struct RecordMeta
 {

@@ -88,6 +88,70 @@ void BaseGraphUI::slotReplot()
 	mp_plot->replot(QCustomPlot::rpQueuedReplot);
 }
 
+/* D5：回放前/停止回放时清空曲线数据、异常矩形并重置 x/y 轴范围 */
+void BaseGraphUI::clearGraphData()
+{
+	if (mp_plot != nullptr)
+	{
+		const int graphCount = mp_plot->graphCount();
+		for (int i = 0; i < graphCount; ++i)
+		{
+			QCPGraph *g = mp_plot->graph(i);
+			if (g != nullptr && g->data() != nullptr)
+			{
+				g->data()->clear();
+			}
+		}
+	}
+
+	for (int i = 0; i < m_graphRectList.size(); ++i)
+	{
+		GraphRect &rect = m_graphRectList[i];
+		rect.m_xVector.clear();
+		rect.m_yUpVector.clear();
+		rect.m_yDownVector.clear();
+		if (rect.mp_upGraph != nullptr && rect.mp_upGraph->data() != nullptr)
+		{
+			rect.mp_upGraph->data()->clear();
+		}
+		if (rect.mp_downGraph != nullptr && rect.mp_downGraph->data() != nullptr)
+		{
+			rect.mp_downGraph->data()->clear();
+		}
+	}
+
+	if (mp_mccErrorGraph != nullptr && mp_mccErrorGraph->data() != nullptr)
+	{
+		mp_mccErrorGraph->data()->clear();
+	}
+
+	m_hasPrePoint = false;
+	m_preXValue = 0;
+	m_preIsExcept = false;
+	m_isFirst = true;
+	m_xRange = QCPRange(0, 100);
+	m_yRange = QCPRange(0, 100);
+
+	if (mp_plot != nullptr)
+	{
+		mp_plot->xAxis->setRange(0, 100);
+		mp_plot->yAxis->setRange(0, 100);
+		if (mp_errorXAxis != nullptr)
+		{
+			mp_errorXAxis->setRange(0, 100);
+		}
+		if (mp_errorYAxis != nullptr)
+		{
+			mp_errorYAxis->setRange(0, 100);
+		}
+		if (mp_valueLabel != nullptr)
+		{
+			mp_valueLabel->setText(QString("value: %1").arg(0));
+		}
+		mp_plot->replot(QCustomPlot::rpQueuedReplot);
+	}
+}
+
 void BaseGraphUI::slotButtonClicked()
 {
 	QPushButton *button = (QPushButton *)sender();

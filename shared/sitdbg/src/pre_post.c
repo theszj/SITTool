@@ -46,7 +46,7 @@ static uint32_t pp_trigger_cycle(const sitdbg_ctx_t *ctx, uint8_t pp_id)
 }
 
 /* 按冻结公式，在第 k 周期应当命中的点（Q-46）。 */
-static uint16_t calc_expected_mask(const sitdbg_ctx_t *ctx, uint32_t k)
+uint16_t calc_expected_mask(const sitdbg_ctx_t *ctx, uint32_t k)
 {
     uint16_t mask = 0u;
     uint8_t pp;
@@ -120,8 +120,11 @@ void pre_segment(sitdbg_ctx_t *ctx, uint32_t k, int next_go)
                 continue;
             }
             s = &ctx->r4[w->slot];
-            if (s->inited == 0u && k >= w->start_cycle && k <= w->end_cycle) {
+            if (s->inited == (uint8_t)SITDBG_WAVE_ST_IDLE
+                && k >= w->start_cycle && k <= w->end_cycle) {
                 wave_slot_prepare(ctx, w, s);
+                plat_dmb();
+                s->inited = (uint8_t)SITDBG_WAVE_ST_ARMED;
             }
         }
     }
@@ -150,6 +153,7 @@ int post_segment(sitdbg_ctx_t *ctx, uint32_t k)
 {
     uint16_t expected;
     uint16_t hit;
+    uint8_t  fflags = 0u;
     int incomplete;
 
     if (ctx == NULL) {
@@ -167,19 +171,27 @@ int post_segment(sitdbg_ctx_t *ctx, uint32_t k)
 
     SITDBG_WR(ctx->r1.last_post_cycle, k);
 
-/* 组轮转 + tx.c 将要构造的帧的镜像（19a-3）：
- * 在这里选组，只有真正构造出帧时才推进 pkt_seq，
- * 这样发送失败不会破坏轮转。 */
+/* 组轮转 + 通过 seqlock 读出本组 R2 槽位（Q-26）：
+ * 先读进任务栈缓冲，成功后再写入 group_mirror，
+ * 避免撞上多字写窗口时污染旧镜像。 */
     if (ctx->disp.group_cnt > 0u) {
         const uint16_t g = (uint16_t)(ctx->task.pkt_seq % ctx->disp.group_cnt);
         const sitdbg_group_range_t *gr = &ctx->disp.groups[g];
+        uint32_t tmp[SIT_GROUP_WORDS_MAX];
         uint16_t i;
 
         ctx->task.frame_group = g;
-        for (i = 0u; i < gr->count; ++i) {
-            ctx->task.group_mirror[g][i] = ctx->r2[gr->first_slot + i];
+        if (gr->count > 0u && gr->count <= (uint16_t)SIT_GROUP_WORDS_MAX) {
+            if (ex_read_multi(ctx, gr->first_slot, gr->count, tmp) == 0) {
+                for (i = 0u; i < gr->count; ++i) {
+                    ctx->task.group_mirror[g][i] = tmp[i];
+                }
+                ctx->task.group_mirror_valid[g] = 1u;
+            } else {
+                ++ctx->diag.seqlock_drop;
+                fflags = (uint8_t)(fflags | (uint8_t)SIT_TXF_SEQLOCK_DROP);
+            }
         }
-        ctx->task.group_mirror_valid[g] = 1u;
     }
 
     incomplete = ((hit & expected) != expected) ? 1 : 0;
@@ -191,9 +203,12 @@ int post_segment(sitdbg_ctx_t *ctx, uint32_t k)
         incomplete = 1;
     }
 
-    ++ctx->diag.post_calls;
     if (incomplete != 0) {
+        fflags = (uint8_t)(fflags | (uint8_t)SIT_TXF_INCOMPLETE);
         ++ctx->diag.incomplete;
     }
+    ctx->task.frame_flags = fflags;
+
+    ++ctx->diag.post_calls;
     return incomplete;
 }

@@ -67,10 +67,17 @@ public:
 		return (m_threadWorker == nullptr) ? 0 : m_threadWorker->lastPktSeq();
 	}
 
-	/* S09：配置序号不一致的累计帧数（>0 = 设备还在跑旧配置，禁止存盘） */
+	/* S09：配置序号不一致的累计帧数（历史累计，仅供统计/自动记录兜底基线；
+	   记录门控已改用 0x14 生效 seq 与非粘滞的 txLastFrameConfigMatched） */
 	quint32 txConfigMismatchCount() const
 	{
 		return (m_threadWorker == nullptr) ? 0 : m_threadWorker->txConfigMismatchCount();
+	}
+
+	/* 记录门控修复：最近一帧合法回传的配置序号是否与本次下发一致（非粘滞） */
+	bool txLastFrameConfigMatched() const
+	{
+		return (m_threadWorker == nullptr) ? true : m_threadWorker->txLastFrameConfigMatched();
 	}
 
 	//获取当前CPU状态

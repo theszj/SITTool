@@ -32,9 +32,9 @@ const char *const kDefaultGroup = "225.0.1.7";
 const int kTickIntervalMs = 1;		/* 周期驱动基频；TS07 起用它推进 10 ms 控制周期 */
 const int kStatusPeriodMs = 1000;	/* 0x14 mode=1 的周期上报间隔；TS12 再精化 */
 
-/* 硬件断点上限（仿真约定）：03 号文 Breakpoint/@limit 尚未由飞控方测定（0=未测定），
-   这里取 8 与 fake_target.py 一致；TS16 的故障面板会把它做成 0~16 可调。 */
-const int kDefaultBpLimit = 8;
+/* 硬件断点上限（TS19 §2.13.3）：实机 5 通道（PP0~PP4），默认 8 → 5；
+   TS16 的故障面板仍允许 0~16 演练，核心只认实际有效通道数。 */
+const int kDefaultBpLimit = 5;
 
 /* 应答缓冲：26 B 固定开销 + 负载；文本应答 11 B、状态帧 29 B。
    TS13 起 0x08 构型应答要回显 ELF 名单（6 台 × 十几字符），64 B 会装不下，
@@ -45,6 +45,18 @@ const size_t kReplyBufLen = 512;
 QString hexByte(uint16_t v)
 {
 	return QString::fromLatin1("%1").arg((int)v, 2, 16, QLatin1Char('0')).toUpper();
+}
+
+/* U2：变量驱动模式展示名称 */
+QString cyclicDriverName(VarBehavior b)
+{
+	switch (b)
+	{
+	case VarCounter: return QString::fromLocal8Bit("自增");
+	case VarSine:    return QString::fromLocal8Bit("正弦");
+	case VarConst:   return QString::fromLocal8Bit("恒定为1");
+	default:         return QString::fromLocal8Bit("物理模型");
+	}
 }
 
 /* 名字列表 → "a.elf,b.elf"（只用于日志） */
@@ -91,6 +103,14 @@ VarValueSnap::VarValueSnap()
 	, ageMs(0xFFFFFFFFu)
 {
 	memset(raw, 0, sizeof(raw));
+}
+
+VarWatchRow::VarWatchRow()
+	: addr(0u)
+	, type(0u)
+	, width(0u)
+	, isDynamic(false)
+{
 }
 
 InstanceSnapshot::InstanceSnapshot()
@@ -153,15 +173,35 @@ TsInstance::TsInstance(const SimInstanceDef &def, const QString &group,
 	, m_faultMissCount(0)
 	, m_varWatchCount((int)vars.size() < (int)kMaxWatchVars
 					  ? (int)vars.size() : (int)kMaxWatchVars)
+	, m_forceAllCyclic(false)
 	, m_packetLog(true)
 	, m_packetDetail(false)
 	, m_paused(false)
+	, m_allowCfgInRun(false)
+	, m_uiShowHeartbeat(false)
+	, m_diGse(true)
+	, m_loggedFirstHit(false)
+	, m_loggedFirstWrite(false)
+	, m_loggedFirstWave(false)
 {
 	memset(m_hitCounts, 0, sizeof(m_hitCounts));
 	for (int i = 0; i < (int)kMaxWatchVars; ++i)
 	{
 		m_varChangedAt[i] = -1;
 	}
+	for (int i = 0; i < m_varWatchCount; ++i)
+	{
+		const SimVar &sv = m_vars[(size_t)i];
+		WatchMeta wm;
+		wm.name = QString::fromStdString(sv.name);
+		wm.driver = QString::fromLocal8Bit("物理模型");
+		wm.addr = sv.addr;
+		wm.type = sv.type;
+		wm.width = sv.width;
+		wm.isDynamic = false;
+		m_watchMeta.push_back(wm);
+	}
+	m_snap.varSchemaVersion = 1u;
 	m_snap.cpuId = m_def.cpuId;
 	m_snap.port = m_def.port;
 	m_snap.state = SIT_DBG_STATE_BOOT;
@@ -181,18 +221,17 @@ TsInstance::TsInstance(const SimInstanceDef &def, const QString &group,
 
 	m_cfgRx.setCpuId(m_def.cpuId);
 
-	/* TS19b-3：引擎选择。默认走核心；--legacy-engine 回旧 Ts* 链路。
-	   核心上下文约 53 KB，放在堆上（每次上电 memset，见 corePowerOn）。 */
-	m_coreMode = !runOptions().legacyEngine;
-	m_core = m_coreMode ? new ::sitdbg_ctx() : NULL;
+	/* TS19e：固定走核心引擎（--legacy-engine 已移除）。
+	   核心上下文放在堆上（每次上电 memset，见 corePowerOn）。 */
+	m_coreMode = true;
+	m_core = new ::sitdbg_ctx();
 	m_coreNvmOpen = false;
 	m_coreLogCount = 0;
 	m_coreDiagCount = 0;
 	m_coreDiagTimer.start();
 
-	/* TS19b-3b：--debug-task-thread 只在核心引擎下有意义（旧 Ts* 链路没有
-	   调试任务线程）。默认同线程（§2.13.4-A），19e 前再改默认。 */
-	m_coreThreaded = (m_coreMode && runOptions().debugTaskThread);
+	/* TS19e：按 §2.9 / §2.13.4 裁定默认开启独立调试线程；--same-thread 可退回同线程。 */
+	m_coreThreaded = runOptions().debugTaskThread;
 	m_coreThread = NULL;
 	m_coreRxHead.store(0u);
 	m_coreRxTail.store(0u);
@@ -316,6 +355,55 @@ void TsInstance::clearNvm()
 
 void TsInstance::doClearNvm()
 {
+	/* TS19g-1（P0-4）：按当前引擎清对应目录，不跨目录清（TS19 §2.13.2）。 */
+	if (m_coreMode)
+	{
+		const QString coreDir = m_def.nvmDir + QStringLiteral("_core");
+		const bool restart = m_coreThreaded && (m_coreThread != NULL);
+		std::string err;
+
+		if (restart)
+		{
+			/* 独立线程可能正处理 0x12 落盘：先短停再清文件，防并发文件 I/O */
+			coreTaskStop();
+			if (m_coreThread != NULL)
+			{
+				logText(QString::fromLocal8Bit("清核心 NVM 中止：调试任务线程未退出"));
+				return;
+			}
+		}
+
+		if (!m_coreNvmOpen && !coreNvmOpen(err))
+		{
+			if (restart)
+			{
+				coreTaskStart();
+			}
+			logText(QString::fromLocal8Bit("清核心 NVM 失败：%1")
+					.arg(QString::fromLocal8Bit(err.c_str())));
+			return;
+		}
+
+		const Result r = m_coreNvm.clearAll(err);
+		/* 清理核心诊断痕迹；保留 core_migrated.flag，防止下次上电又从旧目录把配置拷回来 */
+		QFile::remove(QDir(coreDir).filePath(QStringLiteral("core_active.txt")));
+
+		if (restart)
+		{
+			coreTaskStart();
+		}
+
+		if (r != Ok)
+		{
+			logText(QString::fromLocal8Bit("清核心 NVM 失败：%1")
+					.arg(QString::fromLocal8Bit(err.c_str())));
+			return;
+		}
+		logText(QString::fromLocal8Bit("核心 NVM 已清空（%1：nvm_a.bin / nvm_b.bin / core_active.txt）；当前运行态不变")
+				.arg(QDir::toNativeSeparators(coreDir)));
+		return;
+	}
+
 	std::string err;
 	if (!m_cfgRx.clearNvm(err))
 	{
@@ -463,6 +551,7 @@ plat_pc_host_t TsInstance::makeCoreHostOps()
 	o.log = &TsInstance::coreLogText;
 	o.fault_latch = &TsInstance::coreFaultLatch;
 	o.test_pre_delay = &TsInstance::corePreDelay;
+	o.di_gse = &TsInstance::coreDiGse;
 	return o;
 }
 
@@ -471,29 +560,39 @@ bool TsInstance::coreNvmOpen(std::string &err)
 	const QString dir = m_def.nvmDir + QStringLiteral("_core");
 	QDir().mkpath(dir);
 
-	/* 一次性迁移：新目录两槽皆空、旧目录有槽 → 原样复制。
-	   核心能直接读「无头槽」（sitdbg_nvm.h:11，gen=0 按 seq 择优），
-	   所以升级后不必重新下发配置；复制后两边互不影响。 */
+	/* 一次性迁移：仅在首次建立 <nvmDir>_core 且未写 core_migrated.flag 时执行。
+	   核心能直接读「无头槽」（sitdbg_nvm.h:11，gen=0 按 seq 择优），升级后不必重下；
+	   带独立标记文件后，用户执行「清 NVM」再上电不会把旧目录配置重新复活（TS19g-1 P0-4）。 */
+	const QString flagPath = QDir(dir).filePath(QStringLiteral("core_migrated.flag"));
 	const QString coreA = QDir(dir).filePath(QStringLiteral("nvm_a.bin"));
 	const QString coreB = QDir(dir).filePath(QStringLiteral("nvm_b.bin"));
-	if (!QFile::exists(coreA) && !QFile::exists(coreB))
+	if (!QFile::exists(flagPath))
 	{
-		const QString oldA = QDir(m_def.nvmDir).filePath(QStringLiteral("nvm_a.bin"));
-		const QString oldB = QDir(m_def.nvmDir).filePath(QStringLiteral("nvm_b.bin"));
-		bool copied = false;
-		if (QFile::exists(oldA))
+		if (!QFile::exists(coreA) && !QFile::exists(coreB))
 		{
-			copied = QFile::copy(oldA, coreA) || copied;
+			const QString oldA = QDir(m_def.nvmDir).filePath(QStringLiteral("nvm_a.bin"));
+			const QString oldB = QDir(m_def.nvmDir).filePath(QStringLiteral("nvm_b.bin"));
+			bool copied = false;
+			if (QFile::exists(oldA))
+			{
+				copied = QFile::copy(oldA, coreA) || copied;
+			}
+			if (QFile::exists(oldB))
+			{
+				copied = QFile::copy(oldB, coreB) || copied;
+			}
+			if (copied)
+			{
+				logText(QString::fromLocal8Bit("核心 NVM：已从旧目录一次性复制 %1 → %2")
+						.arg(QDir::toNativeSeparators(m_def.nvmDir))
+						.arg(QDir::toNativeSeparators(dir)));
+			}
 		}
-		if (QFile::exists(oldB))
+		QFile mf(flagPath);
+		if (mf.open(QIODevice::WriteOnly | QIODevice::Truncate))
 		{
-			copied = QFile::copy(oldB, coreB) || copied;
-		}
-		if (copied)
-		{
-			logText(QString::fromLocal8Bit("核心 NVM：已从旧目录一次性复制 %1 → %2")
-					.arg(QDir::toNativeSeparators(m_def.nvmDir))
-					.arg(QDir::toNativeSeparators(dir)));
+			mf.write("migrated=1\n");
+			mf.close();
 		}
 	}
 
@@ -572,6 +671,10 @@ void TsInstance::corePowerOn()
 	memset(&ic, 0, sizeof(ic));
 	ic.plat_user = this;
 	ic.cpu_id = m_def.cpuId;
+	ic.allow_cfg_in_run = m_allowCfgInRun.load() ? 1u : 0u;
+	m_loggedFirstHit = false;
+	m_loggedFirstWrite = false;
+	m_loggedFirstWave = false;
 	/* 真机只有 5 个断点通道；故障面板允许 0..16（演练），核心只认真实通道数。
 	   >5 时按 5 报，避免状态帧出现 "4/8" 这种上机不存在的口径。 */
 	{
@@ -601,6 +704,8 @@ void TsInstance::corePowerOn()
 		m_coreThreaded = false;		/* 槽表满：退回旧链路，不留半套线程配置 */
 		return;
 	}
+	/* 同步硬件通道上限到平台槽，避免首次上电/重绑后与 ic.bp_limit 脱节 */
+	(void)plat_pc_set_dbgreg_count_ex(this, ic.bp_limit);
 
 	coreDiag(QString::fromLocal8Bit("boot: engine=core cpu=%1 bp=%2 nvmOpen=%3")
 			 .arg((int)ic.cpu_id)
@@ -620,14 +725,36 @@ void TsInstance::corePowerOn()
 	m_coreCfgSamples = m_core->cfg.sample_cnt;
 	m_coreCfgSampleRej = m_core->cfg.sample_rejected;
 	m_coreCfgGroups = m_core->disp.group_cnt;
+	const uint32_t bootSlots = (uint32_t)m_core->disp.max_end;
+	const uint32_t bootSeq = m_core->diag.boot_seq;
+	const uint8_t bootPick = m_core->diag.nvm_pick;
+	const uint32_t bootWrites = (uint32_t)m_core->cfg.write_cnt;
+	const uint32_t bootWaves = (uint32_t)m_core->cfg.wave_cnt;
 	coreDiag(QString::fromLocal8Bit(
 				 "boot: cfg seq=%1 smp=%2 rej=%3 grp=%4 writes=%5 waves=%6")
 			 .arg(m_coreCfgSeq)
 			 .arg((int)m_coreCfgSamples)
 			 .arg((int)m_coreCfgSampleRej)
 			 .arg((int)m_coreCfgGroups)
-			 .arg((int)m_core->cfg.write_cnt)
-			 .arg((int)m_core->cfg.wave_cnt));
+			 .arg((int)bootWrites)
+			 .arg((int)bootWaves));
+
+	/* TS19g-2（P1-3）：上电静态画像在起独立线程前一次性写入快照，供 UI 卡片与提示展示 */
+	{
+		QMutexLocker lock(&m_mutex);
+		m_snap.bootSeq = bootSeq;
+		m_snap.activeSeq = m_coreCfgSeq;
+		m_snap.cfgSlot = (bootPick == 1u) ? 'a' : ((bootPick == 2u) ? 'b' : 0);
+		m_snap.rtGroups = (uint8_t)(m_coreCfgGroups > 255u ? 255u : m_coreCfgGroups);
+		m_snap.rtSlots = bootSlots;
+		m_snap.sampleEntries = (uint32_t)m_coreCfgSamples;
+		m_snap.sampleRejected = (uint32_t)m_coreCfgSampleRej;
+		m_snap.writeEntries = bootWrites;
+		m_snap.waveEntries = bootWaves;
+		m_snap.txDataFrames = 0u;
+		m_snap.txIncompleteFrames = 0u;
+		m_snap.txPktSeq = 0u;
+	}
 
 	/* 0 条采集 = 没有组表 = 不发任何数据帧，上位机看到的是"在线但没数"。
 	   这属于"不静默丢数据"里的静默，必须在启动时就喊出来，而不是等现场猜。 */
@@ -640,6 +767,14 @@ void TsInstance::corePowerOn()
 	}
 
 	memset(&sn, 0, sizeof(sn));
+	if (rc == SITDBG_OK && m_core->cfg.loaded != 0u)
+	{
+		syncDynamicVarsFromCore(true);
+	}
+	else
+	{
+		syncDynamicVarsFromCore(false);
+	}
 	if (sitdbg_get_snapshot(m_core, &sn) == SITDBG_OK)
 	{
 		corePublish();
@@ -658,8 +793,16 @@ void TsInstance::corePowerOn()
 
 	if (rc == SITDBG_E_NOCFG)
 	{
-		logText(QString::fromLocal8Bit(
-					"核心：无有效配置 → SAFE_MODE（不登记断点、不注入、只发 0x14）"));
+		if (!m_diGse.load())
+		{
+			logText(QString::fromLocal8Bit(
+						"[上电] GSE=低（硬件总门旁路）→ 正常飞控态 SAFE_MODE（跳过 NVM 与断点登记，不注入）"));
+		}
+		else
+		{
+			logText(QString::fromLocal8Bit(
+						"核心：无有效配置 → SAFE_MODE（不登记断点、不注入、只发 0x14）"));
+		}
 		return;
 	}
 	if (rc != SITDBG_OK)
@@ -667,16 +810,36 @@ void TsInstance::corePowerOn()
 		logText(QString::fromLocal8Bit("核心：early_init 失败（%1）→ SAFE_MODE").arg(rc));
 		return;
 	}
+	if (m_core->cfg.loaded == 0u)
+	{
+		logText(QString::fromLocal8Bit(
+					"[上电] 主动空配置（seq=%1）→ 已恢复正常态 SAFE_MODE（0 断点、0 回传，随时可下发新配置）")
+				.arg(m_coreCfgSeq));
+		return;
+	}
 
-	logText(QString::fromLocal8Bit(
-				"核心：配置已加载，登记 %1 点、槽位 %2、组 %3；entry=PP%4 exit=PP%5；GO=%6")
-			.arg((int)sn.registered_mask)
-			.arg((int)sn.unreg_mask)
-			.arg((int)sn.state)
-			.arg((int)sn.entry_pp)
-			.arg((int)sn.exit_pp)
-			.arg(sn.go_released ? QString::fromLocal8Bit("已放行")
-								: QString::fromLocal8Bit("等待放行")));
+	/* TS19g-2（P1-2）：修正启动日志字段 —— 输出真实已登记点数、槽位数、组数 */
+	{
+		uint16_t m = sn.registered_mask;
+		uint8_t regPts = 0u;
+		while (m != 0u)
+		{
+			regPts = (uint8_t)(regPts + (uint8_t)(m & 1u));
+			m = (uint16_t)(m >> 1);
+		}
+		logText(QString::fromLocal8Bit(
+					"[上电] boot=%1，seq=%2，断点 %3/%4（mask=0x%5），采集 %6 / 写回 %7 / 波形 %8；GO=%9")
+				.arg(bootSeq)
+				.arg(m_coreCfgSeq)
+				.arg((int)regPts)
+				.arg((int)m_core->diag.bp_limit_eff)
+				.arg((uint32_t)sn.registered_mask, 4, 16, QLatin1Char('0'))
+				.arg((int)m_coreCfgSamples)
+				.arg((int)bootWrites)
+				.arg((int)bootWaves)
+				.arg(sn.go_released ? QString::fromLocal8Bit("已放行")
+									: QString::fromLocal8Bit("等待放行")));
+	}
 }
 
 void TsInstance::coreCycle()
@@ -709,6 +872,7 @@ void TsInstance::coreCycle()
 		QMutexLocker lock(&m_mutex);
 		m_snap.cycleCounter = cycle + 1u;
 		m_snap.cyclesRun = m_snap.cycleCounter;
+		m_snap.faultMissSuppressed = m_faultMissCount;
 		if (dt > 0u)
 		{
 			m_snap.cycleLastUs = dt;
@@ -742,45 +906,114 @@ void TsInstance::corePublish()
 		return;
 	}
 
-	QMutexLocker lock(&m_mutex);
-	for (i = 0; i < 5; ++i)
+	const uint32_t hookViol = plat_pc_hook_violations_ex(this);
+	bool logHit = false;
+	bool logWrite = false;
+	bool logWave = false;
+
 	{
-		m_snap.hitCount[i] = sn.hook_calls[i];
-		m_hitCounts[i] = sn.hook_calls[i];
-	}
-	mask = sn.registered_mask;
-	while (mask != 0u)
-	{
-		bp = (uint8_t)(bp + (uint8_t)(mask & 1u));
-		mask = (uint16_t)(mask >> 1);
-	}
-	m_snap.bpUsed = bp;
-	{
-		int bpEff = m_bpLimit;
-		if (bpEff > 5)
+		QMutexLocker lock(&m_mutex);
+		for (i = 0; i < 5; ++i)
 		{
-			bpEff = 5;
+			m_snap.hitCount[i] = sn.hook_calls[i];
+			m_hitCounts[i] = sn.hook_calls[i];
 		}
-		m_snap.bpLimit = (uint8_t)bpEff;
+		mask = sn.registered_mask;
+		while (mask != 0u)
+		{
+			bp = (uint8_t)(bp + (uint8_t)(mask & 1u));
+			mask = (uint16_t)(mask >> 1);
+		}
+		m_snap.bpUsed = bp;
+		m_snap.bpLimit = m_core->diag.bp_limit_eff;
+		m_snap.rtLoaded = (sn.config_loaded != 0u);
+		m_snap.goActive = (sn.go_released != 0u);
+		m_snap.registeredMask = sn.registered_mask;
+		m_snap.unregMask = sn.unreg_mask;
+		{
+			uint16_t missBits = 0u;
+			for (i = 0; i < 5; ++i)
+			{
+				if (m_core->task.miss_cnt[i] > 0u)
+				{
+					missBits = (uint16_t)(missBits | (uint16_t)(1u << i));
+				}
+			}
+			m_snap.missMask = missBits;
+		}
+		m_snap.addrMismatch = sn.addr_mismatch;
+		m_snap.sampleRuns = sn.act_sample;
+		m_snap.sampleUnmapped = m_core->diag.sample_unmapped;
+		m_snap.writeWrites = sn.act_write;
+		m_snap.writeUnmapped = m_core->diag.write_unmapped;
+		m_snap.waveApplied = sn.act_inject;
+		m_snap.waveUnmapped = m_core->diag.wave_unmapped;
+		m_snap.txIncompleteFrames = m_core->diag.incomplete;
+		m_snap.txPktSeq = m_core->task.pkt_seq;
+		m_snap.statusPeriodic = (m_core->task.status_mode != 0u);
+		m_snap.corePreErr = sn.pre_err;
+		m_snap.coreHookErr = sn.hook_err;
+		m_snap.coreHookViol = hookViol;
+		m_snap.coreState = sn.state;
+		m_snap.allowCfgInRun = m_allowCfgInRun.load();
+		if (m_core->diag.tx_drop > m_snap.txDrop)
+		{
+			m_snap.txDrop = m_core->diag.tx_drop;
+		}
+		if (m_core->task.ack_cache.valid != 0u)
+		{
+			m_snap.pendingSeq = m_core->task.ack_cache.seq;
+			m_snap.cfgLastResult = m_core->task.ack_cache.result;
+		}
+		/* state/flags 由 rtLoaded/unregMask/goActive 派生（refreshStateLocked）；
+		   TS19g-2（P1-3）：核心锁存 FAULT 时必须优先透出，避免被覆盖为 READY/RUN。 */
+		refreshStateLocked();
+		if (sn.state == (uint8_t)SITDBG_ST_FAULT)
+		{
+			m_snap.state = (uint8_t)SIT_DBG_STATE_FAULT;
+		}
+
+		if (!m_loggedFirstHit
+			&& (sn.hook_calls[0] | sn.hook_calls[1] | sn.hook_calls[2]
+				| sn.hook_calls[3] | sn.hook_calls[4]) != 0u)
+		{
+			m_loggedFirstHit = true;
+			logHit = true;
+		}
+		if (!m_loggedFirstWrite && sn.act_write > 0u)
+		{
+			m_loggedFirstWrite = true;
+			logWrite = true;
+		}
+		if (!m_loggedFirstWave && sn.act_inject > 0u)
+		{
+			m_loggedFirstWave = true;
+			logWave = true;
+		}
 	}
-	m_snap.rtLoaded = (sn.config_loaded != 0u);
-	m_snap.goActive = (sn.go_released != 0u);
-	m_snap.unregMask = sn.unreg_mask;
-	m_snap.missMask = 0u;			/* 漏命中在核心里，状态帧自带 */
-	m_snap.sampleRuns = sn.act_sample;
-	m_snap.writeWrites = sn.act_write;
-	m_snap.waveApplied = sn.act_inject;
-	/* state/flags 一律由 rtLoaded/unregMask/goActive 派生（refreshStateLocked），
-	   不写 sn.state：宿主枚举没有 WAIT_GO，硬映射会出现矛盾帧。 */
-	refreshStateLocked();
+
+	if (logHit)
+	{
+		logText(QString::fromLocal8Bit("[断点] 首次命中已触发（PP0~PP4=%1/%2/%3/%4/%5）")
+				.arg(sn.hook_calls[0]).arg(sn.hook_calls[1]).arg(sn.hook_calls[2])
+				.arg(sn.hook_calls[3]).arg(sn.hook_calls[4]));
+	}
+	if (logWrite)
+	{
+		logText(QString::fromLocal8Bit("[写回] 常值写回已首次生效（累计写 %1 次）")
+				.arg(sn.act_write));
+	}
+	if (logWave)
+	{
+		logText(QString::fromLocal8Bit("[波形] 波形注入已首次生效（累计注入 %1 次）")
+				.arg(sn.act_inject));
+	}
 }
 
-void TsInstance::coreDiag(const QString &line)
+void TsInstance::coreDiag(const QString &line, bool toUi)
 {
-	/* 现场诊断：同时进 UI 面板与 <nvmDir>_core/core_diag.log。
-	   仿真里这条路径只在出现 0x12 / 错误 / 每秒摘要时走，不影响周期。 */
-	QFile f(QDir(m_def.nvmDir + QStringLiteral("_core"))
-			.filePath(QStringLiteral("core_diag.log")));
+	/* 现场诊断：始终落盘 <nvmDir>_core/core_diag.log；仅当 toUi 为真时打进 UI 日志框。 */
+	QFile f(coreDiagLogPath());
 	if (f.open(QIODevice::WriteOnly | QIODevice::Append | QIODevice::Text))
 	{
 		if (f.size() > (qint64)(1024 * 1024))
@@ -799,7 +1032,41 @@ void TsInstance::coreDiag(const QString &line)
 		f.write(b);
 		f.close();
 	}
-	logText(line);
+	if (toUi)
+	{
+		logText(line);
+	}
+}
+
+void TsInstance::handleCoreCfgAckEvent(uint32_t result, uint32_t frag, uint32_t seq)
+{
+	{
+		QMutexLocker lock(&m_mutex);
+		m_snap.cfgLastResult = (uint8_t)result;
+		if (result == 0u && frag == (uint32_t)SIT_CFG_ACK_FRAG_COMMIT)
+		{
+			m_snap.pendingSeq = seq;
+			++m_snap.cfgCommits;
+		}
+	}
+
+	if (result == 0u && frag == (uint32_t)SIT_CFG_ACK_FRAG_COMMIT)
+	{
+		logText(QString::fromLocal8Bit(
+					"[配置] 收到上位机下发成功：seq=%1（已落盘，点「重新上电」生效）")
+				.arg(seq));
+	}
+	else if (result == (uint32_t)SIT_CFG_ACK_BUSY)
+	{
+		logText(QString::fromLocal8Bit(
+					"[配置] 拒绝上位机下发（BUSY）：核心运行中，请先点「停机」或勾选「允许运行中下发」"));
+	}
+	else if (result != 0u)
+	{
+		logText(QString::fromLocal8Bit(
+					"[配置] 上位机下发失败：result=%1（1=CRC 2=版本 3=NVM写 4=超长），seq=%2")
+				.arg((int)result).arg(seq));
+	}
 }
 
 void TsInstance::coreLogSummary()
@@ -815,41 +1082,52 @@ void TsInstance::coreLogSummary()
 	{
 		return;
 	}
-	logThrottled(QString::fromLocal8Bit(
-					 "核心计数：cyc=%1 pre=%2 post=%3 hook=%4/%5/%6/%7/%8 "
-					 "act(w/i/s)=%9/%10/%11 blocked=%12 skipped=%13 pre_err=%14 hook_err=%15")
-				 .arg(sn.cycle)
-				 .arg(sn.pre_calls)
-				 .arg(sn.post_calls)
-				 .arg(sn.hook_calls[0]).arg(sn.hook_calls[1]).arg(sn.hook_calls[2])
-				 .arg(sn.hook_calls[3]).arg(sn.hook_calls[4])
-				 .arg(sn.act_write).arg(sn.act_inject).arg(sn.act_sample)
-				 .arg(sn.blocked)
-				 .arg(sn.skipped)
-				 .arg((int)sn.pre_err)
-				 .arg((int)sn.hook_err),
-				 m_coreLogCount, 1, 1000);
+	const uint32_t hookViol = plat_pc_hook_violations_ex(this);
+	const bool showUi = m_uiShowHeartbeat.load();
+	if (showUi)
+	{
+		logThrottled(QString::fromLocal8Bit(
+						 "核心计数：cyc=%1 pre=%2 post=%3 hook=%4/%5/%6/%7/%8 "
+						 "act(w/i/s)=%9/%10/%11 blocked=%12 skipped=%13 pre_err=%14 hook_err=%15 hook_viol=%16")
+					 .arg(sn.cycle)
+					 .arg(sn.pre_calls)
+					 .arg(sn.post_calls)
+					 .arg(sn.hook_calls[0]).arg(sn.hook_calls[1]).arg(sn.hook_calls[2])
+					 .arg(sn.hook_calls[3]).arg(sn.hook_calls[4])
+					 .arg(sn.act_write).arg(sn.act_inject).arg(sn.act_sample)
+					 .arg(sn.blocked)
+					 .arg(sn.skipped)
+					 .arg((int)sn.pre_err)
+					 .arg((int)sn.hook_err)
+					 .arg(hookViol),
+					 m_coreLogCount, 1, 1000);
+	}
 
-	/* 5 s 一行落盘摘要：把宿主侧「跑没跑」也带上，否则分不清
-	   「核心没走周期」与「核心走了但没命中」。 */
 	/* 每 5 秒一行：必须按时间闸，不能按调用次数 —— coreLogSummary 每 1 ms
 	   被调一次，按次数会变成 200 次/秒写盘，直接把界面拖死（现场已复现）。 */
 	if (!m_coreDiagTimer.isValid() || m_coreDiagTimer.elapsed() >= 5000)
 	{
+		bool runEn = false;
+		uint32_t hostCyc = 0u;
+		{
+			QMutexLocker lock(&m_mutex);
+			runEn = m_snap.runEnabled;
+			hostCyc = m_snap.cycleCounter;
+		}
 		m_coreDiagTimer.restart();
 		coreDiag(QString::fromLocal8Bit(
 					 "summary cyc=%1 pre=%2 post=%3 hook=%4/%5/%6/%7/%8 "
 					 "act=%9/%10/%11 blocked=%12 run=%13 paused=%14 hostcyc=%15 "
-					 "q=%16/%17 drop=%18/%19 pre_err=%20 smp=%21 rej=%22 grp=%23")
+					 "q=%16/%17 drop=%18/%19 pre_err=%20 smp=%21 rej=%22 grp=%23 hviol=%24")
 				 .arg(sn.cycle)
 				 .arg(sn.pre_calls).arg(sn.post_calls)
 				 .arg(sn.hook_calls[0]).arg(sn.hook_calls[1]).arg(sn.hook_calls[2])
 				 .arg(sn.hook_calls[3]).arg(sn.hook_calls[4])
 				 .arg(sn.act_write).arg(sn.act_inject).arg(sn.act_sample)
 				 .arg(sn.blocked)
-				 .arg(m_snap.runEnabled ? 1 : 0)
+				 .arg(runEn ? 1 : 0)
 				 .arg(m_paused.load() ? 1 : 0)
-				 .arg(m_snap.cycleCounter)
+				 .arg(hostCyc)
 				 .arg((uint32_t)(m_coreRxTail.load(std::memory_order_acquire)
 								 - m_coreRxHead.load(std::memory_order_relaxed)))
 				 .arg((uint32_t)(m_coreTxTail.load(std::memory_order_acquire)
@@ -859,7 +1137,8 @@ void TsInstance::coreLogSummary()
 				 .arg((uint32_t)sn.pre_err)
 				 .arg((int)m_coreCfgSamples)
 				 .arg((int)m_coreCfgSampleRej)
-				 .arg((int)m_coreCfgGroups));
+				 .arg((int)m_coreCfgGroups)
+				 .arg(hookViol), showUi);
 	}
 }
 
@@ -868,49 +1147,44 @@ void TsInstance::coreLogSummary()
 int TsInstance::coreMemRead(void *u, uint32_t addr, uint8_t width, uint32_t *out)
 {
 	TsInstance *self = reinterpret_cast<TsInstance *>(u);
+	uint8_t buf[4];
+	uint32_t v = 0u;
+	uint8_t i;
 
-	if (self == NULL || out == NULL)
+	if (self == NULL || out == NULL || width == 0u || width > 4u)
 	{
 		return -1;
 	}
-	switch (width)
+	/* TS19g-1（P0-2）：走非分配只读接口，避免钩子/调试线程并发改 m_pages 或写统计 */
+	if (!self->m_mem.readMapped(addr, buf, (size_t)width))
 	{
-	case 1u:
-		*out = (uint32_t)self->m_mem.readU8(addr);
-		return 0;
-	case 2u:
-		*out = (uint32_t)self->m_mem.readU16(addr);
-		return 0;
-	case 4u:
-		*out = self->m_mem.readU32(addr);
-		return 0;
-	default:
-		return -1;			/* 核心只会用 1/2/4（更宽的走 ex_read_multi 分块） */
+		return -1;
 	}
+	for (i = 0u; i < width; ++i)
+	{
+		v = (v << 8) | (uint32_t)buf[i];
+	}
+	*out = v;
+	return 0;
 }
 
 int TsInstance::coreMemWrite(void *u, uint32_t addr, uint8_t width, uint32_t val)
 {
 	TsInstance *self = reinterpret_cast<TsInstance *>(u);
+	uint8_t buf[4];
+	uint8_t i;
 
-	if (self == NULL)
+	if (self == NULL || width == 0u || width > 4u)
 	{
 		return -1;
 	}
-	switch (width)
+	for (i = 0u; i < width; ++i)
 	{
-	case 1u:
-		self->m_mem.writeU8(addr, (uint8_t)val);
-		return 0;
-	case 2u:
-		self->m_mem.writeU16(addr, (uint16_t)val);
-		return 0;
-	case 4u:
-		self->m_mem.writeU32(addr, val);
-		return 0;
-	default:
-		return -1;
+		buf[width - 1u - i] = (uint8_t)(val & 0xFFu);
+		val >>= 8;
 	}
+	/* TS19g-1（P0-2）：只写已预映射页，严禁在钩子上下文触发 pageForWrite 分配 */
+	return self->m_mem.writeMapped(addr, buf, (size_t)width) ? 0 : -1;
 }
 
 int TsInstance::corePremap(void *u, uint32_t addr, uint32_t width)
@@ -1051,7 +1325,32 @@ int TsInstance::coreUdpSend(void *u, const uint8_t *buf, uint32_t len)
 	{
 		return self->coreTxPush(buf, len) ? 0 : -1;
 	}
-	return self->sendBytes(buf, (size_t)len) ? 0 : -1;
+	bool isTxFrame = false;
+	if (len >= 2u)
+	{
+		const uint16_t head = (uint16_t)(((uint16_t)buf[0] << 8) | (uint16_t)buf[1]);
+		if (head == (uint16_t)SIT_HEAD_TX_FRAME)
+		{
+			isTxFrame = true;
+			self->logPacket(true, head, buf, (size_t)len, true);
+		}
+		else if (head == (uint16_t)SIT_HEAD_CMD_ACK && len >= (uint32_t)SIT_CMD_FRAME_FIXED)
+		{
+			const uint16_t cmd = (uint16_t)buf[SIT_OFF_CMD];
+			self->logPacket(true, cmd, buf, (size_t)len,
+							cmd == (uint16_t)SIT_CMD_DEBUG_STATUS);
+		}
+	}
+	if (!self->sendBytes(buf, (size_t)len))
+	{
+		return -1;
+	}
+	if (isTxFrame)
+	{
+		QMutexLocker lock(&self->m_mutex);
+		self->m_snap.txDataFrames++;
+	}
+	return 0;
 }
 
 int TsInstance::coreUdpRecv(void *u, uint8_t *buf, uint32_t cap)
@@ -1116,6 +1415,17 @@ void TsInstance::corePreDelay(void *u)
 	{
 		/* 忙等：故意造「pre 迟到」，只在 --pre-delay-us 下进入 */
 	}
+}
+
+int TsInstance::coreDiGse(void *u)
+{
+	TsInstance *self = reinterpret_cast<TsInstance *>(u);
+
+	if (self == NULL)
+	{
+		return 1;
+	}
+	return self->m_diGse.load() ? 1 : 0;
 }
 
 /* ------------------------------------------------------------------
@@ -1212,15 +1522,17 @@ int TsInstance::coreRxPop(uint8_t *buf, uint32_t cap)
 	{
 		return 0;						/* 空：udp_pump 结束本圈 */
 	}
-	if (m_coreRxQLen[slot] > cap)
+	/* TS19g-1（P0-1）：必须在 head.store(release) 释放槽位前缓存长度 */
+	const uint32_t len = m_coreRxQLen[slot];
+	if (len > cap)
 	{
 		m_coreRxHead.store(head + 1u, std::memory_order_release);
 		m_coreRxDrop.fetch_add(1u);		/* 不静默卡住整条队 */
 		return -1;
 	}
-	memcpy(buf, m_coreRxQ[slot], (size_t)m_coreRxQLen[slot]);
+	memcpy(buf, m_coreRxQ[slot], (size_t)len);
 	m_coreRxHead.store(head + 1u, std::memory_order_release);
-	return (int)m_coreRxQLen[slot];
+	return (int)len;
 }
 
 bool TsInstance::coreTxPush(const uint8_t *frame, uint32_t len)
@@ -1258,15 +1570,17 @@ int TsInstance::coreTxPop(uint8_t *buf, uint32_t cap)
 	{
 		return 0;
 	}
-	if (m_coreTxQLen[slot] > cap)
+	/* TS19g-1（P0-1）：必须在 head.store(release) 释放槽位前缓存长度 */
+	const uint32_t len = m_coreTxQLen[slot];
+	if (len > cap)
 	{
 		m_coreTxHead.store(head + 1u, std::memory_order_release);
 		m_coreTxDrop.fetch_add(1u);
 		return -1;
 	}
-	memcpy(buf, m_coreTxQ[slot], (size_t)m_coreTxQLen[slot]);
+	memcpy(buf, m_coreTxQ[slot], (size_t)len);
 	m_coreTxHead.store(head + 1u, std::memory_order_release);
-	return (int)m_coreTxQLen[slot];
+	return (int)len;
 }
 
 void TsInstance::coreTxDrain()
@@ -1284,24 +1598,48 @@ void TsInstance::coreTxDrain()
 		{
 			break;
 		}
-		/* 0x13 回执就地解：独立线程下 m_core->txbuf 归调试线程，Qt 线程不能反读。
-		   这一行是现场区分 BUSY(5) 与整包回执(0xFFFF) 的唯一证据（3a §8.4 的口径）。 */
-		if (got >= (int)((uint32_t)SIT_OFF_PAYLOAD + (uint32_t)SIT_CFG_ACK_LEN)
-			&& frame[SIT_OFF_CMD] == (uint8_t)SIT_CMD_CFG_ACK)
+		/* TS19g-1（P0-6）：先验帧头再区分 TxFrame(0xFFFF) 与应答帧(0x44AA)，
+		   避免数据帧偏移 6 字节恰好等于 0x13 时被误判为 CfgAck；同时补齐报文日志。 */
+		const uint16_t head = (got >= 2)
+			? (uint16_t)(((uint16_t)frame[0] << 8) | (uint16_t)frame[1])
+			: 0u;
+		if (head == (uint16_t)SIT_HEAD_TX_FRAME)
 		{
-			const uint32_t result = (uint32_t)frame[SIT_OFF_PAYLOAD + 3];
-			const uint32_t frag = (((uint32_t)frame[SIT_OFF_PAYLOAD + 4] << 8)
-								   | (uint32_t)frame[SIT_OFF_PAYLOAD + 5]);
-			coreDiag(QString::fromLocal8Bit("[core] tx cmd=0x13 ackResult=%1 ackFrag=0x%2")
-					 .arg((int)result).arg(frag, 4, 16, QLatin1Char('0')));
-			if (result == (uint32_t)SIT_CFG_ACK_BUSY)
+			logPacket(true, head, frame, (size_t)got, true);
+		}
+		else if (head == (uint16_t)SIT_HEAD_CMD_ACK && got >= (int)SIT_CMD_FRAME_FIXED)
+		{
+			const uint16_t cmd = (uint16_t)frame[SIT_OFF_CMD];
+			logPacket(true, cmd, frame, (size_t)got,
+					  cmd == (uint16_t)SIT_CMD_DEBUG_STATUS);
+			/* 0x13 回执就地解：独立线程下 m_core->txbuf 归调试线程，Qt 线程不能反读。
+			   这一行是现场区分 BUSY(5) 与整包回执(0xFFFF) 的唯一证据（3a §8.4 的口径）。 */
+			if (cmd == (uint16_t)SIT_CMD_CFG_ACK
+				&& got >= (int)((uint32_t)SIT_OFF_PAYLOAD + (uint32_t)SIT_CFG_ACK_LEN))
 			{
-				coreDiag(QString::fromLocal8Bit(
-							 "配置下发被门禁拒绝（ACK=BUSY）：核心在 RUN/WAIT_GO，"
-							 "先点「停止」再下发（上位机的 0x02 按 Q-08 不动作）"));
+				const uint32_t result = (uint32_t)frame[SIT_OFF_PAYLOAD + 3];
+				const uint32_t frag = (((uint32_t)frame[SIT_OFF_PAYLOAD + 4] << 8)
+									   | (uint32_t)frame[SIT_OFF_PAYLOAD + 5]);
+				const uint32_t ackSeq = (((uint32_t)frame[SIT_OFF_PAYLOAD + 6] << 24)
+										 | ((uint32_t)frame[SIT_OFF_PAYLOAD + 7] << 16)
+										 | ((uint32_t)frame[SIT_OFF_PAYLOAD + 8] << 8)
+										 | (uint32_t)frame[SIT_OFF_PAYLOAD + 9]);
+				coreDiag(QString::fromLocal8Bit("[core] tx cmd=0x13 ackResult=%1 ackFrag=0x%2")
+						 .arg((int)result).arg(frag, 4, 16, QLatin1Char('0')));
+				if (result == (uint32_t)SIT_CFG_ACK_BUSY)
+				{
+					coreDiag(QString::fromLocal8Bit(
+								 "配置下发被门禁拒绝（ACK=BUSY）：核心在 RUN/WAIT_GO，"
+								 "先点「停止」再下发（上位机的 0x02 按 Q-08 不动作）"));
+				}
+				handleCoreCfgAckEvent(result, frag, ackSeq);
 			}
 		}
-		(void)sendBytes(frame, (size_t)got);
+		if (sendBytes(frame, (size_t)got) && head == (uint16_t)SIT_HEAD_TX_FRAME)
+		{
+			QMutexLocker lock(&m_mutex);
+			m_snap.txDataFrames++;
+		}
 	}
 }
 
@@ -1557,7 +1895,7 @@ void TsInstance::handleDatagram(const QByteArray &datagram)
 	{
 		const uint8_t *p = reinterpret_cast<const uint8_t *>(datagram.constData());
 		const uint16_t head = (uint16_t)(((uint16_t)p[0] << 8) | (uint16_t)p[1]);
-		if (head == (uint16_t)SIT_HEAD_TX_FRAME_UNRESOLVED)
+		if (head == (uint16_t)SIT_HEAD_TX_FRAME)
 		{
 			logPacket(false, head, p, (size_t)datagram.size(), true);
 			return;
@@ -1628,8 +1966,8 @@ void TsInstance::handleDatagram(const QByteArray &datagram)
 		m_lastRxAtMs = m_uptime.elapsed();
 	}
 
-	/* TS19b-3：核心命令优先。0x01~0x06/0x12/0x14 归核心；0x08/0x09/0x10/0x11
-	   仍然交回宿主（构型/固化/地址/空间查询，Q-43 透传）。 */
+	/* TS19b-3：核心命令优先。0x01~0x06/0x12/0x14 归核心；0x08/0x09/0x10/0x11/0x15
+	   仍然交回宿主（构型/固化/地址/空间查询/取消构型，Q-43 透传）。 */
 	if (m_coreMode && m_core != NULL)
 	{
 		const uint8_t *raw = reinterpret_cast<const uint8_t *>(datagram.constData());
@@ -1696,31 +2034,59 @@ void TsInstance::handleDatagram(const QByteArray &datagram)
 			}
 			(void)txAfter;
 			/* 0x12 的每一片、以及任何非 0 返回都落盘：现场只看这一行就能分清
-			   「没收到 / 收到被拒 / 收到已回」。 */
+			   「没收到 / 收到被拒 / 收到已回」。TS19g-1（P0-6）：仅当实际发出
+			   0x44AA/0x13 时才解 ackResult/ackFrag，避免非 0x12 报错反读旧 txbuf。 */
 			if ((uint8_t)frame.cmd == (uint8_t)SIT_CMD_CFG_DOWNLOAD || r != 0)
 			{
-				/* 0x13 应答的关键字段直接从 txbuf 反读：result=5 就是 BUSY
-				   （RUN 态下的门禁），fragIdx=FFFF 表示这是整包回执。 */
 				const uint8_t *tx = m_core->txbuf;
-				coreDiag(QString::fromLocal8Bit(
-							 "[core] rx cmd=0x%1 len=%2 cpu=%3 ret=%4 tx=%5 "
-							 "ackResult=%6 ackFrag=0x%7 "
-							 "rx_bad=%8 other=%9 unknown=%10 passthru=%11")
-						 .arg(hexByte(frame.cmd)).arg(rawLen).arg((int)frame.cpuId).arg(r)
-						 .arg(txAfter - txBefore)
-						 .arg((int)tx[SIT_OFF_PAYLOAD + 3])
-						 .arg((uint32_t)(((uint16_t)tx[SIT_OFF_PAYLOAD + 4] << 8)
-										 | tx[SIT_OFF_PAYLOAD + 5]), 4, 16, QLatin1Char('0'))
-						 .arg(m_core->diag.rx_bad)
-						 .arg(m_core->diag.rx_other_cpu)
-						 .arg(m_core->diag.rx_unknown)
-						 .arg(m_core->diag.rx_passthrough));
+				const uint32_t txDelta = txAfter - txBefore;
+				const uint16_t txHead = (uint16_t)(((uint16_t)tx[0] << 8) | (uint16_t)tx[1]);
+				const bool hasCfgAck = ((uint8_t)frame.cmd == (uint8_t)SIT_CMD_CFG_DOWNLOAD)
+					&& (txDelta > 0u)
+					&& (txHead == (uint16_t)SIT_HEAD_CMD_ACK)
+					&& (tx[SIT_OFF_CMD] == (uint8_t)SIT_CMD_CFG_ACK);
 
-				if (tx[SIT_OFF_PAYLOAD + 3] == (uint8_t)SIT_CFG_ACK_BUSY)
+				if (hasCfgAck)
+				{
+					const uint32_t ackResult = (uint32_t)tx[SIT_OFF_PAYLOAD + 3];
+					const uint32_t ackFrag = (((uint32_t)tx[SIT_OFF_PAYLOAD + 4] << 8)
+											  | (uint32_t)tx[SIT_OFF_PAYLOAD + 5]);
+					const uint32_t ackSeq = (((uint32_t)tx[SIT_OFF_PAYLOAD + 6] << 24)
+											 | ((uint32_t)tx[SIT_OFF_PAYLOAD + 7] << 16)
+											 | ((uint32_t)tx[SIT_OFF_PAYLOAD + 8] << 8)
+											 | (uint32_t)tx[SIT_OFF_PAYLOAD + 9]);
+					coreDiag(QString::fromLocal8Bit(
+								 "[core] rx cmd=0x%1 len=%2 cpu=%3 ret=%4 tx=%5 "
+								 "ackResult=%6 ackFrag=0x%7 "
+								 "rx_bad=%8 other=%9 unknown=%10 passthru=%11")
+							 .arg(hexByte(frame.cmd)).arg(rawLen).arg((int)frame.cpuId).arg(r)
+							 .arg(txDelta)
+							 .arg((int)ackResult)
+							 .arg(ackFrag, 4, 16, QLatin1Char('0'))
+							 .arg(m_core->diag.rx_bad)
+							 .arg(m_core->diag.rx_other_cpu)
+							 .arg(m_core->diag.rx_unknown)
+							 .arg(m_core->diag.rx_passthrough));
+
+					if (ackResult == (uint32_t)SIT_CFG_ACK_BUSY)
+					{
+						coreDiag(QString::fromLocal8Bit(
+									 "配置下发被门禁拒绝（ACK=BUSY）：核心在 RUN/WAIT_GO，"
+									 "先点「停止」再下发（上位机的 0x02 按 Q-08 不动作）"));
+					}
+					handleCoreCfgAckEvent(ackResult, ackFrag, ackSeq);
+				}
+				else
 				{
 					coreDiag(QString::fromLocal8Bit(
-								 "配置下发被门禁拒绝（ACK=BUSY）：核心在 RUN/WAIT_GO，"
-								 "先点「停止」再下发（上位机的 0x02 按 Q-08 不动作）"));
+								 "[core] rx cmd=0x%1 len=%2 cpu=%3 ret=%4 tx=%5 "
+								 "rx_bad=%6 other=%7 unknown=%8 passthru=%9")
+							 .arg(hexByte(frame.cmd)).arg(rawLen).arg((int)frame.cpuId).arg(r)
+							 .arg(txDelta)
+							 .arg(m_core->diag.rx_bad)
+							 .arg(m_core->diag.rx_other_cpu)
+							 .arg(m_core->diag.rx_unknown)
+							 .arg(m_core->diag.rx_passthrough));
 				}
 			}
 			return;
@@ -1798,6 +2164,10 @@ void TsInstance::handleFrame(const CmdFrame &frame)
 		handleStructure(frame);
 		break;		/* 0x08 回 "ELFStructure:...,OK/FAILED" 文本 */
 
+	case (uint8_t)SIT_CMD_CANCEL_STRUCTURE:
+		handleCancelStructure(frame);
+		break;		/* U53：0x15 取消构型，回 "ELFUnstructure:OK" */
+
 	case (uint8_t)SIT_CMD_SOLIDIFY:
 		handleSolidify(frame);
 		break;		/* 0x09 回 "success" / "fail:<原因>" */
@@ -1833,10 +2203,26 @@ void TsInstance::doGoInternal()
 {
 	if (m_coreMode && m_core != NULL)
 	{
+		/* TS19g-1（P0-3）：独立线程下先短停调试任务，再改 m_core，防与 poll 并发竞争 */
+		const bool restart = m_coreThreaded && (m_coreThread != NULL);
+		if (restart)
+		{
+			coreTaskStop();
+			if (m_coreThread != NULL)
+			{
+				return;
+			}
+		}
 		(void)sitdbg_cmd_go(m_core);
 		corePublish();
-		QMutexLocker lock(&m_mutex);
-		m_snap.runEnabled = true;
+		{
+			QMutexLocker lock(&m_mutex);
+			m_snap.runEnabled = true;
+		}
+		if (restart)
+		{
+			coreTaskStart();
+		}
 		return;
 	}
 
@@ -1854,10 +2240,26 @@ void TsInstance::doStopInternal()
 {
 	if (m_coreMode && m_core != NULL)
 	{
+		/* TS19g-1（P0-3）：独立线程下先短停调试任务，再撤 GO */
+		const bool restart = m_coreThreaded && (m_coreThread != NULL);
+		if (restart)
+		{
+			coreTaskStop();
+			if (m_coreThread != NULL)
+			{
+				return;
+			}
+		}
 		(void)sitdbg_cmd_soft_stop(m_core);
 		corePublish();
-		QMutexLocker lock(&m_mutex);
-		m_snap.runEnabled = false;
+		{
+			QMutexLocker lock(&m_mutex);
+			m_snap.runEnabled = false;
+		}
+		if (restart)
+		{
+			coreTaskStart();
+		}
 		return;
 	}
 
@@ -1873,14 +2275,33 @@ void TsInstance::doResetInternal()
 {
 	if (m_coreMode && m_core != NULL)
 	{
-		/* 仿真软复位：核心清拍号/位图并保留 GO（Q-08）；变量回初值。
+		/* 仿真软复位：先短停调试线程，先复位 RAM 变量回初值，再调 soft_reset
+		   （其内部 pre_segment(1) 才能捕获复位后的正确 shadow），最后恢复线程（TS19g-1 P0-3）。
 		   实机 DIF_RESET 是硬复位，走的是重新上电，不经过这里。 */
-		(void)sitdbg_cmd_soft_reset(m_core);
+		const bool restart = m_coreThreaded && (m_coreThread != NULL);
+		if (restart)
+		{
+			coreTaskStop();
+			if (m_coreThread != NULL)
+			{
+				return;
+			}
+		}
 		m_law.reset(m_mem);
+		m_loggedFirstHit = false;
+		m_loggedFirstWrite = false;
+		m_loggedFirstWave = false;
+		(void)sitdbg_cmd_soft_reset(m_core);
 		corePublish();
-		QMutexLocker lock(&m_mutex);
-		m_snap.cycleCounter = 0u;
-		m_snap.cyclesRun = 0u;
+		{
+			QMutexLocker lock(&m_mutex);
+			m_snap.cycleCounter = 0u;
+			m_snap.cyclesRun = 0u;
+		}
+		if (restart)
+		{
+			coreTaskStart();
+		}
 		return;
 	}
 
@@ -1910,6 +2331,7 @@ bool TsInstance::doFailResetInternal()
 /* 虚拟 DI：UI 线程调用 → 实例线程执行 */
 void TsInstance::applyDiscrete(bool gse, bool writeEnabled, uint8_t action)
 {
+	m_diGse.store(gse);
 	if (!m_thread->isRunning())
 	{
 		/* 线程没起：只更新快照，动作不排队（避免下次启动时突然复位/停机） */
@@ -1927,6 +2349,7 @@ void TsInstance::applyDiscrete(bool gse, bool writeEnabled, uint8_t action)
 
 void TsInstance::doApplyDiscrete(bool gse, bool writeEnabled, uint8_t action)
 {
+	m_diGse.store(gse);
 	{
 		QMutexLocker lock(&m_mutex);
 		m_snap.diGse = gse;
@@ -1951,7 +2374,7 @@ void TsInstance::doApplyDiscrete(bool gse, bool writeEnabled, uint8_t action)
 
 	case (uint8_t)DiActionStop:
 		doStopInternal();
-		logText(QString::fromLocal8Bit("DIF_ATT：停控制律、撤 GO（重启需 0x01）"));
+		logText(QString::fromLocal8Bit("DIF_ATT：停机、撤 GO、硬件摘除断点使能并恢复活动写回原值"));
 		break;
 
 	case (uint8_t)DiActionFailReset:
@@ -2015,6 +2438,254 @@ QVector<VarValueSnap> TsInstance::varValues() const
 	return out;
 }
 
+QVector<VarWatchRow> TsInstance::varWatchRows() const
+{
+	QMutexLocker lock(&m_mutex);
+	QVector<VarWatchRow> out;
+	const int n = qMin(m_varWatchCount, m_watchMeta.size());
+	out.reserve(n);
+	const qint64 now = m_uptime.elapsed();
+
+	for (int i = 0; i < n; ++i)
+	{
+		const WatchMeta &wm = m_watchMeta.at(i);
+		VarWatchRow r;
+		r.name = wm.name;
+		r.driver = wm.driver;
+		r.addr = wm.addr;
+		r.type = wm.type;
+		r.width = wm.width;
+		r.isDynamic = wm.isDynamic;
+		r.snap = m_varSnap[i];
+		if (r.snap.valid && m_varChangedAt[i] >= 0)
+		{
+			const qint64 age = now - m_varChangedAt[i];
+			r.snap.ageMs = (age <= 0) ? 0u
+				: ((age > 0xFFFFFFFELL) ? 0xFFFFFFFEu : (uint32_t)age);
+		}
+		else
+		{
+			r.snap.ageMs = 0xFFFFFFFFu;
+		}
+		out.push_back(r);
+	}
+	return out;
+}
+
+void TsInstance::setForceAllCyclic(bool on)
+{
+	m_forceAllCyclic.store(on);
+	if (!m_thread->isRunning())
+	{
+		QMutexLocker lock(&m_mutex);
+		m_snap.forceAllCyclic = on;
+		return;
+	}
+	QMetaObject::invokeMethod(this, [this, on]()
+	{
+		if (m_core != NULL)
+		{
+			const bool restart = m_coreThreaded && (m_coreThread != NULL);
+			if (restart)
+			{
+				coreTaskStop();
+			}
+			if (!on)
+			{
+				m_law.reset(m_mem);
+			}
+			syncDynamicVarsFromCore(true);
+			corePublish();
+			if (restart && m_coreThread == NULL)
+			{
+				coreTaskStart();
+			}
+		}
+		else
+		{
+			QMutexLocker lock(&m_mutex);
+			m_snap.forceAllCyclic = on;
+		}
+		logText(QString::fromLocal8Bit("[变量] 固有桩变量驱动切换为：%1")
+				.arg(on ? QString::fromLocal8Bit("三循环")
+						: QString::fromLocal8Bit("默认物理模型")));
+	}, Qt::QueuedConnection);
+}
+
+void TsInstance::syncDynamicVarsFromCore(bool alignShadow)
+{
+	const bool forceAll = m_forceAllCyclic.load();
+	std::vector<SimVar> dynVars;
+	std::vector<uint32_t> seenAddrs;
+	uint32_t dynIdx = 0u;
+
+	auto overlapsStatic = [this](uint32_t addr, uint8_t width) -> bool
+	{
+		const uint64_t a0 = (uint64_t)addr;
+		const uint64_t a1 = a0 + (uint64_t)(width > 0u ? width : 1u);
+		for (size_t i = 0; i < m_vars.size(); ++i)
+		{
+			const SimVar &sv = m_vars[i];
+			const uint64_t b0 = (uint64_t)sv.addr;
+			const uint64_t b1 = b0 + (uint64_t)(sv.width > 0u ? sv.width : 1u);
+			if (a0 < b1 && b0 < a1)
+			{
+				return true;
+			}
+		}
+		return false;
+	};
+
+	auto maybeAdd = [&](uint32_t addr, uint8_t type, uint8_t width)
+	{
+		if (addr == 0u || width == 0u
+			|| type == (uint8_t)SIT_TYPE_ARRAY
+			|| type == (uint8_t)SIT_TYPE_STRUCT)
+		{
+			return;
+		}
+		for (size_t k = 0; k < seenAddrs.size(); ++k)
+		{
+			if (seenAddrs[k] == addr)
+			{
+				return;
+			}
+		}
+		if (!forceAll && overlapsStatic(addr, width))
+		{
+			return;
+		}
+		seenAddrs.push_back(addr);
+		SimVar dv = ControlLaw::makeCyclicVar(addr, type, width, dynIdx);
+		QString dynName = QString::fromLatin1("ELF#%1").arg(dynIdx);
+		if (forceAll)
+		{
+			for (size_t s = 0; s < m_vars.size(); ++s)
+			{
+				if (m_vars[s].addr == addr)
+				{
+					dynName = QString::fromStdString(m_vars[s].name);
+					break;
+				}
+			}
+		}
+		dv.name = dynName.toStdString();
+		dynVars.push_back(dv);
+		++dynIdx;
+	};
+
+	if (m_core != NULL && m_core->cfg.loaded != 0u)
+	{
+		uint16_t i;
+		for (i = 0u; i < m_core->cfg.sample_cnt; ++i)
+		{
+			maybeAdd(m_core->cfg.samples[i].addr,
+					 m_core->cfg.samples[i].type,
+					 m_core->cfg.samples[i].width);
+		}
+		for (i = 0u; i < m_core->cfg.write_cnt; ++i)
+		{
+			maybeAdd(m_core->cfg.writes[i].addr,
+					 m_core->cfg.writes[i].type,
+					 m_core->cfg.writes[i].width);
+		}
+		for (i = 0u; i < m_core->cfg.wave_cnt; ++i)
+		{
+			maybeAdd(m_core->cfg.waves[i].target_addr,
+					 m_core->cfg.waves[i].target_type,
+					 m_core->cfg.waves[i].target_width);
+		}
+	}
+
+	const bool activeBypass = forceAll && !dynVars.empty();
+	if (dynVars.empty())
+	{
+		m_law.clearDynamicVars();
+	}
+	else
+	{
+		m_law.setDynamicVars(m_mem, dynVars, activeBypass);
+		if (alignShadow && m_core != NULL && m_core->cfg.loaded != 0u)
+		{
+			/* 写入初值（含「恒定为 1」）后重抓首拍 shadow，确保 start_cycle==1 的写回恢复回 1 */
+			(void)sitdbg_cmd_soft_reset(m_core);
+		}
+	}
+
+	{
+		QMutexLocker lock(&m_mutex);
+		m_watchMeta.clear();
+
+		for (size_t i = 0; i < m_vars.size() && m_watchMeta.size() < (int)kMaxWatchVars; ++i)
+		{
+			const SimVar &sv = m_vars[i];
+			WatchMeta wm;
+			wm.name = QString::fromStdString(sv.name);
+			wm.driver = QString::fromLocal8Bit("物理模型");
+			wm.addr = sv.addr;
+			wm.type = sv.type;
+			wm.width = sv.width;
+			wm.isDynamic = false;
+			if (activeBypass)
+			{
+				for (size_t d = 0; d < dynVars.size(); ++d)
+				{
+					if (dynVars[d].addr == sv.addr)
+					{
+						wm.driver = cyclicDriverName(dynVars[d].behavior);
+						wm.isDynamic = true;
+						break;
+					}
+				}
+			}
+			m_watchMeta.push_back(wm);
+		}
+
+		for (size_t d = 0; d < dynVars.size() && m_watchMeta.size() < (int)kMaxWatchVars; ++d)
+		{
+			const SimVar &dv = dynVars[d];
+			bool exists = false;
+			for (int k = 0; k < m_watchMeta.size(); ++k)
+			{
+				if (m_watchMeta.at(k).addr == dv.addr)
+				{
+					exists = true;
+					break;
+				}
+			}
+			if (exists)
+			{
+				continue;
+			}
+			WatchMeta wm;
+			wm.name = QString::fromStdString(dv.name);
+			wm.driver = cyclicDriverName(dv.behavior);
+			wm.addr = dv.addr;
+			wm.type = dv.type;
+			wm.width = dv.width;
+			wm.isDynamic = true;
+			m_watchMeta.push_back(wm);
+		}
+
+		m_varWatchCount = m_watchMeta.size();
+		for (int i = 0; i < (int)kMaxWatchVars; ++i)
+		{
+			m_varSnap[i] = VarValueSnap();
+			m_varChangedAt[i] = -1;
+		}
+		m_snap.dynVarCount = (uint32_t)dynVars.size();
+		m_snap.forceAllCyclic = forceAll;
+		++m_snap.varSchemaVersion;
+		updateVarSnap();
+	}
+
+	if (!dynVars.empty())
+	{
+		logText(QString::fromLocal8Bit("[变量] 已自动装配 %1 个动态 ELF 变量（自增 / 正弦 / 恒定为1 循环）")
+				.arg((int)dynVars.size()));
+	}
+}
+
 void TsInstance::setPacketLog(bool enabled, bool detail)
 {
 	m_packetLog.store(enabled);
@@ -2024,6 +2695,74 @@ void TsInstance::setPacketLog(bool enabled, bool detail)
 void TsInstance::setPaused(bool on)
 {
 	m_paused.store(on);
+}
+
+void TsInstance::stopCore()
+{
+	if (!m_thread->isRunning())
+	{
+		logText(QString::fromLocal8Bit("[控制] 实例未启动，无法停机"));
+		return;
+	}
+	QMetaObject::invokeMethod(this, [this]()
+	{
+		doStopInternal();
+		logText(QString::fromLocal8Bit("[控制] 手动停机：核心进入 STOP（UDP 保持在线，可下发配置）"));
+	}, Qt::QueuedConnection);
+}
+
+void TsInstance::resumeCore()
+{
+	if (!m_thread->isRunning())
+	{
+		logText(QString::fromLocal8Bit("[控制] 实例未启动，无法放行"));
+		return;
+	}
+	QMetaObject::invokeMethod(this, [this]()
+	{
+		doGoInternal();
+		logText(QString::fromLocal8Bit("[控制] 手动放行：核心恢复运行"));
+	}, Qt::QueuedConnection);
+}
+
+void TsInstance::setAllowCfgInRun(bool on)
+{
+	m_allowCfgInRun.store(on);
+	if (!m_thread->isRunning())
+	{
+		QMutexLocker lock(&m_mutex);
+		m_snap.allowCfgInRun = on;
+		return;
+	}
+	QMetaObject::invokeMethod(this, [this, on]()
+	{
+		if (m_core != NULL)
+		{
+			const bool restart = m_coreThreaded && (m_coreThread != NULL);
+			if (restart)
+			{
+				coreTaskStop();
+			}
+			m_core->init.allow_cfg_in_run = on ? 1u : 0u;
+			if (restart && m_coreThread == NULL)
+			{
+				coreTaskStart();
+			}
+		}
+		QMutexLocker lock(&m_mutex);
+		m_snap.allowCfgInRun = on;
+	}, Qt::QueuedConnection);
+}
+
+void TsInstance::setShowHeartbeatLog(bool on)
+{
+	m_uiShowHeartbeat.store(on);
+}
+
+QString TsInstance::coreDiagLogPath() const
+{
+	return QDir(m_def.nvmDir + QStringLiteral("_core"))
+		.filePath(QStringLiteral("core_diag.log"));
 }
 
 void TsInstance::handleStatusRequest(const CmdFrame &frame)
@@ -2186,6 +2925,22 @@ void TsInstance::handleStructure(const CmdFrame &frame)
 				.arg((int)r.unexpected.size())
 				.arg(QString::fromStdString(joinNames(r.unexpected))));
 	}
+}
+
+/* ------------------------------------------------------------------
+ * 0x15 取消构型（U53）：清除当前构型状态，回复 "ELFUnstructure:OK"
+ * ------------------------------------------------------------------ */
+
+void TsInstance::handleCancelStructure(const CmdFrame &frame)
+{
+	{
+		QMutexLocker lock(&m_mutex);
+		m_snap.configStatus = 0;	/* 0 = 未配置/未构型 */
+		m_snap.configElfCount = 0;
+	}
+
+	replyText(frame, "ELFUnstructure:OK");
+	logText(QString::fromLocal8Bit("0x15 取消构型成功：已复位构型状态（未配置）"));
 }
 
 /* ------------------------------------------------------------------
@@ -2530,6 +3285,11 @@ void TsInstance::onTick()
 		m_sched.reset();
 		if (m_coreMode)
 		{
+			/* TS19g-2（P1-4）：同线程暂停期间仍推进 udp_pump 与 0x14 周期上报 */
+			if (!m_coreThreaded && m_core != NULL)
+			{
+				(void)sitdbg_task_poll(m_core);
+			}
 			corePublish();
 			coreLogSummary();
 			return;			/* 核心模式下 0x14 由核心自己发，宿主不补 */
@@ -2547,6 +3307,11 @@ void TsInstance::onTick()
 		m_sched.reset();		/* 停机期间不攒拍，避免恢复时爆发 */
 		if (m_coreMode)
 		{
+			/* TS19g-2（P1-4）：同线程停机期间仍推进 udp_pump 与 0x14 周期上报 */
+			if (!m_coreThreaded && m_core != NULL)
+			{
+				(void)sitdbg_task_poll(m_core);
+			}
 			corePublish();
 			coreLogSummary();
 			return;
@@ -2725,6 +3490,39 @@ void TsInstance::pointHookThunk(void *ctx, uint8_t ppId, uint32_t cycle)
 	}
 	if (self->m_coreMode)
 	{
+		uint32_t pcAddr = 0u;
+		bool hasAddr = false;
+
+		if (self->m_core == NULL)
+		{
+			return;
+		}
+		/* TS19g-1（P0-5）：按硬件断点寄存器使能态门控 —— SAFE_MODE / bpLimit 不足 /
+		   漏命中降级 / FAULT 关通道后不进钩子（TS19 §六无配置不中断）。 */
+		for (size_t i = 0; i < self->m_localPoints.size(); ++i)
+		{
+			if (self->m_localPoints[i].id == ppId)
+			{
+				pcAddr = self->m_localPoints[i].addr;
+				hasAddr = true;
+				break;
+			}
+		}
+		if (!hasAddr || ppId >= (uint8_t)SIT_PP_MAX
+			|| self->m_core->disp.pp[ppId].registered == 0u
+			|| plat_pc_is_addr_enabled(self, pcAddr) == 0)
+		{
+			return;
+		}
+		/* TS16/TS19g-1：核心模式接入 missPp —— 抑制该点命中，可现场验证 8 拍漏命中降级 */
+		if (ppId < 32u && (self->m_faults.missPp.load() & (1u << ppId)) != 0u)
+		{
+			++self->m_faultMissCount;
+			self->logThrottled(QString::fromLocal8Bit("故障：核心模式抑制 PP%1 命中（missPp）")
+							   .arg((int)ppId),
+							   self->m_faultMissLogCount, 1, 500);
+			return;
+		}
 		/* 核心模式：拍号由核心的 cycle_counter 维护，宿主这个 cycle 只喂桩的
 		   env（counter/sine），不能拿去做触发或区间比较（§2.13.3 结论 B）。 */
 		(void)cycle;
@@ -3059,14 +3857,15 @@ void TsInstance::logPacket(bool tx, uint16_t cmd, const uint8_t *data, size_t le
 void TsInstance::updateVarSnap()
 {
 	const qint64 now = m_uptime.elapsed();
+	const int n = qMin(m_varWatchCount, m_watchMeta.size());
 
-	for (int i = 0; i < m_varWatchCount; ++i)
+	for (int i = 0; i < n; ++i)
 	{
-		const SimVar &v = m_vars[(size_t)i];
+		const WatchMeta &wm = m_watchMeta.at(i);
 		VarValueSnap &s = m_varSnap[i];
 
-		const uint32_t last = v.addr + ((v.width > 0) ? (uint32_t)v.width - 1u : 0u);
-		if (!m_mem.isMapped(v.addr) || !m_mem.isMapped(last))
+		const uint32_t last = wm.addr + ((wm.width > 0u) ? (uint32_t)wm.width - 1u : 0u);
+		if (!m_mem.isMapped(wm.addr) || !m_mem.isMapped(last))
 		{
 			s.valid = false;
 			continue;
@@ -3074,10 +3873,11 @@ void TsInstance::updateVarSnap()
 
 		uint8_t buf[8];
 		memset(buf, 0, sizeof(buf));
-		const size_t w = (v.width <= 8) ? (size_t)v.width : 8u;
-		if (w > 0)
+		const size_t w = (wm.width <= 8u) ? (size_t)wm.width : 8u;
+		if (w > 0 && !m_mem.readMapped(wm.addr, buf, w))
 		{
-			m_mem.readBytes(v.addr, buf, w);
+			s.valid = false;
+			continue;
 		}
 
 		if (!s.valid || memcmp(s.raw, buf, w) != 0)
@@ -3090,8 +3890,8 @@ void TsInstance::updateVarSnap()
 			m_varChangedAt[i] = now;
 		}
 		s.valid = true;
-		s.type = v.type;
-		s.width = v.width;
+		s.type = wm.type;
+		s.width = wm.width;
 	}
 }
 
@@ -3159,7 +3959,7 @@ void TsInstance::sendDataFrame()
 		return;		/* 无组表 / 组帧失败：不发；计数在 TxStream 里 */
 	}
 
-	logPacket(true, (uint16_t)SIT_HEAD_TX_FRAME_UNRESOLVED, buf, n, true);
+	logPacket(true, (uint16_t)SIT_HEAD_TX_FRAME, buf, n, true);
 
 	if (!sendBytes(buf, n))
 	{

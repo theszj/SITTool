@@ -70,7 +70,7 @@ struct SlotPlan
 struct SlotPlanOptions
 {
 	int groupSize = SIT_TX_SLOTS_PER_PKT;	// G，默认 14（= 56B 载荷 / 4）
-	int slotCapacity = 0;					// 采集区容量；0 = 不检查（待飞控方给出）
+	int slotCapacity = SIT_R2_CAP;			// H1：默认对齐目标机 R2 容量（512）；传 0 可显式不查
 };
 
 /* 纯函数：不修改 cfg，不改动任何全局状态；可重复调用、结果与调用次数无关。
@@ -110,6 +110,7 @@ struct CompileOptions
 	SlotPlanOptions slot;					// 槽位分配选项
 	uint32_t seq = 0;						// 配置序号
 	int maxBlobSize = SIT_CFG_MAX_LEN;		// 整块上限，超了拒绝下发
+	uint32_t maxWaveFreqHz = 50u;			// H-P2-2：透传给校验器的奈奎斯特频率上限（0 = 不限）
 };
 
 /* 编译：先校验（validateDebugConfig），再分配槽位，再序列化。

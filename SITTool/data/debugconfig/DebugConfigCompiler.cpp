@@ -203,8 +203,11 @@ bool compileDebugConfig(const DebugConfig &cfg, CompiledConfig &out,
 	out = CompiledConfig();
 	errors.clear();
 
-	/* 1) 语义校验：不合格的配置不进入序列化 */
-	errors = validateDebugConfig(cfg);
+	/* 1) 语义校验：不合格的配置不进入序列化；同步透传 slotCapacity 与 maxWaveFreqHz */
+	DcValidateOptions vopt;
+	vopt.slotCapacity = options.slot.slotCapacity;
+	vopt.maxWaveFreqHz = options.maxWaveFreqHz;
+	errors = validateDebugConfig(cfg, vopt);
 	if (!errors.empty())
 	{
 		return false;

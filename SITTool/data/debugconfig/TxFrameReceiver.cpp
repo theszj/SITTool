@@ -1,5 +1,6 @@
 ﻿#include "TxFrameReceiver.h"
 #include "../../../shared/proto/proto_def.h"
+#include "../../../shared/proto/crc16.h"
 #include <string.h>
 
 /* ---- 大端工具 ---- */
@@ -52,9 +53,13 @@ bool TxFrameReceiver::parseTxFrame(const uint8_t *data, size_t len, TxFrameView 
 	out.payload    = data + 6;
 	out.payloadLen = payloadLen;
 
-	/* 校验（mode 0：负载异或） */
+	/* 校验（mode 0：负载异或；mode 1：CRC16-CCITT） */
 #if SIT_TX_CHECKSUM_MODE == 0
 	const uint16_t calc = computeChecksum(out.payload, out.payloadLen);
+	if (calc != checksum)
+		return false;
+#elif SIT_TX_CHECKSUM_MODE == 1
+	const uint16_t calc = crc16_ccitt(out.payload, size_t(out.payloadLen));
 	if (calc != checksum)
 		return false;
 #endif
@@ -72,6 +77,7 @@ TxFrameReceiver::TxFrameReceiver()
 
 void TxFrameReceiver::reset()
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	m_configMismatchNotified = false;
 	for (int c = 0; c < kMaxCpu; c++)
 	{
@@ -80,6 +86,7 @@ void TxFrameReceiver::reset()
 		m_cpu[c].groups.clear();
 		m_cpu[c].expectSeqValid = false;
 		m_cpu[c].expectSeq = 0;
+		m_cpu[c].lastFrameConfigMatched = false;
 		m_cpu[c].lastRxMs = 0;
 		m_cpu[c].stat = TxRecvStats();
 	}
@@ -87,31 +94,40 @@ void TxFrameReceiver::reset()
 
 void TxFrameReceiver::setGroupTable(uint8_t cpuId, const std::vector<TxGroupRange> &groups)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return;
 	m_cpu[cpuId].groups = groups;
 }
 
 void TxFrameReceiver::clearGroupTable(uint8_t cpuId)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return;
 	m_cpu[cpuId].groups.clear();
 }
 
 void TxFrameReceiver::setSentConfigSeq(uint32_t seq)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	m_sentConfigSeq = seq;
 }
 
 void TxFrameReceiver::invalidateAllSlots(uint8_t cpuId)
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return;
 	memset(m_cpu[cpuId].slotValid, 0, sizeof(m_cpu[cpuId].slotValid));
 }
 
 /* ---- 核心入口 ---- */
 
-bool TxFrameReceiver::onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, uint64_t nowMs)
+bool TxFrameReceiver::onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, uint64_t nowMs,
+                                bool *acceptedForBus, TxFrameView *acceptedView)
 {
+	if (acceptedForBus != nullptr)
+		*acceptedForBus = false;
+
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu)
 		return false;
 
@@ -131,12 +147,14 @@ bool TxFrameReceiver::onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, 
 	const uint8_t expectedLsb = uint8_t(m_sentConfigSeq & 0x01);
 	if (seqLsb != expectedLsb)
 	{
+		cs.lastFrameConfigMatched = false;
 		cs.stat.configMismatch++;
 		if (!m_configMismatchNotified)
 			m_configMismatchNotified = true;
 		/* 不回填、不报错返回 true（帧本身合法，只是配置不匹配） */
 		return true;
 	}
+	cs.lastFrameConfigMatched = true;
 
 	/* 3. pktSeq 缺口检测（硬规则 3：只记录不推测） */
 	if (cs.expectSeqValid)
@@ -180,11 +198,19 @@ bool TxFrameReceiver::onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, 
 	}
 	cs.stat.filledSlots += n;
 
-	/* 6. 完整性标志 */
+	/* 6. 完整性 / 降级 / seqlock 丢弃标志（H-P1-3） */
 	if (f.flags & SIT_TXF_INCOMPLETE)
 		cs.stat.incomplete++;
+	if (f.flags & SIT_TXF_DEGRADED)
+		cs.stat.degraded++;
+	if (f.flags & SIT_TXF_SEQLOCK_DROP)
+		cs.stat.seqlockDrop++;
 
 	cs.lastRxMs = nowMs;
+	if (acceptedForBus != nullptr)
+		*acceptedForBus = true;
+	if (acceptedView != nullptr)
+		*acceptedView = f;
 	return true;
 }
 
@@ -192,37 +218,50 @@ bool TxFrameReceiver::onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, 
 
 uint32_t TxFrameReceiver::readSlot(uint8_t cpuId, uint16_t slot) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || slot >= kMaxSlot) return 0;
 	return m_cpu[cpuId].slotValue[slot];
 }
 
 bool TxFrameReceiver::isSlotValid(uint8_t cpuId, uint16_t slot) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu || slot >= kMaxSlot) return false;
 	return m_cpu[cpuId].slotValid[slot];
 }
 
 uint16_t TxFrameReceiver::lastPktSeq(uint8_t cpuId) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	// expectSeq 在 onTxFrame 里每帧都被推进成刚收到的 pktSeq，所以它就是"最后收到的包号"
 	if (cpuId >= kMaxCpu || !m_cpu[cpuId].expectSeqValid) return 0;
 	return m_cpu[cpuId].expectSeq;
+}
+
+bool TxFrameReceiver::lastFrameConfigMatched(uint8_t cpuId) const
+{
+	std::lock_guard<std::mutex> lock(m_mutex);
+	if (cpuId >= kMaxCpu) return false;
+	return m_cpu[cpuId].lastFrameConfigMatched;
 }
 
 /* ---- 统计 ---- */
 
 TxRecvStats TxFrameReceiver::stats(uint8_t cpuId) const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	if (cpuId >= kMaxCpu) return TxRecvStats();
 	return m_cpu[cpuId].stat;
 }
 
 bool TxFrameReceiver::configMismatchNotified() const
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	return m_configMismatchNotified;
 }
 
 void TxFrameReceiver::resetConfigMismatchNotified()
 {
+	std::lock_guard<std::mutex> lock(m_mutex);
 	m_configMismatchNotified = false;
 }

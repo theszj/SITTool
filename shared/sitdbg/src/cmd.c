@@ -16,6 +16,7 @@
 #include "sitdbg.h"
 #include "sitdbg_ctx.h"
 #include "sitdbg_proto.h"
+#include "sitdbg_wave.h"
 #include "platform.h"
 
 #include <string.h>
@@ -96,18 +97,53 @@ int sitdbg_cmd_go(sitdbg_ctx_t *ctx)
     if (ctx == NULL) {
         return SITDBG_E_PARAM;
     }
-/* 0x01 只为旧脚本保留：上位机不会下发它
- * （2.6.1）。在这里放行没有副作用，还能让旧流程继续可用。 */
-    ctx->r1.go_released = 1u;
+    if (ctx->cfg.loaded == 0u) {
+        return SITDBG_E_STATE;               /* SAFE_MODE 不允许放行 */
+    }
+/* 0x01 只为旧脚本保留：上位机不会下发它（2.6.1）。
+ * Q-48：未放行时先预装载 R3/R4，屏障后再开闸，避免首拍把 R3 初值 0 写进控制律。 */
+    if (SITDBG_RD(ctx->r1.go_released) == 0u) {
+        const uint32_t next_k = SITDBG_RD(ctx->r1.cycle_counter) + 1u;
+        uint8_t pp;
+
+        /* U3：若此前经过 soft_stop 硬件摘钩，恢复运行时重新使能已登记的断点通道 */
+        for (pp = 0u; pp < (uint8_t)SIT_PP_MAX; ++pp) {
+            const int8_t ch = ctx->disp.ch_of_pp[pp];
+            if (ctx->disp.pp[pp].registered != 0u && ch >= 0) {
+                (void)plat_dbgreg_enable(ctx->init.plat_user, (uint8_t)ch);
+            }
+        }
+        plat_isb();
+        pre_segment(ctx, next_k, 1);
+        plat_dmb();
+        SITDBG_WR(ctx->r1.go_released, 1u);
+    }
+    ctx->diag.state = (uint8_t)SITDBG_ST_RUN;
     return SITDBG_OK;
 }
 
 int sitdbg_cmd_soft_stop(sitdbg_ctx_t *ctx)
 {
+    uint16_t i;
+
     if (ctx == NULL) {
         return SITDBG_E_PARAM;
     }
-    ctx->r1.go_released = 0u;
+    SITDBG_WR(ctx->r1.go_released, 0u);
+    /* U3：急停/DIF_ATT 立即硬件摘钩并恢复活动写回槽原值，绝不等下一次上电 */
+    plat_hook_disable_all(ctx->init.plat_user);
+    plat_isb();
+    for (i = 0u; i < ctx->cfg.write_cnt; ++i) {
+        const sitdbg_write_t *w = &ctx->cfg.writes[i];
+        if (w->slot < (uint16_t)SIT_R3_CAP
+            && ctx->r3[w->slot].state == (uint8_t)WR_ACTIVE) {
+            if (plat_mem_write(ctx->init.plat_user, w->addr, w->width,
+                               ctx->r3[w->slot].shadow) != 0) {
+                ++ctx->diag.write_unmapped;
+            }
+            ctx->r3[w->slot].state = (uint8_t)WR_DONE;
+        }
+    }
     ctx->diag.state = (uint8_t)SITDBG_ST_STOP;
     return SITDBG_OK;
 }
@@ -117,14 +153,23 @@ int sitdbg_cmd_soft_reset(sitdbg_ctx_t *ctx)
     if (ctx == NULL) {
         return SITDBG_E_PARAM;
     }
-    /* 仿真软复位：RAM 不清零，因此保留 GO（Q-08） */
+    /* 仿真软复位（TS19e 选 A）：保留 GO（Q-08），清拍号/位图并复位 R3/R4，
+     * 若配置已加载则重跑 pre_segment(1) 刷新首拍 expected_mask 与写回/波形槽。 */
     ctx->r1.cycle_counter = 0u;
     ctx->r1.hit_bitmap = 0u;
     ctx->r1.cycle_done = 0u;
     ctx->task.self_cycle = 0u;
     ctx->task.expected_cycle = 1u;
-    ctx->diag.state = (ctx->r1.go_released != 0u)
-        ? (uint8_t)SITDBG_ST_RUN : (uint8_t)SITDBG_ST_WAIT_GO;
+    memset((void *)ctx->r3, 0, sizeof(ctx->r3));
+    wave_init_slots(ctx);
+    if (ctx->cfg.loaded != 0u) {
+        const int go = (SITDBG_RD(ctx->r1.go_released) != 0u) ? 1 : 0;
+        pre_segment(ctx, 1u, go);
+        ctx->diag.state = (go != 0)
+            ? (uint8_t)SITDBG_ST_RUN : (uint8_t)SITDBG_ST_WAIT_GO;
+    } else {
+        ctx->diag.state = (uint8_t)SITDBG_ST_SAFE_MODE;
+    }
     return SITDBG_OK;
 }
 
@@ -132,20 +177,18 @@ int sitdbg_cmd_soft_reset(sitdbg_ctx_t *ctx)
  * 分类器（只读，任意线程可调用）
  * ------------------------------------------------------------------ */
 
-static int cmd_is_core(uint16_t cmd)
+static int cmd_is_host(uint16_t cmd)
 {
     switch (cmd) {
-    case SIT_CMD_RUN:
-    case SIT_CMD_STOP:
-    case SIT_CMD_RESET:
-    case SIT_CMD_RESET_AND_STOP:
-    case SIT_CMD_READ_DATA:
-    case SIT_CMD_WRITE_DATA:
-    case SIT_CMD_CFG_DOWNLOAD:
-    case SIT_CMD_DEBUG_STATUS:
+    case SIT_CMD_TIME_ELAPSED:
+    case SIT_CMD_STRUCTURE:
+    case SIT_CMD_SOLIDIFY:
+    case SIT_CMD_ADDR_QUERY:
+    case SIT_CMD_SPACE_INFO:
+    case SIT_CMD_CANCEL_STRUCTURE:
         return 1;
     default:
-        return 0;                            /* 0x07/0x08/0x09/0x10/0x11 ... */
+        return 0;                            /* 其余（含未知命令）统一交核心处理 */
     }
 }
 
@@ -163,7 +206,7 @@ int sitdbg_is_core_cmd(const uint8_t *frame, uint32_t len)
     cmd = (SIT_W_CMD_TYPE == 1)
         ? (uint16_t)frame[SIT_OFF_CMD]
         : (uint16_t)(((uint16_t)frame[SIT_OFF_CMD] << 8) | frame[SIT_OFF_CMD + 1]);
-    return cmd_is_core(cmd) ? 1 : 0;
+    return cmd_is_host(cmd) ? 0 : 1;
 }
 
 /* ------------------------------------------------------------------
@@ -227,10 +270,12 @@ int cmd_dispatch(sitdbg_ctx_t *ctx, const uint8_t *frame, uint32_t len)
         return SITDBG_OK;
     }
 
+    case SIT_CMD_TIME_ELAPSED:
     case SIT_CMD_STRUCTURE:
     case SIT_CMD_SOLIDIFY:
     case SIT_CMD_ADDR_QUERY:
     case SIT_CMD_SPACE_INFO:
+    case SIT_CMD_CANCEL_STRUCTURE:
         return 1;                            /* 上位机命令：放行 */
 
     default:

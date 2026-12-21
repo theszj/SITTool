@@ -136,6 +136,9 @@ QString getCmdTypeToStr(CmdType cmdType)
 	case CmdDebugStatus:
 		cmdTypeStr = QString::fromLocal8Bit("调试状态");
 		break;
+	case CmdCancelStructure:
+		cmdTypeStr = QString::fromLocal8Bit("取消构型");
+		break;
 	default:
 		cmdTypeStr = QString::fromLocal8Bit("未知命令");
 		break;
@@ -206,6 +209,10 @@ CmdType QstringTotypeName(const QString &typeName)
 	else if (name == QString::fromLocal8Bit("调试状态"))
 	{
 		cmdType = CmdDebugStatus;
+	}
+	else if (name == QString::fromLocal8Bit("取消构型"))
+	{
+		cmdType = CmdCancelStructure;
 	}
 	return cmdType;
 }

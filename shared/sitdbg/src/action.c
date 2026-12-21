@@ -19,6 +19,11 @@
 #include "sitdbg_wave.h"
 #include "platform.h"
 
+/* duty_mask 位定义（与 sitdbg_cfg.h / DcPointDerive.cpp 保持一致） */
+#define SITDBG_DUTY_SAMPLE  0x01u
+#define SITDBG_DUTY_WRITE   0x02u
+#define SITDBG_DUTY_INJECT  0x04u
+
 /* ------------------------------------------------------------------
  * 辅助函数
  * ------------------------------------------------------------------ */
@@ -124,12 +129,14 @@ int do_inject(sitdbg_ctx_t *ctx, const sitdbg_act_t *a, uint32_t k)
     }
 
     s = &ctx->r4[a->slot];
-    if (s->inited == 0u) {
-/* 窗口内第一个周期：装载参数，不推进。
- * 这复现了 WaveInjector::prepare() 的初始化分支 ——
- * 阶跃波在起始周期就已处于满幅。 */
+    if (s->inited == (uint8_t)SITDBG_WAVE_ST_IDLE) {
+/* 兜底路径：仅当 pre 迟到尚未预装时在钩子内补一次初始化，
+ * 窗口首拍仍不推进。 */
         wave_slot_prepare(ctx, w, s);
-        s->inited = 1u;
+        s->inited = (uint8_t)SITDBG_WAVE_ST_RUNNING;
+    } else if (s->inited == (uint8_t)SITDBG_WAVE_ST_ARMED) {
+/* 正常快路径：pre_segment 已算好 64 位步进常数，首拍只切态、零除法。 */
+        s->inited = (uint8_t)SITDBG_WAVE_ST_RUNNING;
     } else {
         wave_slot_advance(w, s);
     }
@@ -206,8 +213,24 @@ int do_sample(sitdbg_ctx_t *ctx, const sitdbg_act_t *a)
         return 0;
     }
 
-    if (ex_write_multi(ctx, a->slot, s->addr, s->width, s->type) != 0) {
-        ++ctx->diag.sample_unmapped;         /* 槽里已经是 0 */
+    if (s->width <= 4u) {
+        /* 单字标量：直接走 ex_write_slot，不碰 seqlock（TS19 2.10.4） */
+        uint32_t word = 0u;
+
+        if (plat_mem_read(ctx->init.plat_user, s->addr, s->width, &word) != 0) {
+            word = 0u;
+            ++ctx->diag.sample_unmapped;
+        } else if (s->width < 4u && act_is_signed(s->type) != 0 && word != 0u) {
+            const uint32_t bits = (uint32_t)s->width * 8u;
+            if ((word & (1u << (bits - 1u))) != 0u) {
+                word |= ~((1u << bits) - 1u);
+            }
+        }
+        ex_write_slot(ctx, a->slot, word);
+    } else {
+        if (ex_write_multi(ctx, a->slot, s->addr, s->width, s->type) != 0) {
+            ++ctx->diag.sample_unmapped;         /* 槽里已经是 0 */
+        }
     }
     ++ctx->diag.act_sample;
     return 0;
@@ -231,22 +254,28 @@ int run_actions(sitdbg_ctx_t *ctx, uint8_t pp_id, uint32_t k)
         return 0;                            /* 已降级 / 从未注册 */
     }
 
-    for (i = 0u; i < e->count[ACT_WRITE]; ++i) {
-        const int r = do_write(ctx, &ctx->disp.write_act[e->first[ACT_WRITE] + i], k);
-        if (r != 0) {
-            rc = r;
+    if ((e->duty_mask & (uint8_t)SITDBG_DUTY_WRITE) != 0u) {
+        for (i = 0u; i < e->count[ACT_WRITE]; ++i) {
+            const int r = do_write(ctx, &ctx->disp.write_act[e->first[ACT_WRITE] + i], k);
+            if (r != 0) {
+                rc = r;
+            }
         }
     }
-    for (i = 0u; i < e->count[ACT_INJECT]; ++i) {
-        const int r = do_inject(ctx, &ctx->disp.inject_act[e->first[ACT_INJECT] + i], k);
-        if (r != 0) {
-            rc = r;
+    if ((e->duty_mask & (uint8_t)SITDBG_DUTY_INJECT) != 0u) {
+        for (i = 0u; i < e->count[ACT_INJECT]; ++i) {
+            const int r = do_inject(ctx, &ctx->disp.inject_act[e->first[ACT_INJECT] + i], k);
+            if (r != 0) {
+                rc = r;
+            }
         }
     }
-    for (i = 0u; i < e->count[ACT_SAMPLE]; ++i) {
-        const int r = do_sample(ctx, &ctx->disp.sample_act[e->first[ACT_SAMPLE] + i]);
-        if (r != 0) {
-            rc = r;
+    if ((e->duty_mask & (uint8_t)SITDBG_DUTY_SAMPLE) != 0u) {
+        for (i = 0u; i < e->count[ACT_SAMPLE]; ++i) {
+            const int r = do_sample(ctx, &ctx->disp.sample_act[e->first[ACT_SAMPLE] + i]);
+            if (r != 0) {
+                rc = r;
+            }
         }
     }
     return rc;

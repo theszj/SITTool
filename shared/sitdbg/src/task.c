@@ -23,6 +23,37 @@
  * 辅助函数
  * ------------------------------------------------------------------ */
 
+/* Q-47：r1.flags 由调试任务独占，按单写者计数派生后整字写（不做 |=）。 */
+static void task_sync_r1_flags(sitdbg_ctx_t *ctx)
+{
+    uint16_t f = 0u;
+
+    if (ctx->cfg.loaded == 0u) {
+        f = (uint16_t)(f | (uint16_t)SIT_DBG_FLAG_SAFE_MODE);
+    } else {
+        f = (uint16_t)(f | (uint16_t)SIT_DBG_FLAG_CONFIG_VALID);
+        if (ctx->disp.unreg_mask != 0u) {
+            f = (uint16_t)(f | (uint16_t)SIT_DBG_FLAG_DEGRADED);
+        }
+        if (SITDBG_RD(ctx->r1.go_released) != 0u) {
+            f = (uint16_t)(f | (uint16_t)SIT_DBG_FLAG_GO_ACTIVE);
+        }
+    }
+    if (ctx->diag.cfg_err_code != 0u) {
+        f = (uint16_t)(f | (uint16_t)SIT_DBG_FLAG_NVM_ERR);
+    }
+    if (SITDBG_RD(ctx->r1.pre_err) != 0u) {
+        f = (uint16_t)(f | (uint16_t)SITDBG_FLAG_PRE_ERR);
+    }
+    if (SITDBG_RD(ctx->r1.hook_err) != 0u) {
+        f = (uint16_t)(f | (uint16_t)SITDBG_FLAG_HOOK_ERR);
+    }
+    if (ctx->diag.tx_drop != 0u) {
+        f = (uint16_t)(f | (uint16_t)SITDBG_FLAG_TX_DROP);
+    }
+    SITDBG_WR(ctx->r1.flags, f);
+}
+
 static void task_send_status(sitdbg_ctx_t *ctx)
 {
     uint8_t payload[SIT_DBG_STATUS_LEN];
@@ -176,6 +207,7 @@ int task_safe_idle_step(sitdbg_ctx_t *ctx)
     }
     (void)udp_pump(ctx, SITDBG_MAX_FRAMES_PER_TURN);
     status_periodic_tick(ctx);
+    task_sync_r1_flags(ctx);
     return 0;                                            /* 非阻塞，Q-49 */
 }
 
@@ -197,23 +229,26 @@ int sitdbg_task_poll(sitdbg_ctx_t *ctx)
 
     r = check_beat(ctx, &k);
     if (r == 0) {
+        task_sync_r1_flags(ctx);
         return 0;                                        /* 还没有新心跳 */
     }
     if (r < 0) {
         degrade_on_missed(ctx);
+        task_sync_r1_flags(ctx);
         return -1;
     }
     if (r == 2) {
         ctx->diag.skipped += (k - ctx->task.self_cycle - 1u);
     }
 
-    /* 按本周期的门状态决定发什么 */
+    /* 按本周期的门状态决定发什么：先 post_segment 采镜像并判完整，再组帧发送 */
     if (SITDBG_RD(ctx->r1.go_released) != 0u) {
-        uint32_t len = tx_build_frame(ctx, ctx->txbuf, (uint32_t)sizeof(ctx->txbuf));
+        uint32_t len;
+        (void)post_segment(ctx, k);
+        len = tx_build_frame(ctx, ctx->txbuf, (uint32_t)sizeof(ctx->txbuf));
         if (len != 0u) {
             (void)tx_send_raw(ctx, ctx->txbuf, len);
         }
-        (void)post_segment(ctx, k);
         update_miss_and_degrade(ctx, SITDBG_RD(ctx->r1.hit_bitmap),
                                 SITDBG_RD(ctx->r1.expected_mask));
     } else {
@@ -229,5 +264,6 @@ int sitdbg_task_poll(sitdbg_ctx_t *ctx)
     }
 
     ctx->task.self_cycle = k;
+    task_sync_r1_flags(ctx);
     return 1;
 }

@@ -17,8 +17,8 @@ class SynchroDebugManagerUI;
 class UserManageUI;			// S18 权限管理页（用户增删改 + 四级角色分配）
 	class DebugConfigUI;			// U16 调试配置页
 	class DcPreviewPanel;			// 00c Step 4: 配置预览（原下发区位置）
-	class DeviceStatusBar;			// U17 顶部状态条
 class QTimer;
+class QAction;
 class SITTool : public RibbonWindow
 {
 	Q_OBJECT
@@ -69,13 +69,15 @@ private:
 	//同步调试界面
 	SynchroDebugManagerUI * mp_SynchroDebugManagerUI = nullptr;
 
-	//调试配置页（U16 配置表 + U17 状态条；00c Step 4：下发面板已删，右栏放配置预览）
+	/* D2：开始/停止记录按钮与记录状态的启用联动（不显示状态区，用户按按钮状态即可判断） */
+	QAction *mp_actionStartRecord = nullptr;
+	QAction *mp_actionStopRecord = nullptr;
+	void updateRecordStateUi(int state);
+
+	//调试配置页（U16 配置表；00c Step 4：下发面板已删，配置预览由 DcPreviewPanel 展示）
 	QWidget *mp_debugConfigPageWidget = nullptr;
 	DebugConfigUI *mp_debugConfigUI = nullptr;
-	DcPreviewPanel *mp_pagePreview = nullptr;		// 右栏预览（单 CPU，7 列）
-	DeviceStatusBar *mp_deviceStatusBar = nullptr;
-
-	int m_cpuTotal = 0;					// 配置里的 CPU 总数
+	DcPreviewPanel *mp_pagePreview = nullptr;		// 页面底部预览（单 CPU，7 列）
 
 	/*
 	菜单栏

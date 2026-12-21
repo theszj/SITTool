@@ -53,11 +53,9 @@ bool ReplayVarDataSource::loadFromBinary(const uint8_t *data, size_t len)
 		m_allEntries.push_back(e);
 	}
 
-	/* 按 pktSeq 排序（stable 保持同 pktSeq 内的原始写入顺序） */
-	std::stable_sort(m_allEntries.begin(), m_allEntries.end(),
-		[](const Entry &a, const Entry &b) { return a.pktSeq < b.pktSeq; });
-
-	/* 按 pktSeq 分组 */
+	/* R6-2：保留 .bin 写入顺序，按相邻条目 pktSeq 变化切分帧（不再全局排序）。
+	   录制超过 65535 拍时 16 位 pktSeq 会回绕，全局排序会把后续数据排到开头；
+	   顺序分组则原生保持时间顺序，支持多次回绕。 */
 	for (size_t i = 0; i < m_allEntries.size(); )
 	{
 		Step s;
@@ -163,6 +161,15 @@ bool ReplayVarDataSource::seekTo(int stepIndex)
 		}
 	}
 	return true;
+}
+
+bool ReplayVarDataSource::seekTo(size_t frameIndex)
+{
+	if (frameIndex >= size_t(0x7FFFFFFF))
+	{
+		return false;
+	}
+	return seekTo(int(frameIndex));
 }
 
 void ReplayVarDataSource::rewind()

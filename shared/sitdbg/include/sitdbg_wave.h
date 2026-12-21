@@ -37,6 +37,12 @@ extern "C" {
 #define SITDBG_WAVE_TRI         2
 #define SITDBG_WAVE_SWEEP       3
 
+/* R4.inited 三态（P-02）：pre 装载常数置 ARMED，钩子首拍直接切 RUNNING，
+ * 避免在异常上下文重复做 64 位除法，也防止跨线程回写 0。 */
+#define SITDBG_WAVE_ST_IDLE     0u
+#define SITDBG_WAVE_ST_ARMED    1u
+#define SITDBG_WAVE_ST_RUNNING  2u
+
 /* 复位全部 R4 槽（early_init 第 4 步）。 */
 void wave_init_slots(sitdbg_ctx_t *ctx);
 

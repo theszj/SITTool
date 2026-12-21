@@ -20,6 +20,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <mutex>
 #include <vector>
 
 /* 从 TxFrameReceiver 复制的组区间（避免循环 include） */
@@ -73,6 +74,9 @@ public:
 		uint32_t pushCount = 0;
 		uint32_t dirtyPeak = 0;
 		uint32_t gapSlots = 0;
+		uint32_t incompleteFrames = 0;	// H-P1-3：SIT_TXF_INCOMPLETE 帧数
+		uint32_t degradedFrames = 0;	// H-P1-3：SIT_TXF_DEGRADED 帧数
+		uint32_t seqlockDrops = 0;		// H-P1-3：SIT_TXF_SEQLOCK_DROP 帧数
 	};
 	Stats stats(uint8_t cpuId) const;
 
@@ -87,6 +91,7 @@ public:
 	};
 	size_t rawRingSize() const;
 	const RawEntry *rawRingAt(size_t idx) const;
+	bool copyRawRingAt(size_t idx, RawEntry &out) const;
 
 	void reset();
 
@@ -97,11 +102,13 @@ private:
 		bool     slotValid[kMaxSlot];	// 本周期内已收到
 		bool     slotGap[kMaxSlot];		// 缺口标记（上次有效但本周期缺失）
 		bool     dirty[kMaxSlot];		// 自上次 tick 以来被写入
+		bool     hasNewFrame;			// 自上次 tick 以来是否收到过通过组表校验的有效新帧
 		std::vector<DbusGroupRange> groups;
 		uint64_t lastRxMs;
 		Stats stat;
 	};
 
+	mutable std::mutex m_mutex;
 	CpuState m_cpu[kMaxCpu];
 
 	/* 环形缓冲 */

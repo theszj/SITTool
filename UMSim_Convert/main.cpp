@@ -26,17 +26,17 @@ void createDirs()
 }
 int main(int argc, char *argv[])
 {
-	/* TS19b-3: engine and debug options. Default is the sitdbg core (2.13.3-A).
-	   --legacy-engine     old Ts* chain (deleted after 19e)
-	   --debug-task-thread debug task in its own thread (19b-3b; parsed only)
+	/* TS19e: runtime debug options (sitdbg core is permanent; --legacy-engine removed).
+	   --same-thread       run debug task on instance thread instead of own thread
+	   --debug-task-thread run debug task in its own thread (default, kept compatible)
 	   --pre-delay-us=N    busy wait N us after pre, to create a late pre
 	   NOTE: this file has no BOM, so every addition here stays ASCII. */
 	ts::RunOptions ro;
 	for (int i = 1; i < argc; ++i)
 	{
-		if (strcmp(argv[i], "--legacy-engine") == 0)
+		if (strcmp(argv[i], "--same-thread") == 0)
 		{
-			ro.legacyEngine = true;
+			ro.debugTaskThread = false;
 		}
 		else if (strcmp(argv[i], "--debug-task-thread") == 0)
 		{
@@ -94,7 +94,11 @@ int main(int argc, char *argv[])
 
 	if (ro.debugTaskThread)
 	{
-		Log::warn(QString::fromLatin1("TS19b-3b: debug task runs in its own thread (core engine only)"));
+		Log::warn(QString::fromLatin1("TS19e: debug task runs in its own thread (default)"));
+	}
+	else
+	{
+		Log::warn(QString::fromLatin1("TS19e: debug task runs in same-thread mode (--same-thread)"));
 	}
 
 	createDirs();

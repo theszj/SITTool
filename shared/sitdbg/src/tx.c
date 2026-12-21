@@ -29,6 +29,7 @@ uint32_t tx_build_frame(sitdbg_ctx_t *ctx, uint8_t *out, uint32_t cap)
     g = (uint16_t)(ctx->task.frame_group % ctx->disp.group_cnt);
     gr = &ctx->disp.groups[g];
 
+    flags = ctx->task.frame_flags;
     if (ctx->task.group_mirror_valid[g] == 0u) {
         flags |= (uint8_t)SIT_TXF_INCOMPLETE;
     }

@@ -1140,7 +1140,13 @@ static void test_cmd_split(void)
     len = mk_cmd(f, (uint8_t)SIT_CMD_SOLIDIFY, 0u, NULL, 0u);
     CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 1);
 
-    /* 0x01: release + "OK" */
+    /* 0x01 in SAFE_MODE (loaded == 0): must NOT release GO */
+    len = mk_cmd(f, (uint8_t)SIT_CMD_RUN, 0u, NULL, 0u);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    CHECK_EQ(g_ctx.r1.go_released, 0u);
+
+    /* 0x01 when config is loaded: release + "OK" */
+    g_ctx.cfg.loaded = 1u;
     len = mk_cmd(f, (uint8_t)SIT_CMD_RUN, 0u, NULL, 0u);
     CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
     CHECK_EQ(g_ctx.r1.go_released, 1u);
@@ -1621,16 +1627,18 @@ static void test_cross_group_rejected(void)
     CHECK_EQ(g_ctx.diag.cfg_err_code, (uint32_t)SITDBG_CFG_E_GROUP);
 }
 
-/* 2b) entry/exit must be hit on every cycle: a sparse trigger on the FIRST
- *     or the LAST enabled point would make the beat clock skip cycles and
- *     silently shift every window, so the whole block is rejected. */
+/* 2b) Q-37: heartbeat accounting (hook steps 3/8) is decoupled from on_trigger
+ *     (step 5), so PP0/PP4 MAY use sparse trigger_cycle > 1 without skipping
+ *     beats or causing false INCOMPLETE. */
 static void test_entry_exit_trigger_rule(void)
 {
     spec_t sp;
     blob_t bl;
     sitdbg_init_cfg_t ic;
+    uint32_t k;
+    uint8_t pp;
 
-    /* first enabled point (PP0) sparse -> reject */
+    /* first enabled point (PP0) sparse: accepted; beats still advance 1..3 */
     plat_pc_reset_all();
     plat_pc_clear_nvm();
     spec_default(&sp);
@@ -1638,10 +1646,21 @@ static void test_entry_exit_trigger_rule(void)
     bl_build(&bl, &sp, 227u);
     nvm_put_slot_hdr(0u, &bl, 6u);
     init_cfg_default(&ic);
-    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
-    CHECK_EQ(g_ctx.diag.cfg_err_code, (uint32_t)SITDBG_CFG_E_TRIGGER);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(g_ctx.disp.entry_pp, 0u);
+    CHECK_EQ(g_ctx.disp.exit_pp, 4u);
+    for (k = 1u; k <= 3u; ++k) {
+        for (pp = 0u; pp < 5u; ++pp) {
+            sitdbg_hook_entry_pc(&g_ctx, pp);
+        }
+        CHECK_EQ(g_ctx.r1.cycle_counter, k);
+        CHECK_EQ(post_segment(&g_ctx, k), 0);
+        pre_segment(&g_ctx, k + 1u, 1);
+    }
+    CHECK_EQ(g_ctx.diag.hook_calls[0], 2u); /* fired on k=1 and k=3 */
+    CHECK_EQ(g_ctx.diag.hook_calls[4], 3u); /* fired every beat */
 
-    /* last enabled point (PP4) sparse -> reject */
+    /* last enabled point (PP4) sparse: accepted; cycle_done still set every beat */
     plat_pc_reset_all();
     plat_pc_clear_nvm();
     spec_default(&sp);
@@ -1649,25 +1668,18 @@ static void test_entry_exit_trigger_rule(void)
     bl_build(&bl, &sp, 228u);
     nvm_put_slot_hdr(0u, &bl, 7u);
     init_cfg_default(&ic);
-    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
-    CHECK_EQ(g_ctx.diag.cfg_err_code, (uint32_t)SITDBG_CFG_E_TRIGGER);
-
-    /* a middle point stays free to be sparse -- that is what trigger_cycle is
-     * for (this is the case the old tests already relied on) */
-    plat_pc_reset_all();
-    plat_pc_clear_nvm();
-    spec_default(&sp);
-    sp.p_trig[1] = 2u;
-    bl_build(&bl, &sp, 229u);
-    nvm_put_slot_hdr(0u, &bl, 8u);
-    init_cfg_default(&ic);
     CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
-    CHECK_EQ(g_ctx.disp.entry_pp, 0u);
-    CHECK_EQ(g_ctx.disp.exit_pp, 4u);
+    for (k = 1u; k <= 3u; ++k) {
+        for (pp = 0u; pp < 5u; ++pp) {
+            sitdbg_hook_entry_pc(&g_ctx, pp);
+        }
+        CHECK_EQ(g_ctx.r1.cycle_done, 1u);
+        CHECK_EQ(post_segment(&g_ctx, k), 0);
+        pre_segment(&g_ctx, k + 1u, 1);
+    }
+    CHECK_EQ(g_ctx.diag.hook_calls[4], 1u); /* fired on k=1 only */
 
-    /* the rule looks at ENABLED points only: dropping PP4 makes PP3 the exit,
-     * so PP4's stale trigger value must stop mattering (its sample moves to
-     * PP3 as well -- an action may not reference a disabled point) */
+    /* disabling PP4 moves exit to PP3 */
     plat_pc_reset_all();
     plat_pc_clear_nvm();
     spec_default(&sp);
@@ -1749,23 +1761,23 @@ static void test_write_unmapped(void)
     CHECK_EQ(g_ctx.diag.act_write, 0u);
 }
 
-/* 6) ts09-K: what soft reset does to the write-back state machine.
- *    CURRENT BEHAVIOUR: only the cycle counters are cleared, R3 is kept --
- *    see the open question in the 19e record. This test pins it so a future
- *    change cannot happen silently. */
+/* 6) ts09-K: soft reset (TS19e Option A) resets R3 and re-runs pre_segment(1) */
 static void test_soft_reset_writeback(void)
 {
     spec_t sp;
     sitdbg_init_cfg_t ic;
 
     spec_default(&sp);
+    sp.w_start[0] = 3u;
+    sp.w_end[0] = 5u;
     fresh_ctx(&sp, 216u, &ic);
-    run_beats(1u, 3u, 1);
-    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_ACTIVE);
+    run_beats(1u, 6u, 1);                  /* finishes window -> WR_DONE */
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_DONE);
 
     CHECK_EQ(sitdbg_cmd_soft_reset(&g_ctx), SITDBG_OK);
     CHECK_EQ(g_ctx.r1.cycle_counter, 0u);
-    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_ACTIVE);
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_IDLE); /* ready for next [3..5] */
+    CHECK_EQ(g_ctx.r1.go_released, 1u);            /* GO preserved (Q-08) */
 }
 
 /* 7) ts10-B: an integer injection rounds the engineering value */
@@ -1821,19 +1833,34 @@ static void test_wave_add_mode(void)
     CHECK_EQ(mem_u32(0x00401034u), 0x40400000u);                /* 3.0 */
 }
 
-/* 9) ts10-H: soft reset keeps the wave slot state (same open question as 6) */
+/* 9) ts10-H: soft reset (TS19e Option A) resets R4 phase and re-arms beat 1 */
 static void test_wave_reset_phase(void)
 {
     spec_t sp;
     sitdbg_init_cfg_t ic;
 
     spec_default(&sp);
+    sp.wave_cnt = 1u;
+    sp.v_wave[0] = (uint8_t)SITDBG_WAVE_SWEEP;
+    sp.v_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.v_width[0] = 4u;
+    sp.v_amp[0] = 0x00640000u;
+    sp.v_freq[0] = 2u;
+    sp.v_freq_end[0] = 8u;
+    sp.v_start[0] = 1u;
+    sp.v_end[0] = 50u;
+    sp.v_addr[0] = 0x00401000u;
+    sp.v_inject[0] = 0u;
+    sp.v_pp[0] = 0u;
+    sp.v_slot[0] = 0u;
     fresh_ctx(&sp, 219u, &ic);
-    run_beats(1u, 1u, 1);
-    CHECK_EQ(g_ctx.r4[0].inited, 1u);
+    run_beats(1u, 3u, 1);
+    CHECK_EQ(g_ctx.r4[0].inited, (uint8_t)SITDBG_WAVE_ST_RUNNING);
+    CHECK(g_ctx.r4[0].phase > 0u);
 
     CHECK_EQ(sitdbg_cmd_soft_reset(&g_ctx), SITDBG_OK);
-    CHECK_EQ(g_ctx.r4[0].inited, 1u);
+    CHECK_EQ(g_ctx.r4[0].phase, 0u);
+    CHECK_EQ(g_ctx.r4[0].inited, (uint8_t)SITDBG_WAVE_ST_ARMED);
 }
 
 /* 10) ts11-C: a degraded run sets the DEGRADED bit in the TxFrame flags */
@@ -2015,6 +2042,994 @@ static void test_status_chain_degraded(void)
 }
 
 /* ==================================================================
+ * L: TS19f-1 P0 regression tests
+ * ================================================================== */
+
+/* P0-1: task_poll must run post_segment BEFORE tx_build_frame, keep multi-group
+ * rotation aligned, and propagate SIT_TXF_INCOMPLETE on missed points. */
+static void test_p0_poll_tx_order_and_incomplete(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t tx[128];
+    uint32_t tlen;
+    uint32_t w0;
+    uint8_t pp;
+
+    /* 1) Two-group config: slot 0 (group 0) and slot 14 (group 1) */
+    spec_default(&sp);
+    sp.sample_cnt = 2u;
+    sp.s_addr[0] = 0x00401000u;
+    sp.s_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.s_width[0] = 4u;
+    sp.s_cpu[0] = 0u;
+    sp.s_pp[0] = 1u;
+    sp.s_slot[0] = 0u;
+    sp.s_addr[1] = 0x00401004u;
+    sp.s_type[1] = (uint8_t)SIT_TYPE_U32;
+    sp.s_width[1] = 4u;
+    sp.s_cpu[1] = 0u;
+    sp.s_pp[1] = 3u;
+    sp.s_slot[1] = 14u;
+    sp.write_cnt = 0u;
+    sp.wave_cnt = 0u;
+    fresh_ctx(&sp, 300u, &ic);
+    CHECK_EQ(g_ctx.disp.group_cnt, 2u);
+    sitdbg_task_init(&g_ctx);
+
+    /* Beat 1: write distinct values, fire all 5 points -> TxFrame must carry
+     * beat 1 group 0 immediately (NOT zeros, NOT incomplete). */
+    (void)plat_mem_write(NULL, 0x00401000u, 4u, 0x11223344u);
+    (void)plat_mem_write(NULL, 0x00401004u, 4u, 0x55667788u);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 1);
+    tlen = plat_pc_last_tx(tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK_EQ(rd16_at(tx + 2), 0u);                     /* pkt_seq == 0 */
+    CHECK_EQ(tx[4], 0u);                               /* group 0 */
+    CHECK_EQ(tx[5] & (uint8_t)SIT_TXF_INCOMPLETE, 0u); /* complete */
+    w0 = ((uint32_t)tx[6] << 24) | ((uint32_t)tx[7] << 16)
+       | ((uint32_t)tx[8] << 8)  |  (uint32_t)tx[9];
+    CHECK_EQ(w0, 0x11223344u);
+
+    /* Beat 2: update slot 14 value -> TxFrame must carry group 1 from beat 2 */
+    (void)plat_mem_write(NULL, 0x00401004u, 4u, 0x99AABBCCu);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 1);
+    tlen = plat_pc_last_tx(tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK_EQ(rd16_at(tx + 2), 1u);                     /* pkt_seq == 1 */
+    CHECK_EQ(tx[4], 1u);                               /* group 1 */
+    CHECK_EQ(tx[5] & (uint8_t)SIT_TXF_INCOMPLETE, 0u);
+    w0 = ((uint32_t)tx[6] << 24) | ((uint32_t)tx[7] << 16)
+       | ((uint32_t)tx[8] << 8)  |  (uint32_t)tx[9];
+    CHECK_EQ(w0, 0x99AABBCCu);
+
+    /* Beat 3: miss PP1 -> TxFrame must set SIT_TXF_INCOMPLETE */
+    sitdbg_hook_entry_pc(&g_ctx, 0u);
+    sitdbg_hook_entry_pc(&g_ctx, 2u);
+    sitdbg_hook_entry_pc(&g_ctx, 3u);
+    sitdbg_hook_entry_pc(&g_ctx, 4u);
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 1);
+    tlen = plat_pc_last_tx(tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK((tx[5] & (uint8_t)SIT_TXF_INCOMPLETE) != 0u);
+    CHECK_EQ(g_ctx.diag.incomplete, 1u);
+
+    /* Beat 4: all 5 points hit again -> INCOMPLETE must clear */
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 1);
+    tlen = plat_pc_last_tx(tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK_EQ(tx[5] & (uint8_t)SIT_TXF_INCOMPLETE, 0u);
+}
+
+/* P0-4: post_segment must read R2 via ex_read_multi; odd seqlock sets
+ * SIT_TXF_SEQLOCK_DROP and preserves the previous group_mirror. */
+static void test_p0_post_seqlock_drop(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t tx[128];
+    uint32_t tlen;
+    uint8_t pp;
+
+    spec_default(&sp);
+    sp.sample_cnt = 1u;
+    sp.s_addr[0] = 0x00401000u;
+    sp.s_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.s_width[0] = 4u;
+    sp.s_cpu[0] = 0u;
+    sp.s_pp[0] = 1u;
+    sp.s_slot[0] = 0u;
+    sp.write_cnt = 0u;
+    sp.wave_cnt = 0u;
+    fresh_ctx(&sp, 301u, &ic);
+    sitdbg_task_init(&g_ctx);
+
+    (void)plat_mem_write(NULL, 0x00401000u, 4u, 0xAABBCCDDu);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(post_segment(&g_ctx, 1u), 0);
+    CHECK_EQ(g_ctx.task.group_mirror[0][0], 0xAABBCCDDu);
+    CHECK_EQ(g_ctx.diag.seqlock_drop, 0u);
+
+    /* Simulate writer inside odd seqlock window */
+    g_ctx.r2[0] = 0xDEADBEEFu;
+    g_ctx.r1.seq_lock = 1u;
+    (void)post_segment(&g_ctx, 1u);
+    CHECK_EQ(g_ctx.diag.seqlock_drop, 1u);
+    CHECK_EQ(g_ctx.task.group_mirror[0][0], 0xAABBCCDDu);  /* mirror intact */
+    tlen = tx_build_frame(&g_ctx, tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK((tx[5] & (uint8_t)SIT_TXF_SEQLOCK_DROP) != 0u);
+
+    /* Close writer window: next post updates mirror and clears flag */
+    g_ctx.r1.seq_lock = 2u;
+    CHECK_EQ(post_segment(&g_ctx, 1u), 0);
+    CHECK_EQ(g_ctx.task.group_mirror[0][0], 0xDEADBEEFu);
+    tlen = tx_build_frame(&g_ctx, tx, sizeof(tx));
+    CHECK(tlen >= 12u);
+    CHECK_EQ(tx[5] & (uint8_t)SIT_TXF_SEQLOCK_DROP, 0u);
+}
+
+/* P0-3: cfg_on_fragment must reject total_len < SIT_CFG_HEAD_LEN + 2 without
+ * underflowing (blen - 2) in crc16_ccitt. */
+static void test_p0_cfg_recv_short_total_len(void)
+{
+    sitdbg_init_cfg_t ic;
+    uint8_t frag[64];
+    uint8_t one[1];
+    uint8_t thirteen[13];
+    uint32_t flen;
+    sit_cfg_ack_t ack;
+
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+
+    one[0] = 0x5Au;
+    flen = mk_frag(frag, 1u, 0u, 1u, 0u, one, 1u);
+    CHECK_EQ(cfg_on_fragment(&g_ctx, frag, flen, &ack), SITDBG_E_PARAM);
+    CHECK_EQ(ack.result, (uint8_t)SIT_CFG_ACK_CRC);
+
+    memset(thirteen, 0xA5, sizeof(thirteen));
+    flen = mk_frag(frag, 13u, 0u, 1u, 0u, thirteen, 13u);
+    CHECK_EQ(cfg_on_fragment(&g_ctx, frag, flen, &ack), SITDBG_E_PARAM);
+    CHECK_EQ(ack.result, (uint8_t)SIT_CFG_ACK_CRC);
+}
+
+/* P0-2 + budget: ADR-5 assigns PP4 to ch=1 (ch != pp) and sizeof(ctx) stays
+ * at 93472 B. */
+static void test_p0_adr5_ch_and_ctx_size(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+
+    spec_default(&sp);
+    fresh_ctx(&sp, 302u, &ic);
+    CHECK_EQ(g_ctx.disp.ch_of_pp[0], 0);
+    CHECK_EQ(g_ctx.disp.ch_of_pp[4], 1);
+    CHECK_EQ(g_ctx.disp.ch_of_pp[1], 2);
+    CHECK_EQ(g_ctx.disp.ch_of_pp[2], 3);
+    CHECK_EQ(g_ctx.disp.ch_of_pp[3], 4);
+    CHECK_EQ((long)sizeof(sitdbg_ctx_t), 93480L);
+}
+
+/* ==================================================================
+ * M: TS19f-2 P1 regression tests (P1-2/3/5/6/7/8/9)
+ * ================================================================== */
+
+/* P1-2: TLS hook_inflight detects forbidden calls in hook context */
+static void test_p1_hook_trace_tls(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t dummy[4];
+
+    spec_default(&sp);
+    fresh_ctx(&sp, 310u, &ic);
+    run_beats(1u, 3u, 1);
+    CHECK_EQ(plat_pc_hook_violations(), 0u);
+
+    dummy[0] = 1u; dummy[1] = 2u; dummy[2] = 3u; dummy[3] = 4u;
+    plat_hook_trace_enter(NULL);
+    plat_log(NULL, (uint8_t)SITDBG_LOG_INFO, "forbidden in hook");
+    (void)plat_udp_send(NULL, dummy, 4u);
+    plat_hook_trace_exit(NULL);
+    CHECK_EQ(plat_pc_hook_violations(), 2u);
+
+    /* Outside hook context: allowed, counter must not increase */
+    plat_log(NULL, (uint8_t)SITDBG_LOG_INFO, "allowed outside hook");
+    CHECK_EQ(plat_pc_hook_violations(), 2u);
+}
+
+/* P1-3: task derives and writes r1.flags as whole word (Q-47) */
+static void test_p1_r1_flags_derived(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t pp;
+
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 0);
+    CHECK((g_ctx.r1.flags & (uint16_t)SIT_DBG_FLAG_SAFE_MODE) != 0u);
+    CHECK_EQ(g_ctx.r1.flags & (uint16_t)SIT_DBG_FLAG_CONFIG_VALID, 0u);
+
+    spec_default(&sp);
+    fresh_ctx(&sp, 311u, &ic);
+    sitdbg_task_init(&g_ctx);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 1);
+    CHECK((g_ctx.r1.flags & (uint16_t)SIT_DBG_FLAG_CONFIG_VALID) != 0u);
+    CHECK((g_ctx.r1.flags & (uint16_t)SIT_DBG_FLAG_GO_ACTIVE) != 0u);
+    CHECK((g_ctx.r1.flags & (uint16_t)SITDBG_FLAG_TX_DROP) != 0u);
+
+    g_ctx.r1.pre_err = 1u;
+    g_ctx.r1.hook_err = 2u;
+    CHECK_EQ(sitdbg_task_poll(&g_ctx), 0);
+    CHECK((g_ctx.r1.flags & (uint16_t)SITDBG_FLAG_PRE_ERR) != 0u);
+    CHECK((g_ctx.r1.flags & (uint16_t)SITDBG_FLAG_HOOK_ERR) != 0u);
+}
+
+/* P1-5: run_actions enforces duty_mask; scalar samples use ex_write_slot
+ * (no seqlock bump), multi-word f64 uses ex_write_multi (seqlock +2). */
+static void test_p1_duty_mask_and_scalar_sample(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t pp;
+
+    spec_default(&sp);
+    sp.p_duty[1] = 0x01u;                  /* PP1: SAMPLE only (no WRITE) */
+    sp.sample_cnt = 1u;
+    sp.s_addr[0] = 0x00401000u;
+    sp.s_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.s_width[0] = 4u;
+    sp.s_cpu[0] = 0u;
+    sp.s_pp[0] = 1u;
+    sp.s_slot[0] = 0u;
+    sp.write_cnt = 1u;
+    sp.w_addr[0] = 0x00401004u;
+    sp.w_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.w_width[0] = 4u;
+    sp.w_target[0] = 0xDEADBEEFu;
+    sp.w_start[0] = 1u;
+    sp.w_end[0] = 10u;
+    sp.w_pp[0] = 1u;                       /* attached to PP1, blocked by duty */
+    sp.w_slot[0] = 0u;
+    sp.wave_cnt = 0u;
+    fresh_ctx(&sp, 312u, &ic);
+
+    (void)plat_mem_write(NULL, 0x00401000u, 4u, 0x12345678u);
+    (void)plat_mem_write(NULL, 0x00401004u, 4u, 0x00001111u);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(g_ctx.r2[0], 0x12345678u);    /* sample ran */
+    CHECK_EQ(mem_u32(0x00401004u), 0x00001111u); /* write blocked by duty_mask */
+    CHECK_EQ(g_ctx.diag.act_write, 0u);
+    CHECK_EQ(g_ctx.r1.seq_lock, 0u);       /* scalar sample did not bump seqlock */
+
+    /* Now add an f64 (width=8) sample on PP3 -> must bump seqlock by 2 */
+    sp.sample_cnt = 2u;
+    sp.s_addr[1] = 0x00401008u;
+    sp.s_type[1] = (uint8_t)SIT_TYPE_F64;
+    sp.s_width[1] = 8u;
+    sp.s_cpu[1] = 0u;
+    sp.s_pp[1] = 3u;
+    sp.s_slot[1] = 2u;
+    fresh_ctx(&sp, 313u, &ic);
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(g_ctx.r1.seq_lock, 2u);
+}
+
+/* P1-6: manual GO emits warning on boot; sitdbg_cmd_go rejects SAFE_MODE and
+ * pre-loads R3 before opening gate (Q-48). */
+static void test_p1_go_manual_warn_and_q48(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+
+    /* SAFE_MODE rejects sitdbg_cmd_go */
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+    CHECK_EQ(sitdbg_cmd_go(&g_ctx), SITDBG_E_STATE);
+    CHECK_EQ(g_ctx.r1.go_released, 0u);
+
+    /* go_mode == 1 (manual): boot warns once and waits for GO */
+    spec_default(&sp);
+    sp.go_mode = 1u;
+    sp.auto_go = 0u;
+    sp.write_cnt = 1u;
+    sp.w_addr[0] = 0x00401004u;
+    sp.w_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.w_width[0] = 4u;
+    sp.w_target[0] = 0xCAFEBABEu;
+    sp.w_start[0] = 1u;
+    sp.w_end[0] = 10u;
+    sp.w_pp[0] = 2u;
+    sp.w_slot[0] = 0u;
+    fresh_ctx(&sp, 314u, &ic);
+    CHECK_EQ(g_ctx.r1.go_released, 0u);
+    CHECK_EQ(plat_pc_log_count(), 1u);     /* explicit manual-GO warning */
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_IDLE);
+
+    /* Manual GO must load R3 BEFORE opening gate (Q-48) */
+    CHECK_EQ(sitdbg_cmd_go(&g_ctx), SITDBG_OK);
+    CHECK_EQ(g_ctx.r1.go_released, 1u);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_RUN);
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_ACTIVE);
+    CHECK_EQ(g_ctx.r3[0].target, 0xCAFEBABEu);
+}
+
+/* P1-7: wave R4.inited uses IDLE -> ARMED (pre) -> RUNNING (first hook beat) */
+static void test_p1_wave_three_state(void)
+{
+    spec_t sp;
+    sitdbg_init_cfg_t ic;
+    uint8_t pp;
+
+    spec_default(&sp);
+    sp.wave_cnt = 1u;
+    sp.v_wave[0] = (uint8_t)SITDBG_WAVE_SWEEP;
+    sp.v_type[0] = (uint8_t)SIT_TYPE_U32;
+    sp.v_width[0] = 4u;
+    sp.v_amp[0] = 0x00640000u;
+    sp.v_freq[0] = 1u;
+    sp.v_freq_end[0] = 5u;
+    sp.v_start[0] = 1u;
+    sp.v_end[0] = 100u;
+    sp.v_addr[0] = 0x00401000u;
+    sp.v_inject[0] = 0u;
+    sp.v_pp[0] = 0u;
+    sp.v_slot[0] = 0u;
+    fresh_ctx(&sp, 315u, &ic);
+
+    /* After early_init pre_segment(1): ARMED with step_q16 ready */
+    CHECK_EQ(g_ctx.r4[0].inited, (uint8_t)SITDBG_WAVE_ST_ARMED);
+    CHECK(g_ctx.r4[0].step_q16 > 0);
+    CHECK_EQ(g_ctx.r4[0].phase, 0u);
+
+    /* Beat 1: transitions ARMED -> RUNNING without advancing phase */
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(g_ctx.r4[0].inited, (uint8_t)SITDBG_WAVE_ST_RUNNING);
+    CHECK_EQ(g_ctx.r4[0].phase, 0u);
+
+    /* Beat 2: advances phase */
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK(g_ctx.r4[0].phase > 0u);
+}
+
+/* P1-8: frag_rx.seq does not clobber ack_cache; failed NVM write is not cached */
+static int g_p1_fail_nvm_write = 0;
+
+static int p1_host_nvm_erase(void *u, uint8_t slot) { (void)u; (void)slot; return 0; }
+static int p1_host_nvm_write(void *u, uint8_t slot, const uint8_t *b, uint32_t l)
+{
+    (void)u;
+    if (g_p1_fail_nvm_write != 0) {
+        return -1;
+    }
+    return plat_pc_set_nvm(slot, b, l);
+}
+static int p1_host_nvm_read(void *u, uint8_t slot, uint8_t *b, uint32_t c, uint32_t *ol)
+{
+    (void)u;
+    return plat_nvm_read_slot(NULL, slot, b, c, ol);
+}
+static int p1_host_nvm_commit(void *u, uint8_t slot) { (void)u; (void)slot; return 0; }
+
+static void test_p1_cfg_recv_idempotency_cache(void)
+{
+    spec_t sp;
+    blob_t bl1;
+    blob_t bl2;
+    sitdbg_init_cfg_t ic;
+    uint8_t frag[2048];
+    uint32_t flen;
+    uint32_t half;
+    sit_cfg_ack_t ack;
+    plat_pc_host_t ops;
+    static int tag;
+
+    spec_default(&sp);
+    bl_build(&bl1, &sp, 401u);
+    bl_build(&bl2, &sp, 402u);
+
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    memset(&ops, 0, sizeof(ops));
+    ops.nvm_erase = p1_host_nvm_erase;
+    ops.nvm_write = p1_host_nvm_write;
+    ops.nvm_read = p1_host_nvm_read;
+    ops.nvm_commit = p1_host_nvm_commit;
+    CHECK_EQ(plat_pc_bind(&tag, &ops), 0);
+
+    init_cfg_default(&ic);
+    ic.plat_user = &tag;
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+
+    /* 1) Failed NVM write must NOT cache failure -> retry succeeds */
+    g_p1_fail_nvm_write = 1;
+    flen = mk_frag(frag, bl1.n, 0u, 1u, 0u, bl1.b, bl1.n);
+    CHECK_EQ(cfg_on_fragment(&g_ctx, frag, flen, &ack), SITDBG_OK);
+    CHECK_EQ(ack.result, (uint8_t)SIT_CFG_ACK_NVM_WRITE);
+    CHECK_EQ(g_ctx.task.ack_cache.valid, 0u);
+
+    g_p1_fail_nvm_write = 0;
+    CHECK_EQ(cfg_on_fragment(&g_ctx, frag, flen, &ack), SITDBG_OK);
+    CHECK_EQ(ack.result, (uint8_t)SIT_CFG_ACK_OK);
+    CHECK_EQ(g_ctx.task.ack_cache.valid, 1u);
+    CHECK_EQ(g_ctx.task.ack_cache.seq, 401u);
+
+    /* 2) Starting a new partial download (seq=402) must NOT clobber ack_cache.seq */
+    half = bl2.n / 2u;
+    flen = mk_frag(frag, bl2.n, 0u, 2u, 0u, bl2.b, half);
+    CHECK_EQ(cfg_on_fragment(&g_ctx, frag, flen, &ack), SITDBG_OK);
+    CHECK_EQ(ack.seq, 402u);
+    CHECK_EQ(g_ctx.task.ack_cache.seq, 401u);
+
+    CHECK_EQ(plat_pc_unbind(&tag), 0);
+}
+
+/* P1-9: 0x14 reports effective bp_limit when init.bp_limit == 0, and reports
+ * SIT_DBG_STATE_FAULT after unknown PC hit. */
+static void test_p1_status_bp_limit_and_fault(void)
+{
+    spec_t sp;
+    blob_t bl;
+    sitdbg_init_cfg_t ic;
+    uint8_t p[SIT_DBG_STATUS_LEN];
+
+    /* SAFE_MODE with bp_limit == 0 -> status reports platform count (5) */
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    ic.bp_limit = 0u;
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+    CHECK_EQ(status_build_payload(&g_ctx, p, sizeof(p)), (uint32_t)SIT_DBG_STATUS_LEN);
+    CHECK_EQ(p[8], 5u);
+
+    /* RUN with bp_limit == 0 -> status reports 5; exc unknown PC -> FAULT */
+    spec_default(&sp);
+    bl_build(&bl, &sp, 316u);
+    nvm_put_slot(0u, &bl);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(status_build_payload(&g_ctx, p, sizeof(p)), (uint32_t)SIT_DBG_STATUS_LEN);
+    CHECK_EQ(p[8], 5u);
+    CHECK_EQ(p[4], (uint8_t)SIT_DBG_STATE_RUN);
+
+    sitdbg_hook_entry_exc(&g_ctx, NULL);   /* plat_exc_get_pc returns 0 -> pp < 0 */
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_FAULT);
+    CHECK_EQ(status_build_payload(&g_ctx, p, sizeof(p)), (uint32_t)SIT_DBG_STATUS_LEN);
+    CHECK_EQ(p[4], (uint8_t)SIT_DBG_STATE_FAULT);
+}
+
+/* ==================================================================
+ * N: TS19f-3 P2 validation, classifier, arithmetic, and NVM tests
+ * ================================================================== */
+
+/* P2-1: sample on disabled PP, dup write/wave slot, bad wave_type/inject_mode,
+ * and trailing garbage bytes in config payload must all be rejected. */
+static void test_p2_cfg_validation_gaps(void)
+{
+    spec_t sp;
+    blob_t bl;
+    sitdbg_init_cfg_t ic;
+
+    init_cfg_default(&ic);
+
+    /* 1) Sample for this CPU referencing a disabled point -> E_ACTION_PP */
+    spec_default(&sp);
+    sp.p_en[3] = 0u;
+    sp.s_pp[0] = 3u;
+    sp.s_cpu[0] = 0u;
+    bl_build(&bl, &sp, 320u);
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    g_ctx.init = ic;
+    CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_ACTION_PP);
+
+    /* 2) Duplicate write R3 slot -> E_SLOT */
+    spec_default(&sp);
+    sp.write_cnt = 2u;
+    sp.w_addr[1] = 0x00401008u;
+    sp.w_type[1] = (uint8_t)SIT_TYPE_U32;
+    sp.w_width[1] = 4u;
+    sp.w_target[1] = 99u;
+    sp.w_start[1] = 1u;
+    sp.w_end[1] = 5u;
+    sp.w_pp[1] = 2u;
+    sp.w_slot[1] = sp.w_slot[0];
+    bl_build(&bl, &sp, 321u);
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    g_ctx.init = ic;
+    CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_SLOT);
+
+    /* 3) Duplicate wave R4 slot -> E_SLOT */
+    spec_default(&sp);
+    sp.wave_cnt = 2u;
+    sp.v_wave[1] = (uint8_t)SITDBG_WAVE_STEP;
+    sp.v_type[1] = (uint8_t)SIT_TYPE_U32;
+    sp.v_width[1] = 4u;
+    sp.v_amp[1] = 0x00010000u;
+    sp.v_freq[1] = 1u;
+    sp.v_freq_end[1] = 1u;
+    sp.v_start[1] = 1u;
+    sp.v_end[1] = 5u;
+    sp.v_addr[1] = 0x0040100Cu;
+    sp.v_inject[1] = 0u;
+    sp.v_pp[1] = 0u;
+    sp.v_slot[1] = sp.v_slot[0];
+    bl_build(&bl, &sp, 322u);
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    g_ctx.init = ic;
+    CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_SLOT);
+
+    /* 4) Bad wave_type (0 or 9) and bad inject_mode (2) -> E_TYPE */
+    spec_default(&sp);
+    sp.v_wave[0] = 0u;
+    bl_build(&bl, &sp, 323u);
+    CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_TYPE);
+
+    spec_default(&sp);
+    sp.v_inject[0] = 2u;
+    bl_build(&bl, &sp, 324u);
+    CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_TYPE);
+
+    /* 5) Trailing garbage byte in payload -> E_LENGTH */
+    spec_default(&sp);
+    bl_build(&bl, &sp, 325u);
+    {
+        uint16_t plen = (uint16_t)(rd16_at(bl.b + SIT_CFG_OFF_PAYLOAD_LEN) + 1u);
+        uint16_t crc;
+        bl.b[SIT_CFG_OFF_PAYLOAD_LEN] = (uint8_t)(plen >> 8);
+        bl.b[SIT_CFG_OFF_PAYLOAD_LEN + 1u] = (uint8_t)plen;
+        bl.b[SIT_CFG_HEAD_LEN + plen - 1u] = 0xEEu;
+        crc = crc16_ccitt(bl.b, (size_t)SIT_CFG_HEAD_LEN + (size_t)plen);
+        bl.b[SIT_CFG_HEAD_LEN + plen] = (uint8_t)(crc >> 8);
+        bl.b[SIT_CFG_HEAD_LEN + plen + 1u] = (uint8_t)crc;
+        bl.n = (uint32_t)SIT_CFG_HEAD_LEN + (uint32_t)plen + 2u;
+        CHECK_EQ(cfg_parse_blob(&g_ctx, bl.b, bl.n), SITDBG_CFG_E_LENGTH);
+    }
+}
+
+/* P2-3: sitdbg_is_core_cmd and cmd_dispatch agree on 0x07 and unknown cmds */
+static void test_p2_unknown_cmd_classifier(void)
+{
+    uint8_t f[64];
+    uint8_t tx[128];
+    sitdbg_init_cfg_t ic;
+    uint32_t len;
+
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    g_ctx.init = ic;
+
+    /* 0x07 is host passthrough in BOTH classifier and cmd_dispatch */
+    len = mk_cmd(f, (uint8_t)SIT_CMD_TIME_ELAPSED, 0u, NULL, 0u);
+    CHECK_EQ(sitdbg_is_core_cmd(f, len), 0);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 1);
+
+    /* 0x15 (cancel structure) is host passthrough in BOTH classifier and cmd_dispatch */
+    len = mk_cmd(f, (uint8_t)SIT_CMD_CANCEL_STRUCTURE, 0u, NULL, 0u);
+    CHECK_EQ(sitdbg_is_core_cmd(f, len), 0);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 1);
+
+    /* Unknown 0x99 is core (1) in classifier and answered UNSUPPORTED */
+    len = mk_cmd(f, 0x99u, 0u, NULL, 0u);
+    CHECK_EQ(sitdbg_is_core_cmd(f, len), 1);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    CHECK_EQ(g_ctx.diag.rx_unknown, 1u);
+    {
+        const uint32_t n = plat_pc_last_tx(tx, sizeof(tx));
+        CHECK(n > 0u);
+        CHECK_EQ(reply_byte(tx, n, 0u), 'U');
+    }
+}
+
+/* P2-5: wave arithmetic boundary guards (INT32_MIN tri, width 0 sat) */
+static void test_p2_wave_bounds(void)
+{
+    sitdbg_wave_t w;
+    wave_slot_t s;
+
+    memset(&w, 0, sizeof(w));
+    memset(&s, 0, sizeof(s));
+    w.wave_type = (uint8_t)SITDBG_WAVE_TRI;
+    w.amp = 0x80000000u;                   /* INT32_MIN: must not UB */
+    s.dir_q16 = SITDBG_Q16_ONE;
+    s.tri_step_q16 = 65536;
+    wave_slot_advance(&w, &s);
+    CHECK_EQ(s.tri_value_q16, 65536);
+
+    CHECK_EQ(sat_i64_to_var_raw(123, (uint8_t)SIT_TYPE_I32, 0u), 0u);
+    CHECK_EQ(sat_i64_to_var_raw(123, (uint8_t)SIT_TYPE_U32, 5u), 0u);
+}
+
+/* P2-6: nvm_verify_slot_blob matches committed [16 B hdr][blob] slot;
+ * one valid + one corrupt slot clears cfg_err_code; legacy bad slot records it */
+static void test_p2_nvm_verify_and_err_code(void)
+{
+    spec_t sp;
+    blob_t bl;
+    blob_t bad;
+    sitdbg_init_cfg_t ic;
+
+    spec_default(&sp);
+    bl_build(&bl, &sp, 330u);
+    bad = bl;
+    bad.b[bad.n - 1u] ^= 0xFFu;            /* corrupt CRC */
+
+    /* 1) Legacy bad slot alone -> SAFE_MODE with cfg_err_code == E_CRC */
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    nvm_put_slot(0u, &bad);
+    init_cfg_default(&ic);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+    CHECK_EQ(g_ctx.diag.cfg_err_code, (uint32_t)SITDBG_CFG_E_CRC);
+
+    /* 2) Slot 0 valid + Slot 1 corrupt -> boots from slot 0 and clears cfg_err_code */
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    nvm_put_slot_hdr(0u, &bl, 3u);
+    nvm_put_slot_hdr(1u, &bad, 4u);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(g_ctx.diag.nvm_pick, 1u);
+    CHECK_EQ(g_ctx.diag.cfg_err_code, 0u);
+
+    /* 3) nvm_verify_slot_blob verifies a committed headed slot */
+    CHECK_EQ(nvm_commit_blob(&g_ctx, bl.b, bl.n), (int)SIT_CFG_ACK_OK);
+    CHECK_EQ(nvm_verify_slot_blob(&g_ctx, 1u, bl.b, bl.n), SITDBG_OK);
+    CHECK_EQ(nvm_verify_slot_blob(&g_ctx, 1u, bad.b, bad.n), SITDBG_E_IO);
+}
+
+/* ==================================================================
+ * O: TS19g-1 host bridge / plat_pc rebind & addr-gate regression
+ * ================================================================== */
+
+static int g1_dummy_mem_rd(void *u, uint32_t addr, uint8_t w, uint32_t *out)
+{
+    (void)u; (void)addr; (void)w;
+    if (out != NULL) {
+        *out = 0u;
+    }
+    return 0;
+}
+
+static int g1_dummy_mem_wr(void *u, uint32_t addr, uint8_t w, uint32_t val)
+{
+    (void)u; (void)addr; (void)w; (void)val;
+    return 0;
+}
+
+static int g1_dummy_premap(void *u, uint32_t addr, uint32_t w)
+{
+    (void)u; (void)addr; (void)w;
+    return 0;
+}
+
+static void g1_dummy_hook(void *frame, void *ctx)
+{
+    (void)frame; (void)ctx;
+}
+
+static void test_ts19g1_rebind_and_addr_gate(void)
+{
+    int tag_inst = 0;
+    void *u = (void *)&tag_inst;
+    plat_pc_host_t ops;
+
+    memset(&ops, 0, sizeof(ops));
+    ops.mem_read = g1_dummy_mem_rd;
+    ops.mem_write = g1_dummy_mem_wr;
+    ops.mem_premap = g1_dummy_premap;
+
+    CHECK_EQ(plat_pc_bind(u, &ops), 0);
+    /* Before install / SAFE_MODE: no address is enabled */
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 0);
+    CHECK_EQ(plat_dbgreg_set_addr(u, 0u, 0x00001000u), 0);
+    CHECK_EQ(plat_dbgreg_enable(u, 0u), 0);
+    /* Still 0 until hook is installed */
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 0);
+
+    CHECK_EQ(plat_hook_install(u, g1_dummy_hook, NULL), 0);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 1);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001010u), 0);
+
+    /* Add ch 1, then simulate FAULT disable_all */
+    CHECK_EQ(plat_dbgreg_set_addr(u, 1u, 0x00001040u), 0);
+    CHECK_EQ(plat_dbgreg_enable(u, 1u), 0);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001040u), 1);
+    plat_hook_disable_all(u);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 0);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001040u), 0);
+
+    /* Record a hook violation and custom dbg_count=3, then rebind (power cycle) */
+    CHECK_EQ(plat_pc_set_dbgreg_count_ex(u, 3u), 0);
+    CHECK_EQ(plat_dbgreg_enable(u, 0u), 0);
+    plat_hook_trace_enter(u);
+    plat_log(u, (uint8_t)SITDBG_LOG_INFO, "trigger violation");
+    plat_hook_trace_exit(u);
+    CHECK_EQ(plat_pc_hook_violations_ex(u), 1u);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 1);
+
+    /* Rebind resets dbg regs, hook_installed, violations, while keeping dbg_count=3 */
+    CHECK_EQ(plat_pc_bind(u, &ops), 0);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x00001000u), 0);
+    CHECK_EQ(plat_pc_hook_violations_ex(u), 0u);
+    CHECK_EQ(plat_dbgreg_count(u), 3u);
+
+    CHECK_EQ(plat_pc_unbind(u), 0);
+}
+
+/* ==================================================================
+ * P: Step U1 simulation allow_cfg_in_run
+ * ================================================================== */
+
+static void test_cfg_allow_in_run(void)
+{
+    spec_t sp;
+    blob_t bl;
+    uint8_t frag[1500];
+    uint8_t f[1600];
+    uint8_t tx[1600];
+    sitdbg_init_cfg_t ic;
+    uint32_t flen;
+    uint32_t len;
+    sitdbg_cmd_frame_t rf;
+
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    memset(&g_ctx, 0, sizeof(g_ctx));
+
+    spec_default(&sp);
+    bl_build(&bl, &sp, 0x61u);
+    nvm_put_slot(0u, &bl);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_RUN);
+    CHECK_EQ(g_ctx.cfg.seq, 0x61u);
+    CHECK_EQ(g_ctx.init.allow_cfg_in_run, 0u);
+
+    /* allow_cfg_in_run == 0 -> strict Q-06 rejects 0x12 with BUSY */
+    bl_build(&bl, &sp, 0x62u);
+    flen = mk_frag(frag, bl.n, 0u, 1u, 0u, bl.b, bl.n);
+    len = mk_cmd(f, (uint8_t)SIT_CMD_CFG_DOWNLOAD, 0u, frag, flen);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    {
+        const uint32_t n = plat_pc_last_tx(tx, sizeof(tx));
+        CHECK_EQ(proto_decode_cmd_frame(tx, n, &rf), 0);
+        CHECK_EQ((uint8_t)rf.payload[3], (uint8_t)SIT_CFG_ACK_BUSY);
+    }
+
+    /* allow_cfg_in_run == 1 -> commits to inactive slot, active seq unchanged */
+    g_ctx.init.allow_cfg_in_run = 1u;
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    {
+        const uint32_t n = plat_pc_last_tx(tx, sizeof(tx));
+        CHECK_EQ(proto_decode_cmd_frame(tx, n, &rf), 0);
+        CHECK_EQ((uint8_t)rf.payload[3], (uint8_t)SIT_CFG_ACK_OK);
+        CHECK_EQ((uint16_t)(((uint16_t)rf.payload[4] << 8) | rf.payload[5]),
+                 (uint16_t)SIT_CFG_ACK_FRAG_COMMIT);
+    }
+    CHECK_EQ(g_ctx.cfg.seq, 0x61u);
+    CHECK_EQ(g_ctx.diag.nvm_gen, 1u);
+    CHECK_EQ(sizeof(sitdbg_ctx_t), (size_t)93480u);
+}
+
+/* ==================================================================
+ * Q: Step U3 normal-mode restore (GSE bypass / soft_stop / empty cfg)
+ * ================================================================== */
+
+static int      s_u3_gse = 1;
+static uint8_t  s_u3_blob[512];
+static uint32_t s_u3_blob_len = 0u;
+static uint32_t s_u3_boot = 0u;
+
+static int u3_di_gse(void *u)
+{
+    (void)u;
+    return s_u3_gse;
+}
+
+static int u3_nvm_rd(void *u, uint8_t slot, uint8_t *buf, uint32_t cap,
+                     uint32_t *out_len)
+{
+    (void)u;
+    if (slot != 0u || s_u3_blob_len == 0u || s_u3_blob_len > cap) {
+        return -1;
+    }
+    memcpy(buf, s_u3_blob, (size_t)s_u3_blob_len);
+    *out_len = s_u3_blob_len;
+    return 0;
+}
+
+static int u3_nvm_boot(void *u, uint32_t *out)
+{
+    (void)u;
+    *out = ++s_u3_boot;
+    return 0;
+}
+
+static void test_u3_normal_restore(void)
+{
+    int u3_tag = 0;
+    void *u = (void *)&u3_tag;
+    plat_pc_host_t ops;
+    spec_t sp;
+    blob_t bl;
+    sitdbg_init_cfg_t ic;
+    uint32_t val = 0u;
+    uint32_t w0 = 0u;
+    uint32_t e0 = 0u;
+    uint8_t frag[1500];
+    uint8_t f[1600];
+    uint8_t tx[1600];
+    uint8_t st[64];
+    uint32_t flen;
+    uint32_t len;
+    sitdbg_cmd_frame_t rf;
+    uint8_t pp;
+
+    /* 1) GSE=0 bypasses NVM and enters SAFE_MODE without cfg_reject */
+    spec_default(&sp);
+    bl_build(&bl, &sp, 0x71u);
+    CHECK(bl.n <= (uint32_t)sizeof(s_u3_blob));
+    memcpy(s_u3_blob, bl.b, (size_t)bl.n);
+    s_u3_blob_len = bl.n;
+    s_u3_boot = 0u;
+    s_u3_gse = 0;
+
+    memset(&ops, 0, sizeof(ops));
+    ops.mem_read = g1_dummy_mem_rd;
+    ops.mem_write = g1_dummy_mem_wr;
+    ops.mem_premap = g1_dummy_premap;
+    ops.nvm_read = u3_nvm_rd;
+    ops.nvm_boot_seq = u3_nvm_boot;
+    ops.di_gse = u3_di_gse;
+    CHECK_EQ(plat_pc_bind(u, &ops), 0);
+
+    init_cfg_default(&ic);
+    ic.plat_user = u;
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_E_NOCFG);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_SAFE_MODE);
+    CHECK_EQ(g_ctx.cfg.loaded, 0u);
+    CHECK_EQ(g_ctx.disp.registered_mask, 0u);
+    CHECK_EQ(g_ctx.diag.cfg_reject, 0u);
+    CHECK_EQ(g_ctx.diag.cfg_err_code, 0u);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x1000u), 0);
+
+    /* GSE=1 loads normally */
+    s_u3_gse = 1;
+    CHECK_EQ(plat_pc_bind(u, &ops), 0);
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_RUN);
+    CHECK_EQ(g_ctx.cfg.loaded, 1u);
+    CHECK_EQ(plat_pc_is_addr_enabled(u, 0x1000u), 1);
+    CHECK_EQ(plat_pc_unbind(u), 0);
+
+    /* 2) soft_stop immediately disables hw bps and restores WR_ACTIVE shadow; go re-enables */
+    plat_pc_reset_all();
+    plat_pc_clear_nvm();
+    init_cfg_default(&ic);
+    spec_default(&sp);
+    sp.write_cnt = 1u;
+    sp.w_addr[0] = 0x00401020u;
+    sp.w_type[0] = (uint8_t)SIT_TYPE_U16;
+    sp.w_width[0] = 2u;
+    sp.w_target[0] = 999u;
+    sp.w_start[0] = 1u;
+    sp.w_end[0] = 10u;
+    sp.w_pp[0] = 2u;
+    sp.w_slot[0] = 0u;
+    bl_build(&bl, &sp, 0x81u);
+    nvm_put_slot(0u, &bl);
+
+    CHECK_EQ(plat_mem_premap_range(NULL, 0x00401020u, 2u), 0);
+    CHECK_EQ(plat_mem_write(NULL, 0x00401020u, 2u, 123u), 0);
+
+    memset(&g_ctx, 0, sizeof(g_ctx));
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(g_ctx.r3[0].shadow, 123u);
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_ACTIVE);
+    CHECK_EQ(plat_pc_is_addr_enabled(NULL, 0x1020u), 1);
+
+    for (pp = 0u; pp < 5u; ++pp) {
+        sitdbg_hook_entry_pc(&g_ctx, pp);
+    }
+    CHECK_EQ(plat_mem_read(NULL, 0x00401020u, 2u, &val), 0);
+    CHECK_EQ(val, 999u);
+
+    CHECK_EQ(sitdbg_cmd_soft_stop(&g_ctx), SITDBG_OK);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_STOP);
+    CHECK_EQ(g_ctx.r1.go_released, 0u);
+    CHECK_EQ(plat_pc_is_addr_enabled(NULL, 0x1000u), 0);
+    CHECK_EQ(plat_pc_is_addr_enabled(NULL, 0x1020u), 0);
+    CHECK_EQ(plat_mem_read(NULL, 0x00401020u, 2u, &val), 0);
+    CHECK_EQ(val, 123u);
+    CHECK_EQ(g_ctx.r3[0].state, (uint8_t)WR_DONE);
+
+    CHECK_EQ(sitdbg_cmd_go(&g_ctx), SITDBG_OK);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_RUN);
+    CHECK_EQ(plat_pc_is_addr_enabled(NULL, 0x1020u), 1);
+
+    /* 3) Empty 26 B WKC1 config -> reboot SAFE_MODE, 0 reg writes, 0 TxFrame, open gate */
+    CHECK_EQ(sitdbg_cmd_soft_stop(&g_ctx), SITDBG_OK);
+    memset(&sp, 0, sizeof(sp));
+    bl_build(&bl, &sp, 0x99u);
+    CHECK_EQ(bl.n, 26u);
+    flen = mk_frag(frag, bl.n, 0u, 1u, 0u, bl.b, bl.n);
+    len = mk_cmd(f, (uint8_t)SIT_CMD_CFG_DOWNLOAD, 0u, frag, flen);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    {
+        const uint32_t n = plat_pc_last_tx(tx, sizeof(tx));
+        CHECK_EQ(proto_decode_cmd_frame(tx, n, &rf), 0);
+        CHECK_EQ((uint8_t)rf.payload[3], (uint8_t)SIT_CFG_ACK_OK);
+        CHECK_EQ((uint16_t)(((uint16_t)rf.payload[4] << 8) | rf.payload[5]),
+                 (uint16_t)SIT_CFG_ACK_FRAG_COMMIT);
+    }
+
+    plat_hook_disable_all(NULL);
+    w0 = plat_pc_dbgreg_written();
+    e0 = plat_pc_dbgreg_enabled();
+    CHECK_EQ(sitdbg_early_init(&g_ctx, &ic), SITDBG_OK);
+    CHECK_EQ(plat_pc_dbgreg_written(), w0);
+    CHECK_EQ(plat_pc_dbgreg_enabled(), e0);
+    CHECK_EQ(g_ctx.cfg.loaded, 0u);
+    CHECK_EQ(g_ctx.cfg.seq, 0x99u);
+    CHECK_EQ(g_ctx.diag.state, (uint8_t)SITDBG_ST_SAFE_MODE);
+    CHECK_EQ(g_ctx.disp.registered_mask, 0u);
+    CHECK_EQ(plat_pc_is_addr_enabled(NULL, 0x1000u), 0);
+    CHECK_EQ(tx_build_frame(&g_ctx, tx, (uint32_t)sizeof(tx)), 0u);
+
+    CHECK_EQ(status_build_payload(&g_ctx, st, (uint32_t)sizeof(st)),
+             (uint32_t)SIT_DBG_STATUS_LEN);
+    CHECK_EQ(st[4], (uint8_t)SIT_DBG_STATE_SAFE_MODE);
+    CHECK_EQ(st[5], (uint8_t)SIT_DBG_FLAG_SAFE_MODE);
+    CHECK_EQ(st[7], 0u);
+    CHECK_EQ(((uint32_t)st[17] << 24) | ((uint32_t)st[18] << 16)
+             | ((uint32_t)st[19] << 8) | (uint32_t)st[20], 0x99u);
+
+    /* Strict Q-06 (allow_cfg_in_run == 0) accepts next config from normal SAFE_MODE */
+    spec_default(&sp);
+    bl_build(&bl, &sp, 0xAAu);
+    flen = mk_frag(frag, bl.n, 0u, 1u, 0u, bl.b, bl.n);
+    len = mk_cmd(f, (uint8_t)SIT_CMD_CFG_DOWNLOAD, 0u, frag, flen);
+    CHECK_EQ(sitdbg_on_udp_rx(&g_ctx, f, len), 0);
+    {
+        const uint32_t n = plat_pc_last_tx(tx, sizeof(tx));
+        CHECK_EQ(proto_decode_cmd_frame(tx, n, &rf), 0);
+        CHECK_EQ((uint8_t)rf.payload[3], (uint8_t)SIT_CFG_ACK_OK);
+    }
+    CHECK_EQ(sizeof(sitdbg_ctx_t), (size_t)93480u);
+}
+
+/* ==================================================================
  * main
  * ================================================================== */
 int main(void)
@@ -2057,6 +3072,36 @@ int main(void)
     test_status_state_priority();
     test_degrade_after_8_missed();
     test_status_chain_degraded();
+
+    /* TS19f-1 P0 regression tests */
+    test_p0_poll_tx_order_and_incomplete();
+    test_p0_post_seqlock_drop();
+    test_p0_cfg_recv_short_total_len();
+    test_p0_adr5_ch_and_ctx_size();
+
+    /* TS19f-2 P1 regression tests */
+    test_p1_hook_trace_tls();
+    test_p1_r1_flags_derived();
+    test_p1_duty_mask_and_scalar_sample();
+    test_p1_go_manual_warn_and_q48();
+    test_p1_wave_three_state();
+    test_p1_cfg_recv_idempotency_cache();
+    test_p1_status_bp_limit_and_fault();
+
+    /* TS19f-3 P2 regression tests */
+    test_p2_cfg_validation_gaps();
+    test_p2_unknown_cmd_classifier();
+    test_p2_wave_bounds();
+    test_p2_nvm_verify_and_err_code();
+
+    /* TS19g-1 host bridge / plat_pc regression tests */
+    test_ts19g1_rebind_and_addr_gate();
+
+    /* Step U1: simulation allow_cfg_in_run option (default 0 = strict Q-06) */
+    test_cfg_allow_in_run();
+
+    /* Step U3: GSE bypass, soft_stop restore/disable, empty config SAFE_MODE */
+    test_u3_normal_restore();
 
     printf("TESTS: %d/%d\n", g_total - g_fail, g_total);
     return (g_fail == 0) ? 0 : 1;

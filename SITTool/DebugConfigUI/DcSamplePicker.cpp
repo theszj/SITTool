@@ -333,9 +333,11 @@ DcSamplePicker::~DcSamplePicker()
 
 void DcSamplePicker::buildUi()
 {
-	setWindowTitle(m_showPlotConfig
-		? QString::fromLocal8Bit("选择变量（来自调试配置的采集参数）")
-		: QString::fromLocal8Bit("变量配置（仅限动态分析中已选择的变量）"));
+	setWindowTitle(!m_titleOverride.isEmpty()
+		? m_titleOverride
+		: (m_showPlotConfig
+			? QString::fromLocal8Bit("选择变量（来自调试配置的采集参数）")
+			: QString::fromLocal8Bit("变量配置（仅限动态分析中已选择的变量）")));
 	resize(920, 600);
 
 	QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -565,7 +567,7 @@ void DcSamplePicker::buildTable()
 		m_cpuChecks.at(i)->setEnabled(!empty);
 	}
 	mp_emptyTip->setVisible(empty);
-	mp_btnGotoConfig->setVisible(empty);
+	mp_btnGotoConfig->setVisible(empty && !m_hideGotoConfig);
 
 	m_visibleCount = n;
 	updateSummary();
@@ -754,6 +756,21 @@ int DcSamplePicker::plotCols() const
 bool DcSamplePicker::plotImmediately() const
 {
 	return (mp_plotNowBox != nullptr) && mp_plotNowBox->isChecked();
+}
+
+void DcSamplePicker::setDialogTitle(const QString &title)
+{
+	m_titleOverride = title;
+	setWindowTitle(title);
+}
+
+void DcSamplePicker::setHideGotoConfig(bool hide)
+{
+	m_hideGotoConfig = hide;
+	if (hide && mp_btnGotoConfig != nullptr)
+	{
+		mp_btnGotoConfig->setVisible(false);
+	}
 }
 
 void DcSamplePicker::setPlotState(bool compareMode, int rows, int cols)

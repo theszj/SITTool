@@ -42,6 +42,12 @@ public:
 	size_t readBytes(uint32_t addr, uint8_t *dst, size_t len);
 	size_t writeBytes(uint32_t addr, const uint8_t *src, size_t len);
 
+	/* TS19g-1：非分配读写（仅访问已映射页；任一字节未映射即返回 false，
+	   不建页、不改 m_pages 树结构、不写 m_unmappedReads）。启动期 premapRange
+	   完成后页表冻结，可供控制律钩子与调试任务线程无锁并发访问。 */
+	bool readMapped(uint32_t addr, uint8_t *dst, size_t len) const;
+	bool writeMapped(uint32_t addr, const uint8_t *src, size_t len);
+
 	/* TS19b-3：预建页、不写内容。目标机上变量没有"页分配"这回事，
 	   但仿真的 pageForWrite 会在首次写时 new 一块 —— 钩子路径不允许分配，
 	   所以上电时按配置把 [addr, addr+width) 整段先建出来（对应 Q-15）。 */

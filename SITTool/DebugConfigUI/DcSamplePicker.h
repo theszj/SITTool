@@ -85,6 +85,10 @@ public:
 	/* 打开前把绘图界面当前的模式/行列喂进来，弹窗默认值与界面对齐（只影响默认值） */
 	void setPlotState(bool compareMode, int rows, int cols);
 
+	/* 回放选变量用：自定义标题 / 隐藏空态「去调试配置页」跳转按钮 */
+	void setDialogTitle(const QString &title);
+	void setHideGotoConfig(bool hide);
+
 	/* 预勾选（绘图界面「变量配置」入口用）：key = preselectKey(cpuFullName, addr)
 	   注意：构造时表格已建好，所以这里是"补勾"，不是只存一个待用集合。 */
 	static QString preselectKey(const QString &cpuFullName, quint32 addr);
@@ -112,6 +116,8 @@ private:
 
 	bool m_showPlotConfig = true;
 	bool m_gotoConfig = false;
+	QString m_titleOverride;
+	bool m_hideGotoConfig = false;
 	bool m_syncingHeader = false;		// 防止"改行勾选 → 刷表头 → 再改行"回环
 	int  m_visibleCount = 0;			// 当前可见行数（摘要/KPI 用）
 

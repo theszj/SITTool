@@ -15,12 +15,17 @@
 #include <QFont>
 #include <QBrush>
 #include <QColor>
+#include <QSpinBox>
+#include <QVariant>
 
 #include <algorithm>
 
 namespace
 {
-/* 列下标（加列时同步改 COL_COUNT） */
+/* 列下标（加列时同步改 COL_COUNT）
+   可见 5 列：程序点号 / 地址 / 地址来源 / 启用 / 说明；
+   COL_PRIO、COL_INSN 保留为隐藏列（既有行原值随表带回，新增行写默认值）；
+   用途（role）列已删除，原值存「程序点号」格的 Qt::UserRole。 */
 enum
 {
 	COL_PP_ID = 0,
@@ -28,11 +33,14 @@ enum
 	COL_SRC,
 	COL_ENABLE,
 	COL_PRIO,
-	COL_ROLE,
 	COL_INSN,
 	COL_DESC,
 	COL_COUNT
 };
+
+/* 协议 SIT_CFG_PTS_MAX = 16；PlatformProfile.breakpoint.limit 为 0（未设定）时界面默认 5 */
+const int kMaxPointLimit = 16;
+const int kDefaultPointLimit = 5;
 
 QFont tableFont()
 {
@@ -69,10 +77,11 @@ bool parseAddr(const QString &text, uint32_t *out)
 }
 }
 
-PointTableEditor::PointTableEditor(const std::vector<ProfilePoint> &points, QWidget *parent)
+PointTableEditor::PointTableEditor(const std::vector<ProfilePoint> &points, uint32_t breakpointLimit, QWidget *parent)
 	: QDialog(parent)
 {
 	m_points = points;
+	m_initialBreakpointLimit = breakpointLimit;
 
 	initUi();
 
@@ -102,6 +111,30 @@ void PointTableEditor::initUi()
 	toolLayout->addWidget(mp_btnAdd);
 	toolLayout->addWidget(mp_btnDel);
 	toolLayout->addStretch();
+
+	/* 最大程序点个数（1~16）：打开时取 PlatformProfile.breakpoint.limit，0（未设定）按 5 显示；
+	   新增/确定时按该值拦截，确认后写回 XML 的 <Breakpoint limit="N"/>。 */
+	QLabel *maxLabel = new QLabel(QString::fromLocal8Bit("最大程序点个数："), this);
+	mp_spinMaxPoints = new QSpinBox(this);
+	mp_spinMaxPoints->setRange(1, kMaxPointLimit);
+	mp_spinMaxPoints->setMinimumWidth(70);
+	mp_spinMaxPoints->setToolTip(QString::fromLocal8Bit(
+		"程序点总行数不得超过该值；范围 1~%1（对应协议 SIT_CFG_PTS_MAX）").arg(kMaxPointLimit));
+	{
+		int limit = (int)m_initialBreakpointLimit;
+		if (limit <= 0)
+		{
+			limit = kDefaultPointLimit;
+		}
+		if (limit > kMaxPointLimit)
+		{
+			limit = kMaxPointLimit;
+		}
+		mp_spinMaxPoints->setValue(limit);
+	}
+	toolLayout->addWidget(maxLabel);
+	toolLayout->addWidget(mp_spinMaxPoints);
+
 	mainLayout->addLayout(toolLayout);
 
 	// 表格
@@ -112,10 +145,12 @@ void PointTableEditor::initUi()
 			<< QString::fromLocal8Bit("地址来源")
 			<< QString::fromLocal8Bit("启用")
 			<< QString::fromLocal8Bit("优先级")
-			<< QString::fromLocal8Bit("用途")
 			<< QString::fromLocal8Bit("指令类型")
 			<< QString::fromLocal8Bit("说明");
 	mp_table->setHorizontalHeaderLabels(headers);
+	/* 优先级与指令类型列界面上隐藏（既有行保留原值、新增行写默认值），用途列已删除 */
+	mp_table->setColumnHidden(COL_PRIO, true);
+	mp_table->setColumnHidden(COL_INSN, true);
 	mp_table->setSelectionBehavior(QAbstractItemView::SelectRows);
 	mp_table->setSelectionMode(QAbstractItemView::ExtendedSelection);
 	mp_table->verticalHeader()->setDefaultSectionSize(28);
@@ -125,9 +160,10 @@ void PointTableEditor::initUi()
 
 	// 说明
 	QLabel *hint = new QLabel(QString::fromLocal8Bit(
-		"红底 = 该点地址不可用（地址为 0，或「地址来源」不是 verified）；鼠标悬停在红格上看具体原因。\n"
-		"addr 填飞控方给出的指令地址（0x…）；addrSource 选 verified 才能通过地址门禁；"
-		"ppId 取值 0~15 且不能重复；note 属性在写回时按 ppId 原样保留。"));
+		"红底 = 该点地址不可用（地址为 0，或「地址来源」不是「已核对可用」）；鼠标悬停在红格上看具体原因。\n"
+		"「地址」填飞控方给出的指令地址（0x…）；「地址来源」选「已核对可用」才能通过地址门禁；"
+		"「程序点号」取值 0~15 且不能重复；备注在写回时按程序点号原样保留。\n"
+		"程序点总行数不能超过「最大程序点个数」（1~16）。"));
 	hint->setWordWrap(true);
 	mainLayout->addWidget(hint);
 
@@ -143,8 +179,17 @@ void PointTableEditor::initUi()
 	connect(buttonBox, &QDialogButtonBox::rejected, this, &PointTableEditor::reject);
 
 	connect(mp_btnAdd, &QPushButton::clicked, this, [this]() {
-		// 新行 ppId 取"现有最大值 + 1"，省得用户先算
-		int nextId = 0;
+		// 新增前按「最大程序点个数」拦截（按表格总行数，不区分是否为空行）
+		const int maxPoints = mp_spinMaxPoints->value();
+		if (mp_table->rowCount() >= maxPoints)
+		{
+			QMessageBox::warning(this, QString::fromLocal8Bit("程序点表"),
+				QString::fromLocal8Bit("已达到最大程序点个数（%1 个），无法继续新增").arg(maxPoints));
+			return;
+		}
+
+		// 新行 ppId 取 0~15 内最小未占用编号，避免有高编号（如 15）时递增越界
+		QSet<int> usedIds;
 		for (int r = 0; r < mp_table->rowCount(); r++)
 		{
 			const QTableWidgetItem *item = mp_table->item(r, COL_PP_ID);
@@ -154,14 +199,19 @@ void PointTableEditor::initUi()
 			}
 			bool ok = false;
 			const int id = item->text().trimmed().toInt(&ok);
-			if (ok && id >= nextId)
+			if (ok && id >= 0 && id < kMaxPointLimit)
 			{
-				nextId = id + 1;
+				usedIds.insert(id);
 			}
+		}
+		int nextId = 0;
+		while (usedIds.contains(nextId) && nextId < kMaxPointLimit - 1)
+		{
+			++nextId;
 		}
 
 		ProfilePoint point;
-		point.ppId = (uint8_t)((nextId > 255) ? 255 : nextId);
+		point.ppId = (uint8_t)nextId;
 		point.addr = 0;
 		point.addrSource = DC_ADDR_SRC_PLACEHOLDER;
 		point.enable = false;
@@ -181,7 +231,11 @@ void PointTableEditor::addRow(const ProfilePoint &point)
 	const int row = mp_table->rowCount();
 	mp_table->insertRow(row);
 
-	mp_table->setItem(row, COL_PP_ID, new QTableWidgetItem(QString::number(point.ppId)));
+	/* 用途列已删除：原 role 挂在「程序点号」格的 UserRole 上随行带回
+	   （既有行保留原值，新增行由 point.role="observe" 提供；写回 XML 时再取出）。 */
+	QTableWidgetItem *ppItem = new QTableWidgetItem(QString::number(point.ppId));
+	ppItem->setData(Qt::UserRole, QString::fromUtf8(point.role.c_str()));
+	mp_table->setItem(row, COL_PP_ID, ppItem);
 
 	/* 地址列标红：与「选择程序点」对话框同一个判据（dcPointAddrUsable），
 	   不满足就把原因写进 tooltip —— 只标红不说原因，用户根本不知道该改哪一格。 */
@@ -199,9 +253,9 @@ void PointTableEditor::addRow(const ProfilePoint &point)
 
 	QComboBox *srcBox = new QComboBox(mp_table);
 	srcBox->setFont(tableFont());
-	srcBox->addItem(QString::fromLatin1("placeholder"), (int)DC_ADDR_SRC_PLACEHOLDER);
-	srcBox->addItem(QString::fromLatin1("from-vendor"), (int)DC_ADDR_SRC_FROM_VENDOR);
-	srcBox->addItem(QString::fromLatin1("verified"), (int)DC_ADDR_SRC_VERIFIED);
+	srcBox->addItem(QString::fromLocal8Bit("占位地址（不可实机使用）"), (int)DC_ADDR_SRC_PLACEHOLDER);
+	srcBox->addItem(QString::fromLocal8Bit("飞控方提供（待现场核对）"), (int)DC_ADDR_SRC_FROM_VENDOR);
+	srcBox->addItem(QString::fromLocal8Bit("已核对可用"), (int)DC_ADDR_SRC_VERIFIED);
 	{
 		int index = srcBox->findData((int)point.addrSource);
 		if (index < 0)
@@ -218,7 +272,6 @@ void PointTableEditor::addRow(const ProfilePoint &point)
 	mp_table->setItem(row, COL_ENABLE, enableItem);
 
 	mp_table->setItem(row, COL_PRIO, new QTableWidgetItem(QString::number(point.prio)));
-	mp_table->setItem(row, COL_ROLE, new QTableWidgetItem(QString::fromUtf8(point.role.c_str())));
 	mp_table->setItem(row, COL_INSN, new QTableWidgetItem(QString::fromUtf8(point.insnKind.c_str())));
 	mp_table->setItem(row, COL_DESC, new QTableWidgetItem(QString::fromUtf8(point.desc.c_str())));
 }
@@ -261,9 +314,10 @@ bool PointTableEditor::collectFromTable(QString *errorText)
 
 		bool ok = false;
 		const int ppId = ppItem->text().trimmed().toInt(&ok);
-		if (!ok || ppId < 0 || ppId > 255)
+		if (!ok || ppId < 0 || ppId >= kMaxPointLimit)
 		{
-			*errorText = QString::fromLocal8Bit("第 %1 行：ppId 必须是 0~255 的整数").arg(r + 1);
+			*errorText = QString::fromLocal8Bit("第 %1 行：程序点号必须是 0~%2 的整数")
+				.arg(r + 1).arg(kMaxPointLimit - 1);
 			return false;
 		}
 		if (seenIds.contains(ppId))
@@ -305,12 +359,17 @@ bool PointTableEditor::collectFromTable(QString *errorText)
 		}
 		point.prio = (uint8_t)prio;
 
-		const QTableWidgetItem *roleItem = mp_table->item(r, COL_ROLE);
+		/* 用途列已从界面删除：原 role 存在程序点号格的 UserRole 里（既有行原值 / 新增行 observe） */
+		QString roleText = ppItem->data(Qt::UserRole).toString().trimmed();
+		if (roleText.isEmpty())
+		{
+			roleText = QString::fromLatin1("observe");
+		}
+		point.role = roleText.toUtf8().toStdString();
+
 		const QTableWidgetItem *insnItem = mp_table->item(r, COL_INSN);
 		const QTableWidgetItem *descItem = mp_table->item(r, COL_DESC);
 
-		point.role = (roleItem != nullptr) ? roleItem->text().trimmed().toUtf8().toStdString()
-										   : std::string("observe");
 		point.insnKind = (insnItem != nullptr) ? insnItem->text().trimmed().toUtf8().toStdString()
 											   : std::string("nop_anchor");
 		point.desc = (descItem != nullptr) ? descItem->text().trimmed().toUtf8().toStdString()
@@ -332,5 +391,21 @@ void PointTableEditor::onAccept()
 		return;
 	}
 
+	/* 用户可能把「最大程序点个数」调小到低于现有行数：确认时按有效行数再拦一次 */
+	const int maxPoints = mp_spinMaxPoints->value();
+	if ((int)m_points.size() > maxPoints)
+	{
+		QMessageBox::warning(this, QString::fromLocal8Bit("程序点表"),
+			QString::fromLocal8Bit("当前程序点总数（%1 个）已超过最大程序点个数（%2 个）。\n"
+								   "请删除多余行，或调大「最大程序点个数」后再确定。")
+				.arg((int)m_points.size()).arg(maxPoints));
+		return;
+	}
+
 	accept();
+}
+
+int PointTableEditor::maxPointCount() const
+{
+	return (mp_spinMaxPoints != nullptr) ? mp_spinMaxPoints->value() : kDefaultPointLimit;
 }

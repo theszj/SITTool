@@ -75,6 +75,20 @@ struct VarValueSnap
 	VarValueSnap();
 };
 
+/* U2：变量监视行（包含固有变量与配置中自动发现的外部 ELF 变量） */
+struct VarWatchRow
+{
+	QString      name;
+	QString      driver;
+	uint32_t     addr;
+	uint8_t      type;
+	uint8_t      width;
+	bool         isDynamic;
+	VarValueSnap snap;
+
+	VarWatchRow();
+};
+
 /* ------------------------------------------------------------------
  * 实例快照：UI 每 500 ms 取一份值，跨线程只传值，不传指针
  * ------------------------------------------------------------------ */
@@ -105,12 +119,21 @@ struct InstanceSnapshot
 	bool     rtLoaded;			/* 上电成功加载到有效配置 */
 	char     cfgSlot;			/* 从哪个槽加载：'a'/'b'/0 */
 	uint16_t unregMask;			/* 未登记的已启用程序点（bit=ppId） */
+	uint16_t registeredMask;	/* U1：已登记的程序点掩码（bit=ppId） */
 	uint16_t missMask;			/* 周期内漏掉的点（TS07 起统计） */
 	uint32_t addrMismatch;		/* 地址与本地点表不符的点数 */
+	uint32_t corePreErr;		/* U1：前置段迟到计数 */
+	uint32_t coreHookErr;		/* U1：钩子异常计数 */
+	uint32_t coreHookViol;		/* U1：钩子违禁监测计数 */
+	uint8_t  coreState;			/* U1：sitdbg_state_t 原值 */
+	bool     allowCfgInRun;		/* U1：仿真允许运行中下发开关 */
 	uint32_t sampleRejected;	/* 被丢弃的采集条目数（cpu/宽度/容量/冲突） */
 	uint16_t rtGroups;			/* 组表组数 */
 	uint32_t rtSlots;			/* 占用槽位数（maxEnd） */
 	uint32_t cycleCounter;		/* TS07 起每拍 +1 */
+	uint32_t varSchemaVersion;	/* U2：监视表结构版本号（上电/切驱动时递增） */
+	uint32_t dynVarCount;		/* U2：已自动装配的动态 ELF 变量数 */
+	bool     forceAllCyclic;	/* U2：是否强制固有桩变量也走三循环 */
 
 	/* 采集执行（TS08） */
 	uint32_t sampleEntries;		/* 参与采集的条目（本机、字段合法） */
@@ -242,15 +265,24 @@ public:
 					 int ackDelayMs);
 	void resetFaults();
 
-	/* 变量监视（TS17）：返回每个变量最近一次原始值；下标与配置 vars[] 一致 */
+	/* 变量监视（TS17/U2）：返回每个变量最近一次原始值或完整监视行 */
 	QVector<VarValueSnap> varValues() const;
+	QVector<VarWatchRow> varWatchRows() const;
 	int varCount() const { return m_varWatchCount; }
+	void setForceAllCyclic(bool on);
 
 	/* 报文日志（TS17）：detail=false 只记命令帧；true 才记周期 TxFrame/状态帧 */
 	void setPacketLog(bool enabled, bool detail);
 
 	/* 暂停（TS17，仿真便利）：冻结控制周期，不动 GO/runEnabled/状态 */
 	void setPaused(bool on);
+
+	/* U1：核心停机/恢复、运行中下发便捷开关、心跳日志过滤与诊断文件定位 */
+	void stopCore();
+	void resumeCore();
+	void setAllowCfgInRun(bool on);
+	void setShowHeartbeatLog(bool on);
+	QString coreDiagLogPath() const;
 
 	/* 组播组地址单一出处：与上位机 configs/ConfigInfo.xml:12、
 	   configs/Multicast_Configs.xml:4、UDPSettingInfo.xml:5 的 225.0.1.7 一致。
@@ -286,6 +318,7 @@ private:
 	void handleStatusRequest(const CmdFrame &frame);
 	void handleConfigFragment(const CmdFrame &frame);
 	void handleStructure(const CmdFrame &frame);		/* TS13：0x08 构型 */
+	void handleCancelStructure(const CmdFrame &frame);	/* U53：0x15 取消构型 */
 	void handleSolidify(const CmdFrame &frame);			/* TS14：0x09 固化 */
 	void handleAddrQuery(const CmdFrame &frame);		/* TS14：0x10 地址查询（文本草案 v0） */
 	void handleSpaceInfo(const CmdFrame &frame);		/* TS14：0x11 空间信息（文本草案 v0） */
@@ -323,10 +356,12 @@ private:
 	   全部由核心负责，宿主只做桥与显示。 */
 	void corePowerOn();
 	void coreCycle();
-	void corePublish();					/* 核心计数 → m_snap（调用方持锁） */
+	void corePublish();					/* 核心计数 → m_snap */
 	bool coreNvmOpen(std::string &err);	/* <nvmDir>_core + 一次性迁移 */
-	void coreLogSummary();				/* 1 s 一行：pre/post/hook/act/blocked */
-	void coreDiag(const QString &line);	/* 落盘 <nvmDir>_core/core_diag.log + UI */
+	void coreLogSummary();				/* 5 s 写盘摘要；UI 仅在勾选心跳时显示 */
+	void coreDiag(const QString &line, bool toUi = false);	/* 落盘 core_diag.log */
+	void handleCoreCfgAckEvent(uint32_t result, uint32_t frag, uint32_t seq);
+	void syncDynamicVarsFromCore(bool alignShadow);	/* U2：提取外部 ELF 变量建三循环 */
 
 	/* TS19b-3b：调试任务独立线程 + 收发队列（Q-18 / Q-50）。
 	   两条线程各管一半：调试线程跑 task_main（poll/post/pre），实例线程跑
@@ -354,6 +389,7 @@ private:
 	static void coreLogText(void *u, uint8_t level, const char *msg);
 	static void coreFaultLatch(void *u, uint16_t code);
 	static void corePreDelay(void *u);
+	static int  coreDiGse(void *u);
 	static struct plat_pc_host_s makeCoreHostOps();
 
 	/* 采集（TS08） */
@@ -401,7 +437,7 @@ private:
 	/* TS19b-3：核心模式。m_core 在构造里 new、析构里 delete；
 	   核心态的内存/NVM/网络全部经 plat_pc_bind 路由回本实例。 */
 	::sitdbg_ctx *m_core;
-	bool     m_coreMode;			/* 默认 true；--legacy-engine 时 false */
+	bool     m_coreMode;			/* TS19e：固定走核心引擎（--legacy-engine 已移除） */
 	ts::Nvm  m_coreNvm;				/* <nvmDir>_core 的 A/B（与旧目录分开） */
 	bool     m_coreNvmOpen;
 	uint32_t m_coreLogCount;
@@ -416,7 +452,7 @@ private:
 	   打断就是死锁；这里也不需要「先数据后游标」以外的内存序。
 	   16 帧 × 1600 B ≈ 25 KB/实例：0x12 一片 1442 B、状态帧 55 B，够用。 */
 	QThread *m_coreThread;
-	bool     m_coreThreaded;		/* --debug-task-thread 且走核心引擎 */
+	bool     m_coreThreaded;		/* TS19e：默认 true（独立线程），--same-thread 时 false */
 	enum { kCoreQSlots = 16, kCoreQFrameMax = 1600 };
 	uint8_t  m_coreRxQ[kCoreQSlots][kCoreQFrameMax];
 	uint32_t m_coreRxQLen[kCoreQSlots];
@@ -495,14 +531,33 @@ private:
 	uint32_t m_faultMissLogCount;
 	uint32_t m_faultMissCount;		/* 实例线程计数，每拍搬进快照 */
 
-	/* 变量监视 / 报文 / 暂停（TS17） */
-	enum { kMaxWatchVars = 32 };
+	/* 变量监视 / 报文 / 暂停（TS17/U2） */
+	enum { kMaxWatchVars = 256 };
+	struct WatchMeta
+	{
+		QString  name;
+		QString  driver;
+		uint32_t addr;
+		uint8_t  type;
+		uint8_t  width;
+		bool     isDynamic;
+
+		WatchMeta() : addr(0u), type(0u), width(0u), isDynamic(false) {}
+	};
+	QVector<WatchMeta> m_watchMeta;
 	VarValueSnap m_varSnap[kMaxWatchVars];
 	qint64 m_varChangedAt[kMaxWatchVars];	/* 毫秒（实例 uptime）；-1 = 从未 */
 	int m_varWatchCount;
+	std::atomic<bool> m_forceAllCyclic;	/* U2：固有变量是否也改用三循环 */
 	std::atomic<bool> m_packetLog;
 	std::atomic<bool> m_packetDetail;
 	std::atomic<bool> m_paused;
+	std::atomic<bool> m_allowCfgInRun;	/* U1：允许运行中下发（write 非活跃槽） */
+	std::atomic<bool> m_uiShowHeartbeat;/* U1：是否在 UI 控制台打印 1s/5s 心跳 */
+	std::atomic<bool> m_diGse;			/* U3：虚拟 DI GSE 总门（true=高，false=低旁路） */
+	bool m_loggedFirstHit;				/* U1：本轮上电/复位是否已打首次断点命中 */
+	bool m_loggedFirstWrite;			/* U1：本轮上电/复位是否已打首次写回 */
+	bool m_loggedFirstWave;				/* U1：本轮上电/复位是否已打首次波形注入 */
 };
 
 } /* namespace ts */

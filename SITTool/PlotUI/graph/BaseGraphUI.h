@@ -100,6 +100,8 @@ public:
 
 	QList<GraphTracerItem> m_graphItemList;
 
+	/* D5：清空本图全部曲线数据并重置时间轴/坐标范围（不删除图控件） */
+	void clearGraphData();
 
 public slots:
 

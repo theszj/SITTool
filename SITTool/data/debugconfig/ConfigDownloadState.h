@@ -38,7 +38,8 @@ enum DlFailReason
 	DL_FAIL_COMMIT_NVM,
 	DL_FAIL_COMMIT_CRC,
 	DL_FAIL_CONFIG_MISMATCH,	// 配置序号不一致（设备仍在跑旧配置）
-	DL_FAIL_REBOOT_TIMEOUT		// 等待重上电超时
+	DL_FAIL_REBOOT_TIMEOUT,		// 等待重上电超时
+	DL_FAIL_BUSY				// 设备在运行/等待放行态拒绝下发（BUSY）
 };
 
 class ConfigDownloadState

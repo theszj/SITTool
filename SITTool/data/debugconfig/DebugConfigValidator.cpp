@@ -54,10 +54,11 @@ static void checkTypeWidth(std::vector<DcError> &errors, DcGroup group, int inde
 	}
 }
 
-/* 时间窗：start < end 且 end != 0 */
+/* 时间窗（H1/TS19 Q-16/Q-27）：核心拍号从 1 起算，且区间为闭区间 [start, end]，
+   允许单拍 start == end，拒绝 start == 0 或 start > end。 */
 static bool isCycleWindowValid(uint32_t startCycle, uint32_t endCycle)
 {
-	return (endCycle != 0 && startCycle < endCycle);
+	return (startCycle >= 1u && startCycle <= endCycle);
 }
 
 /* ------------------------------------------------------------------
@@ -122,10 +123,27 @@ std::vector<DcError> validateDebugConfig(const DebugConfig &cfg,
 		{
 			addErr(errors, DC_GROUP_POINTS, idx, DC_E_DUTY_MASK_INVALID, "dutyMask");
 		}
+		if (p.triggerCycle > (uint32_t)SIT_DBG_TRIGGER_MAX)
+		{
+			/* TS19 Q-19：协议 PpEntry.trigger_cycle 有效上限 65535，编译期拒绝 */
+			addErr(errors, DC_GROUP_POINTS, idx, DC_E_PP_TRIGGER_OUT_OF_RANGE, "triggerCycle");
+		}
 		if (p.enable && p.addr == 0)
 		{
 			/* 地址门禁：启用的程序点不许用占位地址（03 号文 2.5.4） */
 			addErr(errors, DC_GROUP_POINTS, idx, DC_E_PP_ADDR_UNRESOLVED, "addr");
+		}
+		else if (p.enable)
+		{
+			for (j = 0; j < i; ++j)
+			{
+				if (cfg.points[j].enable && cfg.points[j].addr == p.addr)
+				{
+					/* 对齐 cfg_parse.c:226：已启用点地址必须唯一，否则目标机拒载 */
+					addErr(errors, DC_GROUP_POINTS, idx, DC_E_PP_ADDR_DUPLICATE, "addr");
+					break;
+				}
+			}
 		}
 	}
 
@@ -237,10 +255,20 @@ std::vector<DcError> validateDebugConfig(const DebugConfig &cfg,
 		}
 		checkTypeWidth(errors, DC_GROUP_WAVES, idx, v.targetType, v.targetWidth);
 
-		/* 注入目标同样只允许单个元素（与采集/写回同一口径） */
+		/* 注入目标同样只允许单个元素且宽度 <= 4 字节（对齐 cfg_parse.c:303，不支持 f64） */
 		if (isAggregateType(v.targetType))
 		{
 			addErr(errors, DC_GROUP_WAVES, idx, DC_E_AGGREGATE_NOT_ALLOWED, "targetType");
+		}
+		else if (v.targetType <= (uint8_t)SIT_TYPE_STRUCT && !dcWriteTypeSupported(v.targetType))
+		{
+			addErr(errors, DC_GROUP_WAVES, idx, DC_E_WAVE_TYPE_UNSUPPORTED, "targetType");
+		}
+
+		if (v.amp == 0u)
+		{
+			/* TS19 Q-28 / cfg_parse.c:310：幅值不可为 0 */
+			addErr(errors, DC_GROUP_WAVES, idx, DC_E_WAVE_AMP_ZERO, "amp");
 		}
 
 		if (v.injectMode != (uint8_t)DC_INJECT_REPLACE && v.injectMode != (uint8_t)DC_INJECT_ADD)
@@ -248,14 +276,31 @@ std::vector<DcError> validateDebugConfig(const DebugConfig &cfg,
 			addErr(errors, DC_GROUP_WAVES, idx, DC_E_INJECT_MODE_INVALID, "injectMode");
 		}
 
-		if (v.freq == 0)
+		/* 频率语义（R4）：
+		   - 阶跃波：不使用频率参数，freq / freqEnd 允许为 0（界面显示「—」，底层存 0）；
+		   - 三角波：只用起始频率 freq（1 ~ 奈奎斯特上限），不使用 freqEnd；
+		   - 扫频正弦波：freq 与 freqEnd 都要合法（非 0、互不相等、不超过奈奎斯特上限）。
+		   H-P2-2（TS19 Q-05）：三角/扫频不得超过控制周期的奈奎斯特上限（10 ms -> 50 Hz）。 */
+		if (v.waveType == (uint8_t)DC_WAVE_TRI || v.waveType == (uint8_t)DC_WAVE_SWEEP)
 		{
-			addErr(errors, DC_GROUP_WAVES, idx, DC_E_WAVE_FREQ_INVALID, "freq");
+			if (v.freq == 0u || (options.maxWaveFreqHz > 0u && v.freq > options.maxWaveFreqHz))
+			{
+				addErr(errors, DC_GROUP_WAVES, idx, DC_E_WAVE_FREQ_INVALID, "freq");
+			}
 		}
-		if (v.waveType == (uint8_t)DC_WAVE_SWEEP && (v.freqEnd == 0 || v.freqEnd == v.freq))
+		if (v.waveType == (uint8_t)DC_WAVE_SWEEP
+			&& (v.freqEnd == 0u || v.freqEnd == v.freq
+				|| (options.maxWaveFreqHz > 0u && v.freqEnd > options.maxWaveFreqHz)))
 		{
-			/* 扫频必须给出与起始不同的终止频率，否则等价于单频 */
+			/* 扫频必须给出与起始不同且不超过奈奎斯特上限的终止频率 */
 			addErr(errors, DC_GROUP_WAVES, idx, DC_E_WAVE_FREQ_INVALID, "freqEnd");
+		}
+
+		/* 扫频正弦波的目标机实现依赖 end_cycle - start_cycle 计算扫频时长：
+		   「一直有效」（0xFFFFFFFF）会让跨度变成约 42.9 亿拍，必须填有限结束周期。 */
+		if (v.waveType == (uint8_t)DC_WAVE_SWEEP && v.endCycle == DC_CYCLE_ALWAYS_VALID)
+		{
+			addErr(errors, DC_GROUP_WAVES, idx, DC_E_SWEEP_ENDCYCLE_INFINITE, "endCycle");
 		}
 
 		if (!isCycleWindowValid(v.startCycle, v.endCycle))
@@ -355,6 +400,11 @@ const char *dcErrorCodeName(DcErrorCode code)
 	case DC_E_WRITE_TYPE_UNSUPPORTED:		return "WRITE_TYPE_UNSUPPORTED";
 	case DC_E_PP_OVER_BP_LIMIT:			return "PP_OVER_BP_LIMIT";
 	case DC_E_AGGREGATE_NOT_ALLOWED:	return "AGGREGATE_NOT_ALLOWED";
+	case DC_E_PP_TRIGGER_OUT_OF_RANGE:	return "PP_TRIGGER_OUT_OF_RANGE";
+	case DC_E_PP_ADDR_DUPLICATE:		return "PP_ADDR_DUPLICATE";
+	case DC_E_WAVE_TYPE_UNSUPPORTED:	return "WAVE_TYPE_UNSUPPORTED";
+	case DC_E_WAVE_AMP_ZERO:			return "WAVE_AMP_ZERO";
+	case DC_E_SWEEP_ENDCYCLE_INFINITE:	return "SWEEP_ENDCYCLE_INFINITE";
 	default:							return "UNKNOWN";
 	}
 }
@@ -378,9 +428,9 @@ const char *dcErrorText(DcErrorCode code)
 	case DC_E_ADDR_ZERO:				return "变量地址为 0";
 	case DC_E_VAR_TYPE_INVALID:			return "变量类型非法（应为 0～10）";
 	case DC_E_TYPE_WIDTH_MISMATCH:		return "变量类型与字节宽度不一致";
-	case DC_E_CYCLE_WINDOW_INVALID:		return "周期区间非法（起始必须小于结束，且结束不为 0）";
+	case DC_E_CYCLE_WINDOW_INVALID:		return "周期区间非法（拍号从 1 起算，且起始不能大于结束）";
 	case DC_E_WAVE_TYPE_INVALID:		return "波形类型非法（1 阶跃 / 2 三角 / 3 扫频）";
-	case DC_E_WAVE_FREQ_INVALID:		return "频率非法（不能为 0；扫频的终止频率必须给出且与起始不同）";
+	case DC_E_WAVE_FREQ_INVALID:		return "频率非法（三角波/扫频的起始频率须为 1~奈奎斯特上限 Hz；扫频终止频率须非 0、不等于起始频率且不超过上限；阶跃波不使用频率）";
 	case DC_E_INJECT_MODE_INVALID:		return "注入方式非法（0 替换 / 1 叠加）";
 	case DC_E_SLOT_CAPACITY_EXCEEDED:	return "采集展开后的槽位总数超过容量";
 	case DC_E_SLOT_ITEM_TOO_LARGE:		return "单条变量展开后超过一组容量，无法装入回传帧";
@@ -407,6 +457,11 @@ const char *dcErrorText(DcErrorCode code)
 	case DC_E_WRITE_TYPE_UNSUPPORTED:		return "写回的目标值只有 4 字节，装不下 f64 或数组/结构体；请改用 1/2/4 字节的标量类型";
 	case DC_E_PP_OVER_BP_LIMIT:			return "本次引用到的程序点数超过平台配置里的硬件断点上限（Breakpoint/@limit）";
 	case DC_E_AGGREGATE_NOT_ALLOWED:	return "数组/结构体只支持单个元素：请按元素逐个添加（如 g_surface[0]），不允许整块操作";
+	case DC_E_PP_TRIGGER_OUT_OF_RANGE:	return "程序点触发周期超出上限（最大 65535）";
+	case DC_E_PP_ADDR_DUPLICATE:		return "多个已启用程序点填写了相同地址，目标机会拒载";
+	case DC_E_WAVE_TYPE_UNSUPPORTED:	return "波形注入只支持 1/2/4 字节标量类型（不支持 f64）";
+	case DC_E_WAVE_AMP_ZERO:			return "波形幅值不能为 0";
+	case DC_E_SWEEP_ENDCYCLE_INFINITE:	return "扫频正弦波必须填写有限的结束周期（用于计算扫频时长）";
 	default:							return "未知错误";
 	}
 }

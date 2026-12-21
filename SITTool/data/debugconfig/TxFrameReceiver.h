@@ -25,6 +25,7 @@
 
 #include <stdint.h>
 #include <stddef.h>
+#include <mutex>
 #include <vector>
 
 /* 组区间（与 DebugConfigCompiler.h 的 GroupRange 同布局，此处独立定义避免
@@ -48,6 +49,8 @@ struct TxRecvStats
 	uint32_t gapEvents = 0;			// pktSeq 跳变次数
 	uint32_t gapPackets = 0;		// 跳变丢失的包数累计
 	uint32_t filledSlots = 0;		// 回填槽位总数
+	uint32_t degraded = 0;			// H-P1-3：TXF_DEGRADED (0x02) 置位帧数
+	uint32_t seqlockDrop = 0;		// H-P1-3：TXF_SEQLOCK_DROP (0x04) 置位帧数
 };
 
 /* 解析结果 */
@@ -78,9 +81,11 @@ public:
 	void setSentConfigSeq(uint32_t seq);
 
 	/* 核心入口：解析 + 回填一帧。
-	   返回 true  = 帧被接受（含 configMismatch 的帧——只统计不回填）
-	   返回 false = 帧本身损坏（badFrame++） */
-	bool onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, uint64_t nowMs);
+	   返回 true  = 帧被接受（含 configMismatch / badGroup 的帧——只统计不回填）
+	   返回 false = 帧本身损坏（badFrame++）
+	   acceptedForBus/acceptedView：仅当通过 bit7 校验且组号有效时置 true，供 DebugDataBus 同源消费。 */
+	bool onTxFrame(const uint8_t *data, size_t len, uint8_t cpuId, uint64_t nowMs,
+	               bool *acceptedForBus = nullptr, TxFrameView *acceptedView = nullptr);
 
 	/* 读槽位 */
 	uint32_t readSlot(uint8_t cpuId, uint16_t slot) const;
@@ -88,6 +93,11 @@ public:
 
 	/* S07：最后收到的包序号（0 = 还没收到过）。异常日志的"包号"栏要用它。 */
 	uint16_t lastPktSeq(uint8_t cpuId) const;
+
+	/* 记录门控修复：最近一帧合法回传的配置序号(Lsb)是否与本次下发一致（非粘滞）。
+	   累计的 configMismatch 只增不减，不能用来判断"当前是否生效"；
+	   本标志每收到一帧合法回传就刷新，供未收到 0x14 状态帧时兜底判定。 */
+	bool lastFrameConfigMatched(uint8_t cpuId) const;
 
 	/* 将某 CPU 全部槽位置为无效（新周期开始时调用，配合"缺口不插值"） */
 	void invalidateAllSlots(uint8_t cpuId);
@@ -114,10 +124,12 @@ private:
 		std::vector<TxGroupRange> groups;
 		bool     expectSeqValid;
 		uint16_t expectSeq;
+		bool     lastFrameConfigMatched;	// 最近一帧合法回传的配置序号是否匹配（非粘滞）
 		uint64_t lastRxMs;
 		TxRecvStats stat;
 	};
 
+	mutable std::mutex m_mutex;
 	CpuState m_cpu[kMaxCpu];
 	uint32_t m_sentConfigSeq;
 	bool     m_configMismatchNotified;

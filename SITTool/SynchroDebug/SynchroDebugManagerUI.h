@@ -25,6 +25,7 @@
 #include "TestRunControlUI/Setting/ConnectConfigUI.h"
 #include "../Elf/ElfData/GlobalVarInfo.h"
 #include "PlotUI/graph/variable/GVNameTypeSelectUI.h"
+#include "../PlotUI/VariablePlotUI.h"		// R2/D5：绑定上下文快照类型 SnapshotBinding
 
 // U15b: 离散量输出管理器（纯 C++，无 Q_OBJECT，不含 proto_def.h）
 #include "../CardControlUI/DiscreteOutputManager.h"
@@ -82,6 +83,15 @@ public:
 	/* 00c Step 6：把选中的采集变量填进动态分析表（同时更新 m_currentReadDataGvInfoList） */
 	void fillDynamicTableFromSamples(const QList<DcPickedSample> &samples);
 
+	/* ---- D1：数据记录状态（常驻状态区三态：未记录 / 记录中 / 已停止） ---- */
+	enum RecordState
+	{
+		RecordIdle = 0,		// 未记录
+		RecordActive,		// ● 记录中
+		RecordStopped		// 已停止
+	};
+	RecordState recordState() const { return m_recordState; }
+
 public slots:
 
 	void slotToolBarActionClicked();									//工具栏槽函数
@@ -122,8 +132,9 @@ public slots:
 	/* ---- S09：数据记录（存盘） ---- */
 
 	/* 开始记录。前置：① 下发过配置（有槽位清单）；② 各台配置序号一致（03 §3.4.2 硬规则 4）。
-	   不满足时弹提示并拒绝 —— 存一张"看起来正常但完全错"的数据比不存更糟。 */
-	void startRecording();
+	   不满足时弹提示并拒绝 —— 存一张"看起来正常但完全错"的数据比不存更糟。
+	   silent=true：R4 自动记录触发时静默开始（不弹成功模态框）。 */
+	void startRecording(bool silent = false);
 	/* 停止记录：每台写一个 <cpu>.bin + 一份 record.json，并**读回自检**逐点一致。 */
 	void stopRecording();
 	/* 导出 CSV（每台一个 <cpu>.csv，列：变量名,周期,值）。 */
@@ -144,6 +155,23 @@ public slots:
 	/* 回放倍速（1× / 2× / 4×） */
 	void setReplaySpeed(int speed);
 	bool isReplaying() const { return m_replaying; }
+	/* D5：回放步进驱动中（供绘图/动态表屏蔽实时快照混入） */
+	bool isReplayStepPushing() const { return m_replayStepPushing; }
+	/* R3：离线对齐保存后应用到当前回放（同一目录才生效；立即按新 shiftK 重放到第 0 步并刷新） */
+	void applyReplayAlignmentToActive(const QString &recordDir, const QMap<int, int> &shifts);
+	/* R1：回放期间重新选变量后，按当前步立即刷新动态表与绘图 */
+	void refreshReplayVariableView();
+
+	/* ---- D3：记录设置 ---- */
+
+	/* 记录范围摘要（只读）：CPU 台数 / 变量数 / 槽位数；未下发时给出提示 */
+	QString recordScopeSummary() const;
+	/* 打开「记录设置」对话框（记录根目录、停止后自动导出 CSV、历史记录列表） */
+	void openRecordSettingDialog();
+	/* 历史记录导出 CSV：选输出目录，读取该目录 record.json + 各台 .bin 解码（不依赖进程内存） */
+	void exportHistoryRecordingCsv(const QString &recordDir);
+	/* 从历史记录目录进入回放（D3 先定位到该目录选 bin；D5 扩展为目录/record.json 多 CPU 同步回放） */
+	void loadReplayFromRecordDir(const QString &recordDir);
 
 	/* ---- S11：离线对齐 ---- */
 	void openTimeAlignDialog();
@@ -156,8 +184,10 @@ signals:
 	void signalStartUDPWorker();		//启动线程
 	void signalStopUDPWorker();		//停止线程
 	void signalGotoDebugConfigPage();	//请求主窗口切到"调试配置"页（原同步配置区已删）
+	/* D1：数据记录状态变化（0=未记录 1=记录中 2=已停止）—— 供按钮联动等使用 */
+	void signalRecordStateChanged(int state);
 	/* 00c Step 5：配置下发状态变化（主窗口转给顶部状态条常驻显示）
-	   level 同 DeviceStatusBar::slotUpdateConfigStatusEx：0=普通 1=待重上电 2=已生效 3=失败 4=下发中 */
+	   level：0=普通 1=待重上电 2=已生效 3=失败 4=下发中 */
 	void signalConfigStatusChanged(const QString &status, int level);
 
 	/* S05：顶部状态条补充指标（03 §3.6）
@@ -185,6 +215,7 @@ private:
 	QAction* mp_actionElf = nullptr;						//ELF
 	QAction* mp_actionSolidify = nullptr;					//固化
 	QAction* mp_oneClickStructure = nullptr;				//一键构型
+	QAction* mp_cancelStructure = nullptr;					//取消构型（U53）
 	QAction *mp_actionPlotLayout = nullptr;					//绘图布局
 	QAction* mp_actionDo = nullptr;							//离散量
 
@@ -208,19 +239,41 @@ private:
 	void slotVerifyDiscreteOutput();
 
 	/* 按 FCC 名往对应控制台打一行（离散量是设备级异常，没有单一 CPU） */
-	void appendFccLog(const QString &fccName, const QString &text, int logState);
+	void appendFccLog(const QString &fccName, const QString &text, int logState,
+		const QString &channel = QString());
 
 	/* ---- S09：记录 ----
 	   RecordEntry 只有 (pktSeq, slot, value)、**没有 cpuId**，多台混一个文件 slot 会重复。
 	   所以一台一份 DebugRecorder，落盘成 <时间戳>/ 目录：每台一个 .bin + 一份 record.json。 */
 	bool m_recording = false;
+	/* D1/D2：记录状态（三态；显示在 Ribbon「数据记录」组末尾的状态区，由主窗口刷新） */
+	RecordState m_recordState = RecordIdle;
+	void setRecordState(RecordState state);
+	/* D1：停止记录内部实现（不含权限门禁；供 stopRecording 与「结束测试(清配置)」自动停止共用） */
+	void stopRecordingInternal();
+	/* D4：导出结果统一弹窗（输出目录/文件数/总条数/覆盖数/失败项，可选「打开目录」） */
+	void showCsvExportResult(const QString &outDir, int written, int totalEntries,
+		int overwritten, const QStringList &failed);
+	/* D5：停止回放内部实现（showFeedback=false 用于「加载回放」切新记录前静默停旧回放） */
+	void stopReplayInternal(bool showFeedback);
 	QString m_recordDir;
 	QString m_recordTimeText;
+	QString m_recordStartTimeText;	// R1/R4：格式化后的开始时间（yyyy-MM-dd HH:mm:ss）
 	QMap<int, DebugRecorder> m_recorders;
+	/* R1：下发时刻冻结的配置快照（每台 CPU 完整 DebugConfig + varDefs + 控制周期） */
+	QMap<int, DebugConfig> m_deployedConfigs;
+	QMap<int, QVector<DeployedVarDef>> m_deployedVarDefs;
+	quint32 m_deployedCycleUs = 10000;
+	/* R4：下发配置后自动开始记录（时机 4A） */
+	bool m_autoRecordArmed = false;
+	QMap<int, quint32> m_autoRecordTargetSeqs;
+	QMap<int, quint32> m_autoRecordBaselineValidFrames;	// R4 兜底：预约时有效匹配帧基线
+	void tryFireAutoRecord(const QString &cpuFullName);
 	/* 下发成功时登记，记录就按这些槽位取数（与下发的数据同源） */
 	QMap<int, QVector<quint16>> m_recordSlotsByCpu;
 	QMap<int, QHash<quint16, QString>> m_slotVarNameByCpu;
 	QMap<int, quint32> m_configSeqByCpu;
+	QMap<int, quint32> m_clearSeqByCpu;	/* U3：记录主动下发空配置的 seq（0 = 正常测试配置） */
 
 	/* ---- S04：0x14 调试状态的每台跟踪 ----
 	   为什么按 cpuId 存：状态帧里自报的 cpu_id 已与帧头交叉校验过，比名字可靠；
@@ -252,21 +305,71 @@ private:
 	/* 状态帧掩码 → "0(表决前),3(输出前)" 这种可读串（查不到描述就只给编号） */
 	QString dbgMaskText(quint16 mask) const;
 
-	/* ---- S10：回放 ---- */
+	/* ---- S10 / D5 / R1-R3 / R6：回放（多 CPU 同步、离线配置快照、对齐偏置） ---- */
 	bool m_replaying = false;
 	bool m_replayPlaying = false;	// 播放中 / 暂停
 	int  m_replaySpeed = 1;			// 倍速 1/2/4
-	int  m_replayCpuId = -1;		// 回放的 CPU 编号
+	QString m_replayBrowseDir;		// D3/D5：历史记录进入回放时的默认浏览目录
 	QTimer *mp_replayTimer = nullptr;
-	ReplayVarDataSource m_replaySource;
 	double m_replayTimeSec = 0.0;	// 当前回放时间（秒）
-	/* 回放时保存的原始绑定（停止回放时恢复实时源） */
-	struct SavedBinding
+	/* 每台已加载 CPU 一条回放流（一台一个 ReplayVarDataSource，步进独立 + 对齐偏置） */
+	struct ReplayCpuStream
 	{
+		int cpuId = -1;
 		QString cpuFullName;
-		VarDataSource *source;
+		ReplayVarDataSource *source = nullptr;
+		int totalEntries = 0;
+		int totalSteps = 0;
+		int currentStep = -1;
+		int shiftK = 0;			// R3：相对基准机的偏移拍数
+		QVector<DeployedVarDef> varDefs;	// 回放绑定用变量定义
 	};
-	QMap<int, SavedBinding> m_savedBindings;
+	QMap<int, ReplayCpuStream> m_replayStreams;
+	int  m_replayTotalSteps = 0;	// 全局总步数（按 shiftK 修正后的最大值）
+	int  m_replayCurrentStep = -1;	// 全局当前步（0 基）
+	bool m_replayStepPushing = false;	// 回放步进驱动中（屏蔽实时快照混入）
+	QLabel *mp_replayProgressLabel = nullptr;	// 回放进度提示条
+	/* R1/R2：回放上下文（配置快照 + CPU 名称 + 周期 + 对齐偏移） */
+	QMap<int, DebugConfig> m_replayConfigStore;
+	QMap<int, QString> m_replayCpuNames;
+	QMap<int, QVector<DeployedVarDef>> m_replayVarDefs;
+	quint32 m_replayCycleUs = 10000;
+	QString m_replayRecordDir;
+	bool m_replayHasSnapshot = false;
+	bool m_replayLegacyFallbackWarned = false;
+	QMap<int, int> m_replayShiftByCpu;
+	/* R2：进入回放前保存在线上下文（冷启动时为空，合法） */
+	struct SavedOnlineContext
+	{
+		bool hasContext = false;
+		QMap<int, VariablePlotUI::SnapshotBinding> bindings;
+		QList<GVNameType> dynamicGvList;
+		QList<GVNameType> plotVars;
+		QList<QStringList> tableRows;
+		bool plotCompare = false;
+		int plotRows = 0;
+		int plotCols = 0;
+	};
+	SavedOnlineContext m_savedOnline;
+
+	/* D5/R1-R3 回放内部辅助 */
+	void initReplayProgressBar();
+	void clearReplayStreams();
+	void clearDynamicTableValues();
+	void advanceReplayStep();
+	bool stepReplayOneFrame();
+	void refreshReplayCurrentView();
+	int  replayStepsPerTick() const;
+	void applyReplayAlignmentInternal(const QMap<int, int> &shifts);
+	void updateReplayProgressLabel(const QString &suffix = QString());
+	void saveOnlineContextBeforeReplay();
+	void restoreOnlineContextAfterReplay(bool showFeedback);
+	bool openReplayVariablePicker();
+	void setDynamicTablePlaceholder(int cpuId, const QString &text);
+	void loadReplayPath(const QString &path);
+	QString replayCpuNameById(int cpuId) const;
+	int replayCpuIdByName(const QString &cpuFullName) const;
+	QStringList replayKnownCpuNames() const;
 
 	/* cpuId → 管理对象（记录/校验按 cpuId 找台） */
 	CPURunControlManager *cpuManagerById(int cpuId) const;
@@ -296,14 +399,21 @@ private:
 	QHash<QString, int> m_cpuStructState;			// CPU 全名 → CpuStructNone/Ok/Failed
 	void bindStructureButtons();					// 建映射 + 连 clicked（initFccNameUI 末尾调用）
 	void applyStructureState(const QString &cpuFullName);	// 按状态刷图标与 tooltip
+	void oneClickStructureAll();					// U52：无弹窗一键全部构型
+	void oneClickCancelStructureAll();				// U53：弹窗确认后一键全部取消构型（0x15）
 	void configureSingleCpu(const QString &cpuFullName);	// 灰/红点击：单独发 0x08
-	void cancelCpuStructure(const QString &cpuFullName);	// 绿点击：复位上位机构型状态
+	void cancelCpuStructure(const QString &cpuFullName);	// U53：绿点击弹窗确认后单独发 0x15
+	void applyCancelStructureResult(const QString &cpuName, bool isSuccess);	// U53：收到 0x15 回执后更新绿/灰状态与日志
 
 	//配置预览（替代原同步配置区，00c 界面改版清单 Step 2）
 	DcPreviewPanel *mp_configPreview = nullptr;
 	void initConfigPreview();
 	void slotGotoDebugConfigPage();
 	void slotConfigDownloadClicked();
+	void slotClearConfigClicked();		/* U3：结束测试(清配置) -> 0x12 下发空配置 */
+	bool selectTargetCpusDialog(const QString &title, const QString &hint,
+								const QString &okText, QStringList &targetsOut);
+	QPushButton *mp_clearConfigBtn = nullptr;
 	//对 m_selectedCpuNames 内的每台施加离散量动作（替代原同步配置的勾选逻辑）
 	//S08：补 failReset（DIF_FAIL_RESET，故障复位）；动作完成后延时读回校验
 	void applyDiscreteToSelected(bool att, bool reset, bool failReset, const QString &actionText);

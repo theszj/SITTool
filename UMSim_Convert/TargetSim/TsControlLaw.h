@@ -49,8 +49,9 @@ struct SimVar
 	double   init;
 	double   amp;
 	double   period;		/* sine 周期（拍） */
+	double   offset;		/* U2：正弦直流偏置（无符号型防下溢） */
 
-	SimVar() : addr(0), type(0), width(0), behavior(VarConst), init(0), amp(0), period(100) {}
+	SimVar() : addr(0), type(0), width(0), behavior(VarConst), init(0), amp(0), period(100), offset(0) {}
 };
 
 /* 程序点回调：TS08/09/10 在此挂采集/写回/注入 */
@@ -99,13 +100,28 @@ public:
 
 	const std::vector<SimVar> &vars() const { return m_vars; }
 
+	/* U2：外部 ELF 变量三循环驱动（自增 / 正弦 / 恒定为 1）。
+	   setDynamicVars 在初始化/上电/切换模式时调一次（step 内零分配）；
+	   bypassPhysics=true 时跳过固有 8 变量计算，改由 dynVars 接管。 */
+	static SimVar makeCyclicVar(uint32_t addr, uint8_t type, uint8_t width, uint32_t orderIdx);
+	void setDynamicVars(Memory &mem, const std::vector<SimVar> &dynVars, bool bypassPhysics);
+	void clearDynamicVars();
+	const std::vector<SimVar> &dynamicVars() const { return m_dynVars; }
+	bool bypassPhysics() const { return m_bypassPhysics; }
+
 private:
 	void updateEnv(uint32_t cycle, Memory &mem);
+	void updateEnvList(uint32_t cycle, Memory &mem, const std::vector<SimVar> &list,
+					   const std::vector<int> &idx);
+	void resetVarList(Memory &mem, const std::vector<SimVar> &list);
 	void hit(uint8_t ppId, uint32_t cycle);
 	void writeVar(Memory &mem, const SimVar &v, double value);
 
 	std::vector<SimVar> m_vars;
 	std::vector<int> m_envIdx;		/* counter / sine 的下标 */
+	std::vector<SimVar> m_dynVars;	/* U2：三循环动态 ELF 变量 */
+	std::vector<int> m_dynEnvIdx;	/* U2：其中需每拍刷新的下标（不含 VarConst） */
+	bool m_bypassPhysics;
 
 	uint32_t m_addrCmd;
 	uint32_t m_addrGain;

@@ -20,6 +20,7 @@
 
 #include "ElfFileChoiceUI.h"
 #include "SITToolForward.h"
+#include "../SITToolTools.h"
 #include "../data/DataManager.h"
 #include "../SITTool.h"
 #include "ElfData/ElfInfoTool.h"
@@ -431,9 +432,10 @@ void ElfFileChoiceUI::startParseAll()
 		int row = 0;
 	};
 
-	/* 先把任务排好队：顺序 = tab 顺序 = 表行顺序，进度条的 i/N 才对得上 */
+	/* 先把任务排好队：顺序 = tab 顺序 = 表行顺序，进度条的 i/N 才对得上；
+	   从既有 m_elfDirMap 拷贝初始化，避免保存时把隐藏掉的 BFCC 路径丢掉。 */
 	QList<ParseJob> jobs;
-	QMap<QString, QString> elfPathMap;
+	QMap<QString, QString> elfPathMap = gp_dataManager->m_elfDirMap;
 
 	for (int i = 0; i < ui.tabWidget->count(); ++i)
 	{
@@ -718,9 +720,14 @@ void ElfFileChoiceUI::startParseAll()
  * ------------------------------------------------------------------ */
 void ElfFileChoiceUI::initUI()
 {	
+	const bool showBfcc = isBfccVisible();
 	for (int i = 0; i < gp_dataManager->m_cpuNameList.size(); i++)
 	{
 		QString cpuName = gp_dataManager->m_cpuNameList.at(i);
+		if (!showBfcc && isBfccName(cpuName))
+		{
+			continue;
+		}
 
 		// 创建新 Tab 页
 		QWidget *widget = new QWidget();

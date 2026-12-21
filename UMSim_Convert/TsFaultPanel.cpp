@@ -15,7 +15,7 @@ TsFaultPanel::Values::Values()
 	: dropRate(0)
 	, stopTxSec(0)
 	, corruptMode(0)
-	, bpLimit(8)
+	, bpLimit(5)
 	, missMask(0)
 	, halfWrite(false)
 	, noAckMode(0)
@@ -111,9 +111,9 @@ void TsFaultPanel::buildUi()
 
 	m_bpSpin = new QSpinBox(box);
 	m_bpSpin->setRange(0, 16);
-	m_bpSpin->setValue(8);
+	m_bpSpin->setValue(5);
 	m_bpSpin->setToolTip(QString::fromLocal8Bit(
-		"运行中立即重登记程序点（不碰 boot/config seq）；0 = 全部不登记。默认 8"));
+		"运行中立即重登记程序点（不碰 boot/config seq）；0 = 全部不登记。默认 5（实机 5 通道）"));
 	grid->addWidget(new QLabel(QString::fromLocal8Bit("断点上限"), box), row, 0);
 	grid->addWidget(m_bpSpin, row, 1);
 	++row;
@@ -352,12 +352,25 @@ void TsFaultPanel::onResetAllClicked()
 	writeWidgets(m_values[m_cpuCombo->currentIndex()]);
 	emit resetAllRequested();
 	setStatus(QString::fromLocal8Bit(
-		"已请求全部 CPU 关闭故障：bpLimit 回 8，其余归零"));
+		"已请求全部 CPU 关闭故障：bpLimit 回 5，其余归零"));
 }
 
 int TsFaultPanel::selectedCpu() const
 {
 	return m_cpuCombo->currentIndex() - 1;
+}
+
+void TsFaultPanel::setSelectedCpu(int cpuId)
+{
+	if (m_cpuCombo == NULL)
+	{
+		return;
+	}
+	const int targetIndex = (cpuId >= 0 && cpuId < 6) ? (cpuId + 1) : 0;
+	if (m_cpuCombo->currentIndex() != targetIndex)
+	{
+		m_cpuCombo->setCurrentIndex(targetIndex);
+	}
 }
 
 void TsFaultPanel::setStatsText(const QString &text)

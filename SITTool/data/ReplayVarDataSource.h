@@ -37,6 +37,9 @@ public:
 	bool stepForward();
 	/* 跳到指定步（0 基）。越界返回 false */
 	bool seekTo(int stepIndex);
+	/* R3/R6-2：按帧下标定位（对齐偏置步进用）与帧数查询 */
+	bool seekTo(size_t frameIndex);
+	int stepCount() const { return int(m_steps.size()); }
 	/* 回到开头（step 0 之前，尚未开始状态） */
 	void rewind();
 

@@ -1,17 +1,14 @@
 ﻿#pragma once
 
 /*
-	TimeAlignDialog —— 离线对齐对话框（S11）
+	TimeAlignDialog —— 离线对齐对话框（R3 方案 3A）
 
-	对应 00d S11 改动 2："选基准机（默认 FCC1·CPU1）、候选列表（k/相关系数/残差）、
-	人工选 k、写入 meta.json"。硬约束：**不自动选平移量**（03 §3.5 注）。
-
-	流程：
-	  ① 选录制目录（含 record.json + <cpu>.bin）
-	  ② 选基准机（默认 FCC1·CPU1）+ 选对齐变量（两台共有的 slot）
-	  ③ 「计算候选」→ 对每台非基准机跑 TimeAligner
-	  ④ 表格展示候选，用户手动选 k
-	  ⑤ 「写入结果」→ 追加到 record.json 的 "alignment" 字段
+	极简 3 列：CPU / 偏移拍数(±拍) / 说明
+	  ① 选择录制目录（已加载回放时默认直连当前录盘；可点「切换目录…」）
+	  ② 选基准 CPU
+	  ③ 一键自动估算 / 全部归零 / 手动微调
+	  ④ 应用到回放并保存：写回 record.json 的 alignment（baseCpu/baseCpuId/maxShift/offsets），
+	     并通过回调让当前回放立即按新 shiftK 重新步进。
 */
 
 #include <QDialog>
@@ -19,59 +16,77 @@
 #include <QTableWidget>
 #include <QPushButton>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMap>
 #include <QStringList>
-#include "data/debugconfig/TimeAligner.h"
+#include <functional>
+#include <vector>
+
+#include "data/debugconfig/DebugRecorder.h"
+
+class QSpinBox;
 
 class TimeAlignDialog : public QDialog
 {
 	Q_OBJECT
 public:
 	explicit TimeAlignDialog(QWidget *parent = nullptr);
+	~TimeAlignDialog();
 
-private slots:
-	void onBrowseDir();
-	void onCompute();
-	void onWrite();
-	void onBaselineChanged(int index);
-	void onVarChanged(int index);
+	/* 保存并应用后回调（dir, cpuId→shiftK） */
+	void setOnAlignmentApplied(std::function<void(const QString &, const QMap<int, int> &)> cb)
+	{
+		m_onApplied = cb;
+	}
+
+	/* 加载指定录制目录；<=1 台有效 CPU 时提示并返回 false */
+	bool loadRecordDir(const QString &dir);
+	QString recordDir() const { return m_recordDir; }
 
 private:
-	/* UI */
-	QComboBox *mp_dirCombo;
-	QComboBox *mp_baselineCombo;
-	QComboBox *mp_varCombo;
-	QTableWidget *mp_resultTable;
-	QPushButton *mp_computeBtn;
-	QPushButton *mp_writeBtn;
-	QLabel *mp_statusLabel;
-
-	/* 数据 */
-	QString m_recordDir;
 	struct CpuInfo
 	{
 		QString cpuName;
-		int cpuId;
+		int cpuId = -1;
 		QString binFile;
-		QMap<quint16, QString> slotVarName;	// slot → varName（record.json 的 vars 字段）
+		QMap<quint16, QString> slotVarName;		// slot → varName
+		QMap<QString, DeployedVarDef> varDefByName;
+		QMap<quint16, DeployedVarDef> varDefBySlot;
+		int entries = 0;
 	};
+
+	void buildUi();
+	void chooseDir();
+	void autoEstimate();
+	void resetAllZero();
+	void applyAndSave();
+	void onBaselineChanged();
+	void updateBaselineRows();
+	void setNote(int row, const QString &note, const QString &tooltip = QString());
+	void setSpinValue(int row, int value);
+
+	bool decodeSlotGroup(const CpuInfo &cpu, const QMap<quint16, quint32> &slots,
+						 quint16 slot, double &out) const;
+	bool loadSeries(const CpuInfo &cpu, const QString &varName,
+					std::vector<uint16_t> &seqs, std::vector<double> &vals) const;
+	void loadExistingAlignment(const QString &dir);
+
+	QLineEdit *mp_dirEdit = nullptr;
+	QPushButton *mp_switchDirBtn = nullptr;
+	QComboBox *mp_baselineCombo = nullptr;
+	QTableWidget *mp_table = nullptr;
+	QSpinBox *mp_maxShiftSpin = nullptr;
+	QPushButton *mp_autoBtn = nullptr;
+	QPushButton *mp_zeroBtn = nullptr;
+	QPushButton *mp_applyBtn = nullptr;
+	QPushButton *mp_cancelBtn = nullptr;
+	QLabel *mp_statusLabel = nullptr;
+
+	QString m_recordDir;
 	QList<CpuInfo> m_cpus;
+	QList<QSpinBox *> m_kSpins;
+	QList<QString> m_rowModes;		// base / auto / manual / none
+	bool m_updating = false;
 
-	/* 对齐结果（用于写入 record.json） */
-	struct AlignResult
-	{
-		QString cpuName;
-		int k;
-		double correlation;
-		double residual;
-		int pairCount;
-	};
-	QList<AlignResult> m_results;
-
-	/* 内部方法 */
-	bool loadRecordDir(const QString &dir);
-	void updateVarCombo();
-	int findCommonSlot(const QString &cpuA, const QString &cpuB, const QString &varName) const;
-	bool loadBinSeries(const QString &binPath, quint16 slot,
-	                   std::vector<uint16_t> &seqs, std::vector<double> &vals) const;
+	std::function<void(const QString &, const QMap<int, int> &)> m_onApplied;
 };

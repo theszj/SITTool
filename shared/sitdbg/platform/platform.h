@@ -68,8 +68,8 @@ void    plat_hook_disable_all(void *u);
 /* 注册断点异常入口。成功返回 0。 */
 int plat_hook_install(void *u, plat_hook_fn fn, void *ctx);
 
-/* 离开出错指令，避免再次触发。 */
-void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t pp);
+/* 离开出错指令，避免再次触发；ch 为硬件断点通道号（disp.ch_of_pp[pp]）。 */
+void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t ch);
 
 /* 从异常帧取出出错的 PC。PC 构建不使用它。 */
 uint32_t plat_exc_get_pc(void *frame);
@@ -158,6 +158,7 @@ typedef struct plat_pc_host_s {
     void (*log)(void *user, uint8_t level, const char *msg);
     void (*fault_latch)(void *user, uint16_t code);
     void (*test_pre_delay)(void *user);   /* --pre-delay-us，Q-45 */
+    int  (*di_gse)(void *user);           /* U3：虚拟 DI GSE 总门（NULL = 1） */
 } plat_pc_host_t;
 
 /* 绑定 / 解绑一个实例。plat_user == NULL 是保留的测试槽，
@@ -170,6 +171,10 @@ uint32_t plat_pc_slot_used(void);
 
 /* 每实例的断点通道数（故障注入：bpLimit）。 */
 int      plat_pc_set_dbgreg_count_ex(void *u, uint8_t n);
+
+/* 查询指定 PC 地址在当前实例槽中是否处于硬件断点使能态
+ * （hook 已安装且存在使能通道匹配 addr；供仿真宿主门控回调）。 */
+int      plat_pc_is_addr_enabled(void *u, uint32_t addr);
 
 /* ------------------------------------------------------------------
  * PC 专用测试接缝（19a-1）
@@ -191,6 +196,8 @@ void plat_pc_clear_nvm(void);
 uint32_t plat_pc_log_count(void);
 uint32_t plat_pc_last_tx(uint8_t *out, uint32_t cap);
 uint32_t plat_pc_premap_fail(void);
+uint32_t plat_pc_hook_violations(void);
+uint32_t plat_pc_hook_violations_ex(void *u);
 
 #endif /* SITDBG_PLATFORM_PC */
 

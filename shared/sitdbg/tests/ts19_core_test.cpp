@@ -327,6 +327,12 @@ static Spec spec_partial_points()
     Spec sp = spec_baseline();
     sp.points[1].en = 0;              /* pp1 disabled */
     sp.points[3].en = 0;              /* pp3 disabled */
+    /* Q-20 (TS19f-3): CPU0 samples may not reference disabled points */
+    for (size_t i = 0; i < sp.samples.size(); ++i) {
+        if (sp.samples[i].cpu == 0 && (sp.samples[i].pp == 1 || sp.samples[i].pp == 3)) {
+            sp.samples[i].pp = 4;
+        }
+    }
     return sp;
 }
 

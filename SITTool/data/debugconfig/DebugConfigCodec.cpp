@@ -318,6 +318,72 @@ bool DebugConfigCodec::writeTextToValue(uint8_t type, uint8_t width, const std::
 	return false;
 }
 
+/* ---- 波形幅值：Q16.16 位模式与工程量文本互转 ---- */
+
+std::string DebugConfigCodec::waveAmpToText(uint32_t ampQ16)
+{
+	const int32_t q16 = (int32_t)ampQ16;
+	char buf[64];
+
+	/* 整倍数直接输出整数（如 0x000A0000 -> "10"，0xFFFF0000 -> "-1"） */
+	if ((q16 & 0xFFFF) == 0)
+	{
+		snprintf(buf, sizeof(buf), "%d", (int)(q16 / 65536));
+		return std::string(buf);
+	}
+
+	/* 9 位有效数字保证全部 32 位 Q16.16 值十进制往返无损，同时保持 1.5 / 10.25 等简洁显示 */
+	const double v = (double)q16 / 65536.0;
+	snprintf(buf, sizeof(buf), "%.9g", v);
+	return std::string(buf);
+}
+
+bool DebugConfigCodec::waveTextToAmp(const std::string &text, uint32_t &ampQ16)
+{
+	const std::string s = trimAscii(text);
+	if (s.empty())
+	{
+		return false;
+	}
+
+	/* "0x" 开头 = 直接给原始 Q16.16 32 位模式（高级兜底，兼容旧表格习惯） */
+	if (hasHexPrefix(s))
+	{
+		unsigned long long raw = 0;
+		if (!parseUInt64Strict(s, raw) || raw > 0xFFFFFFFFull)
+		{
+			return false;
+		}
+		ampQ16 = (uint32_t)raw;
+		return true;
+	}
+
+	errno = 0;
+	char *end = nullptr;
+	const double d = strtod(s.c_str(), &end);
+	if (end == s.c_str() || *end != '\0' || errno == ERANGE || std::isnan(d) || std::isinf(d))
+	{
+		return false;
+	}
+
+	const double scaled = d * 65536.0;
+	const double rounded = (scaled >= 0.0) ? std::floor(scaled + 0.5) : std::ceil(scaled - 0.5);
+	if (rounded < -2147483648.0 || rounded > 2147483647.0)
+	{
+		return false;
+	}
+
+	/* 非零工程量低于 1/131072 时 Q16.16 下溢成 0，宁可拒绝也别静默变成 0 幅值 */
+	if (d != 0.0 && rounded == 0.0)
+	{
+		return false;
+	}
+
+	const int64_t iv = (int64_t)rounded;
+	ampQ16 = (uint32_t)(int32_t)iv;
+	return true;
+}
+
 /* ---- 编码 ---- */
 
 std::vector<DcRow> DebugConfigCodec::encodePoints(const DebugConfig &cfg)
@@ -398,7 +464,7 @@ std::vector<DcRow> DebugConfigCodec::encodeWaves(const DebugConfig &cfg)
 		r.cells.push_back(u32ToStr(w.waveType));
 		r.cells.push_back(u32ToStr(w.targetType));
 		r.cells.push_back(u32ToStr(w.targetWidth));
-		r.cells.push_back(u32ToHex(w.amp));
+		r.cells.push_back(waveAmpToText(w.amp));
 		r.cells.push_back(u32ToStr(w.freq));
 		r.cells.push_back(u32ToStr(w.freqEnd));
 		r.cells.push_back(u32ToStr(w.startCycle));
@@ -512,7 +578,7 @@ bool DebugConfigCodec::decodeWaves(const std::vector<DcRow> &rows, std::vector<W
 		w.targetType = (uint8_t)tmp;
 		if (!strToU32(r.cells[2], tmp)) return false;
 		w.targetWidth = (uint8_t)tmp;
-		if (!strToU32(r.cells[3], w.amp)) return false;
+		if (!waveTextToAmp(r.cells[3], w.amp)) return false;
 		if (!strToU32(r.cells[4], w.freq)) return false;
 		if (!strToU32(r.cells[5], w.freqEnd)) return false;
 		if (!strToU32(r.cells[6], w.startCycle)) return false;

@@ -148,18 +148,24 @@ void wave_slot_prepare(sitdbg_ctx_t *ctx, const sitdbg_wave_t *w, wave_slot_t *s
 void wave_slot_advance(const sitdbg_wave_t *w, wave_slot_t *s)
 {
     if (w->wave_type == (uint8_t)SITDBG_WAVE_TRI) {
-        const int32_t amp_q16 = (int32_t)w->amp;
-        const int32_t peak = (amp_q16 >= 0) ? amp_q16 : -amp_q16;
+        const int64_t amp64 = (int64_t)(int32_t)w->amp;
+        const int64_t peak = (amp64 >= 0) ? amp64 : -amp64;
+        int64_t next_v = (int64_t)s->tri_value_q16
+            + (((int64_t)s->dir_q16 * (int64_t)s->tri_step_q16) >> 16);
 
-        s->tri_value_q16 = (int32_t)(s->tri_value_q16
-            + (int32_t)(((int64_t)s->dir_q16 * (int64_t)s->tri_step_q16) >> 16));
-        if (s->tri_value_q16 > peak) {
-            s->tri_value_q16 = peak;
+        if (next_v > peak) {
+            next_v = peak;
             s->dir_q16 = -SITDBG_Q16_ONE;
-        } else if (s->tri_value_q16 < -peak) {
-            s->tri_value_q16 = -peak;
+        } else if (next_v < -peak) {
+            next_v = -peak;
             s->dir_q16 = SITDBG_Q16_ONE;
         }
+        if (next_v > (int64_t)2147483647LL) {
+            next_v = (int64_t)2147483647LL;
+        } else if (next_v < (int64_t)(-2147483647LL - 1LL)) {
+            next_v = (int64_t)(-2147483647LL - 1LL);
+        }
+        s->tri_value_q16 = (int32_t)next_v;
     } else if (w->wave_type == (uint8_t)SITDBG_WAVE_SWEEP) {
         s->phase += (uint32_t)(s->step_q16 >> 16);
         s->step_q16 += s->accel_q16;
@@ -322,7 +328,7 @@ uint32_t soft_f32_add_bits(uint32_t a, uint32_t b)
     if (sa == sb) {
         m = ma + mb;
         if (m >= (1u << 27)) {
-            m >>= 1;
+            m = (m >> 1) | (m & 1u);         /* 保留粘滞位 */
             ++se;
         }
     } else {
@@ -363,7 +369,12 @@ uint32_t soft_f32_add_bits(uint32_t a, uint32_t b)
 
 uint32_t sat_i64_to_var_raw(int64_t v, uint8_t type, uint8_t width)
 {
-    const int64_t mask = (width >= 4u)
+    int64_t mask;
+
+    if (width == 0u || width > 4u) {
+        return 0u;
+    }
+    mask = (width >= 4u)
         ? 0xFFFFFFFFLL
         : (((int64_t)1 << (8u * width)) - 1);
 

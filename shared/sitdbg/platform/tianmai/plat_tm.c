@@ -200,10 +200,10 @@ int plat_hook_install(void *u, plat_hook_fn fn, void *ctx)
     return tm_dbg_install((tm_hook_fn)fn, ctx);
 }
 
-void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t pp)
+void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t ch)
 {
     (void)u;
-    tm_dbg_advance_beyond_bp(frame, pp);
+    tm_dbg_advance_beyond_bp(frame, ch);
 }
 
 uint32_t plat_exc_get_pc(void *frame)

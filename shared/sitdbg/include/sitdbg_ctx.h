@@ -66,7 +66,7 @@ typedef struct {
     uint8_t  state;             /* sitdbg_state_t */
     uint8_t  nvm_pick;          /* 0 无 / 1 A 槽 / 2 B 槽 */
     uint8_t  nvm_gen_todo;      /* 0 = 已使用 nvm_gen（19a-3） */
-    uint8_t  reserved;
+    uint8_t  bp_limit_eff;      /* 上电生效的断点通道上限（init.bp_limit==0 时取平台值） */
     uint32_t boot_seq;          /* 0x14 状态帧需要它（19a-3） */
     uint32_t nvm_gen;           /* 当前 / 下次生效槽的世代号 */
     uint32_t log_mask;          /* trace_log_throttled：每个 key 只输出一行 */
@@ -87,7 +87,7 @@ typedef struct {
     uint16_t pkt_seq;
     uint16_t frame_group;       /* post_segment 选定的组（19a-3） */
     uint8_t  status_mode;       /* 0 = 不周期上报状态，1 = 每 1000 ms */
-    uint8_t  reserved;
+    uint8_t  frame_flags;       /* post_segment 为本拍记下的附加标志（INCOMPLETE/SEQLOCK_DROP） */
 
     /* 每组最后一帧的镜像。心跳被跳过时使用：
      * 本应命中却未命中的槽位从这里补数。 */
@@ -101,6 +101,7 @@ typedef struct {
         uint16_t frag_cnt;
         uint16_t recv_mask;          /* 16 个分片位（Q-51） */
         uint32_t last_frag_us;
+        uint32_t seq;                /* 本次在途下载的配置序号（不覆盖 ack_cache） */
         uint8_t  buf[SIT_CFG_MAX_LEN];
     } frag_rx;
 

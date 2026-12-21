@@ -65,3 +65,7 @@ bool createTestScriptPath();
 // 设置目录（config/Setting）。只是路径工具，与已删除的 ToolSettingInfo 结构无关。
 const QString getSettingPath();
 bool createSettingPath();
+
+/* U52：界面显隐开关（读 configs/SITTool.ini [UI] showBFCC，默认 false） */
+bool isBfccVisible();
+bool isBfccName(const QString &name);

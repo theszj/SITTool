@@ -86,6 +86,7 @@ const char *sitdbg_build_tag(void);
  * 第九个头文件；19b 绝不可直接调用，只能调用上面的
  * sitdbg_task_* / sitdbg_hook_*。
  * ------------------------------------------------------------------ */
+uint16_t calc_expected_mask(const sitdbg_ctx_t *ctx, uint32_t k);
 void pre_segment(sitdbg_ctx_t *ctx, uint32_t k, int next_go);
 int  post_segment(sitdbg_ctx_t *ctx, uint32_t k);   /* 0 正常 / 1 不完整 */
 int  run_actions(sitdbg_ctx_t *ctx, uint8_t pp_id, uint32_t k);
@@ -106,6 +107,9 @@ int  cmd_dispatch(sitdbg_ctx_t *ctx, const uint8_t *frame, uint32_t len);
 int  cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
                      sit_cfg_ack_t *ack);
 void cfg_recv_reset(sitdbg_ctx_t *ctx);
+
+/* 日志内部函数（仅任务上下文或上电阶段调用） */
+void trace_log_throttled(sitdbg_ctx_t *ctx, uint16_t key, const char *msg);
 
 #ifdef __cplusplus
 } /* extern "C" */

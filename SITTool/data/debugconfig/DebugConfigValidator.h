@@ -45,7 +45,7 @@ enum DcErrorCode
 	DC_E_TYPE_WIDTH_MISMATCH,		// 类型与宽度不自洽
 	DC_E_CYCLE_WINDOW_INVALID,		// startCycle >= endCycle
 	DC_E_WAVE_TYPE_INVALID,			// 波形类型不是 1/2/3
-	DC_E_WAVE_FREQ_INVALID,			// 频率为 0，或扫频终止频率不合法
+	DC_E_WAVE_FREQ_INVALID,			// 三角/扫频起始频率为 0 或超上限；扫频终止频率不合法（阶跃波不校验频率）
 	DC_E_INJECT_MODE_INVALID,		// 注入方式不是 替换/叠加
 	DC_E_SLOT_CAPACITY_EXCEEDED,	// 展开槽位超容量（容量由调用方给）
 	DC_E_SLOT_ITEM_TOO_LARGE,		// 单条变量展开后比一整组还大（永远装不进去）
@@ -75,7 +75,14 @@ enum DcErrorCode
 	/* ---- 程序点自动推导（DcPointDerive）：引用的点数超过硬件断点上限 ---- */
 	DC_E_PP_OVER_BP_LIMIT,			// points[] 条数 > PlatformProfile/Breakpoint@limit（limit=0 不检查）
 	/* ---- 数组策略：只允许单个元素，不允许整块 ---- */
-	DC_E_AGGREGATE_NOT_ALLOWED		// samples/writes/waves 出现 ARRAY/STRUCT（整块操作）
+	DC_E_AGGREGATE_NOT_ALLOWED,		// samples/writes/waves 出现 ARRAY/STRUCT（整块操作）
+	/* ---- H1：与目标机 shared/sitdbg/src/cfg_parse.c 对齐的 4 项编译期拦截 ---- */
+	DC_E_PP_TRIGGER_OUT_OF_RANGE,	// points[].triggerCycle > SIT_DBG_TRIGGER_MAX (65535，Q-19)
+	DC_E_PP_ADDR_DUPLICATE,			// 多个已启用程序点填写了相同指令地址
+	DC_E_WAVE_TYPE_UNSUPPORTED,		// waves[].targetType 超出 4 字节（如 f64，目标机拒载）
+	DC_E_WAVE_AMP_ZERO,				// waves[].amp == 0（目标机拒载，Q-28）
+	/* ---- R3：扫频正弦波必须填有限的结束周期（依赖 end_cycle - start_cycle 算扫频时长） ---- */
+	DC_E_SWEEP_ENDCYCLE_INFINITE	// waves[] 扫频行的 endCycle == 4294967295（一直有效）
 };
 
 /* 一条错误 */
@@ -91,7 +98,8 @@ struct DcError
 struct DcValidateOptions
 {
 	int ppIdMax = DC_PP_ID_MAX_DEFAULT;	// 程序点编号上限
-	int slotCapacity = 0;				// 采集展开槽位容量；0 = 不检查（待飞控方给出）
+	int slotCapacity = SIT_R2_CAP;		// H1：默认对齐目标机 R2 容量（512）；传 0 可显式关闭检查
+	uint32_t maxWaveFreqHz = 50u;		// H-P2-2：周期波形奈奎斯特上限（10 ms 周期默认 50 Hz）；0 = 不限
 };
 
 /* 错误码 -> 稳定 ASCII 名（日志/测试用） */

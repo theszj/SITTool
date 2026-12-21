@@ -6,16 +6,20 @@
 #include "../data/PermissionGate.h"	// S13：四级角色能力矩阵
 #include "../data/TxVarDataSource.h"		// S10：实时数据源（VarDataSource 实现）
 #include "../data/ReplayVarDataSource.h"	// S10：回放数据源
+#include "RecordSettingDialog.h"				// D3：记录设置（根目录/自动导出/历史列表）
 #include "../DebugConfigUI/TimeAlignDialog.h"	// S11：离线对齐对话框
 #include <QDir>
+#include <QDesktopServices>				// D3：打开记录目录
 #include <QFile>
 #include <QFileDialog>						// S10：回放选文件
 #include <QFileInfo>						// S10：从文件名推断 CPU
+#include <QJsonParseError>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <iostream>
 #include <QStringListModel>
+#include <QUrl>
 #include <QMetaType>
 #include <QTextStream>						// S04：上电记录 CSV 追加写
 // 00c Step 5：配置下发的 CPU 选择框（纯代码构建，不建 .ui，避免 uic 依赖）
@@ -36,7 +40,6 @@
 #include "./TestRunControlUI/CreateInfoUI.h"
 #include "SITTool.h"
 #include "SITToolTools.h"
-#include "./TestRunControlUI/OneClickStructureUI.h"
 #include "./CPURunControlManager.h"
 // S04：0x14 请求的 mode 常量（SIT_DBG_REQ_START 等）；proto_def.h 只进 .cpp，不进 Q_OBJECT 头
 #include "../../shared/proto/proto_def.h"
@@ -53,6 +56,9 @@
 #include "../DebugConfigUI/DcSamplePicker.h"
 // 00c Step 7: 下发失败原因（TxFailReason）
 #include "../data/debugconfig/ConfigTransmitter.h"
+#include "../data/debugconfig/DebugConfigXmlIO.h"	// R1：配置快照 XML 读写
+#include "../data/debugconfig/DebugConfigCodec.h"	// R6-3：CSV 按真实类型解码
+#include "../data/debugconfig/DcPointDerive.h"
 
 // U15b: FCC 名 → 离散量设备序号
 static int fccNameToDiscIndex(const QString &name)
@@ -109,6 +115,7 @@ static QString txFailReasonText(int reason)
 	case TX_FAIL_COMMIT_TIMEOUT: return QString::fromLocal8Bit("整包回执超时");
 	case TX_FAIL_COMMIT_NVM: return QString::fromLocal8Bit("NVM 写入失败");
 	case TX_FAIL_COMMIT_CRC: return QString::fromLocal8Bit("整包 CRC 错");
+	case TX_FAIL_BUSY: return QString::fromLocal8Bit("设备处于运行/等待放行态（BUSY），请先停止再下发");
 	default: return QString::fromLocal8Bit("原因码 %1").arg(reason);
 	}
 }
@@ -209,6 +216,14 @@ void SynchroDebugManagerUI::installToolBar(RibbonPage *page)
 		mp_oneClickStructure->setChecked(false);
 		connect(mp_oneClickStructure, &QAction::triggered, this, &SynchroDebugManagerUI::slotToolBarActionClicked);
 
+		mp_cancelStructure = new QAction(QString::fromLocal8Bit("取消构型"));
+		mp_cancelStructure->setIcon(gp_awesomeFont->icon(fa::chainbroken, options));
+		mp_cancelStructure->setToolTip(QString::fromLocal8Bit("取消全部可见 CPU 构型（下发 0x15 取消构型指令）"));
+		group->addAction(mp_cancelStructure, Qt::ToolButtonTextUnderIcon);
+		setActionControl(mp_cancelStructure, group);
+		mp_cancelStructure->setChecked(false);
+		connect(mp_cancelStructure, &QAction::triggered, this, &SynchroDebugManagerUI::slotToolBarActionClicked);
+
 		/* S15/S17 补的入口：ELF 解析 / 变量表。
 		   原来 mp_actionElf 只在 slotToolBarActionClicked 里被比较，**从未被创建**——
 		   那段 ElfFileChoiceUI 一直是死代码，界面上根本没有"解析 ELF / 重建变量表"的地方。
@@ -273,35 +288,11 @@ void SynchroDebugManagerUI::slotToolBarActionClicked()
 	}
 	else if (action == mp_oneClickStructure)//一键构型
 	{
-		OneClickStructureUI structureUI;
-		if (structureUI.exec())
-		{
-			QStringList cpuNameList;
-			structureUI.getStructureCpuNameList(cpuNameList);
-
-			for (int i = 0; i < cpuNameList.size(); i++)
-			{
-				const QString &cpuName = cpuNameList.at(i);
-				if (m_CPURunControlManagerMap.contains(cpuName))
-				{
-					CPURunControlManager * cpuRunControlManager = m_CPURunControlManagerMap[cpuName];
-
-					//获取当前cpu对应的elf地址中的elf文件名
-					QString elfDirPath = gp_dataManager->m_elfDirMap[cpuName];
-					QStringList elfNameList;
-					QDirIterator it(elfDirPath, QStringList() << "*.elf", QDir::Files);
-					while (it.hasNext())
-					{
-						it.next();
-						elfNameList.append(it.fileName());
-					}
-
-					QString result = "ELFStructure:" + elfNameList.join(",");
-
-					cpuRunControlManager->sendSystemCmd(CmdStructure, 0, 0, 0, result);
-				}
-			}
-		}
+		oneClickStructureAll();
+	}
+	else if (action == mp_cancelStructure)//取消构型（U53）
+	{
+		oneClickCancelStructureAll();
 	}
 	else if (action == mp_actionDo)
 	{
@@ -377,6 +368,13 @@ void SynchroDebugManagerUI::slotButtonClicked()
 	}
 	else if (button == ui.choiceariableVBtn)
 	{
+		/* R1：回放期间从该次录制快照重选动态分析与绘图变量 */
+		if (m_replaying)
+		{
+			openReplayVariablePicker();
+			return;
+		}
+
 		// 00c Step 6：从「已配置的采集参数」里选。
 		// 原实现弹 GVNameTypeSelectUI 从 ELF 全量符号树里随便选，但数据源已改成按采集槽位回填，
 		// 任选一个没进采集清单的变量永远没有数据。
@@ -438,6 +436,12 @@ void SynchroDebugManagerUI::slotRunStateFeedback(const CmdType &cmdType, const Q
 	case CmdStructure:
 	{
 		setStructureState(cpuName, isSuccess);
+		break;
+	}
+	case CmdCancelStructure:
+	{
+		applyCancelStructureResult(cpuName, isSuccess);
+		break;
 	}
 	default:
 		break;
@@ -471,6 +475,7 @@ void SynchroDebugManagerUI::initUI()
 	initVariablePlotUI();
 	initCPURunControlManagerMap();
 	initDynamicAnalysisTableWidget();
+	initReplayProgressBar();	// D5：回放进度提示条（默认隐藏）
 
 	initConfigPreview();
 	initSelectedCpuNames();
@@ -489,6 +494,7 @@ void SynchroDebugManagerUI::initConnect()
 {
 	//配置与运行（00c Step 2：原同步配置区已删）
 	connect(ui.configDownloadBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);
+	connect(ui.structureAllBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::oneClickStructureAll);
 	connect(ui.previewGotoConfigBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotGotoDebugConfigPage);
 	connect(ui.stopBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);
 	connect(ui.resetBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);
@@ -496,7 +502,27 @@ void SynchroDebugManagerUI::initConnect()
 	// S08: 故障复位（DIF_FAIL_RESET）
 	connect(ui.resetFailBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);
 
-	connect(ui.choiceariableVBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);	
+	connect(ui.choiceariableVBtn, &QPushButton::clicked, this, &SynchroDebugManagerUI::slotButtonClicked);
+
+	/* U3：在「配置下发」下方代码插入「结束测试(清配置)」按钮（不改 .ui） */
+	if (ui.verticalLayout_6 != nullptr)
+	{
+		mp_clearConfigBtn = new QPushButton(QString::fromLocal8Bit("结束测试(清配置)"), this);
+		mp_clearConfigBtn->setMinimumSize(QSize(0, 40));
+		mp_clearConfigBtn->setToolTip(QString::fromLocal8Bit(
+			"通过 0x12 下发空配置（0 断点/0 动作）覆盖清除目标机 NVM，重新上电即恢复正常态（不清空当前配置页）"));
+		const int dlIdx = ui.verticalLayout_6->indexOf(ui.configDownloadBtn);
+		if (dlIdx >= 0)
+		{
+			ui.verticalLayout_6->insertWidget(dlIdx + 1, mp_clearConfigBtn);
+		}
+		else
+		{
+			ui.verticalLayout_6->addWidget(mp_clearConfigBtn);
+		}
+		connect(mp_clearConfigBtn, &QPushButton::clicked,
+				this, &SynchroDebugManagerUI::slotClearConfigClicked);
+	}
 }
 
 void SynchroDebugManagerUI::initFccNameUI(const QMap<QString, QList<MulticastPortInfo>> &fccMulticastPortInfoMap, const QList<QString> &fccNameList)
@@ -532,18 +558,30 @@ void SynchroDebugManagerUI::initFccNameUI(const QMap<QString, QList<MulticastPor
 
 	m_fccConfigUIInfoList << fcc1Info << fcc2Info << fcc3Info << fcc4Info;
 
+	/* U52：隐藏态下过滤掉 BFCC，只映射可见 FCC 分组（FCC1/FCC2/FCC3 维持原网格）；
+	   未配满的格子自然 hide()。 */
+	const bool showBfcc = isBfccVisible();
+	QList<QString> visibleFccNames;
+	for (int i = 0; i < fccNameList.size(); ++i)
+	{
+		const QString &name = fccNameList.at(i);
+		if (!showBfcc && isBfccName(name))
+		{
+			continue;
+		}
+		visibleFccNames << name;
+	}
+
 	//配置界面
 	for (int i = 0; i < m_fccConfigUIInfoList.size(); i++)
 	{
 		FccConfigUIInfo fccUIInfo = m_fccConfigUIInfoList.at(i);
 
-		// 界面分组固定 4 个（FCC1/FCC2/FCC3/BFCC），而 fccNameList 的长度取决于配置文件里实际配了几台 FCC，
-		// 两者可能不一致（只配 3 台 / 某台被跳过 / 配置文件解析失败时为空）。
-		// 必须"先判边界再取值"：QList::at() 越界在 Debug 版直接断言崩溃，在 Release 版读到脏数据。
-		if (i < fccNameList.size() && !fccNameList.at(i).isEmpty())
+		if (i < visibleFccNames.size() && !visibleFccNames.at(i).isEmpty())
 		{
-			const QString &fccName = fccNameList.at(i);
+			const QString &fccName = visibleFccNames.at(i);
 			fccUIInfo.box->setTitle(fccName);
+			fccUIInfo.box->show();
 
 			if (fccMulticastPortInfoMap.contains(fccName))
 			{
@@ -692,11 +730,11 @@ void SynchroDebugManagerUI::setStructureState(const QString & cpuName, bool isSu
 }
 
 /* ------------------------------------------------------------------
- * 构型状态按钮：灰 = 单独构型 / 绿 = 取消构型状态 / 红 = 重新构型
+ * 构型状态按钮：灰 = 单独构型 / 绿 = 取消构型（0x15）/ 红 = 重新构型
  *
- * 为什么绿色只能"取消状态"：协议里没有"取消构型"命令（0x08 只有下发名单），
- * 目标机收到什么就构什么。这里复位的是上位机的状态与"已构型"清单，
- * 目标机已加载的配置保留 —— 日志里会明确写清，避免被当成"已让目标机退出构型"。
+ * U53 新增 0x15 取消构型指令：点击绿色指示灯或工具栏「取消构型」按钮，
+ * 均会先弹窗确认再向目标机发送 0x15（"ELFUnstructure"），仅在收到成功
+ * 回执后才将绿灯与已构型状态复位为未构型（灰灯）。
  * ------------------------------------------------------------------ */
 
 void SynchroDebugManagerUI::bindStructureButtons()
@@ -707,6 +745,10 @@ void SynchroDebugManagerUI::bindStructureButtons()
 	for (int i = 0; i < m_fccConfigUIInfoList.size(); ++i)
 	{
 		const FccConfigUIInfo &info = m_fccConfigUIInfoList.at(i);
+		if (info.box == NULL || info.box->isHidden())
+		{
+			continue;
+		}
 		const QString fccName = info.box->title();
 
 		QPushButton *btns[2] = { info.cpu1StateBtn, info.cpu2StateBtn };
@@ -759,7 +801,7 @@ void SynchroDebugManagerUI::applyStructureState(const QString &cpuFullName)
 	if (st == CpuStructOk)
 	{
 		icon = QString::fromLatin1("ready");
-		tip = QString::fromLocal8Bit("已构型：点击取消构型状态（仅上位机；目标机配置保留）");
+		tip = QString::fromLocal8Bit("已构型：点击取消该 CPU 构型（发送 0x15 取消构型指令）");
 	}
 	else if (st == CpuStructFailed)
 	{
@@ -810,6 +852,64 @@ void SynchroDebugManagerUI::slotStructureButtonClicked()
 	configureSingleCpu(cpuFullName);
 }
 
+void SynchroDebugManagerUI::oneClickStructureAll()
+{
+	if (gp_dataManager == nullptr)
+	{
+		return;
+	}
+
+	const bool showBfcc = isBfccVisible();
+	int sentCount = 0;
+	QStringList skippedList;
+
+	for (int i = 0; i < gp_dataManager->m_cpuNameList.size(); ++i)
+	{
+		const QString &cpuName = gp_dataManager->m_cpuNameList.at(i);
+		if (!showBfcc && isBfccName(cpuName))
+		{
+			continue;
+		}
+
+		CPURunControlManager *mgr = m_CPURunControlManagerMap.value(cpuName, nullptr);
+		if (mgr == nullptr || mgr->threadWorker() == nullptr)
+		{
+			continue;	/* 无以太网通道（如 ethernet="false"），跳过 */
+		}
+
+		const QString elfDir = gp_dataManager->m_elfDirMap.value(cpuName);
+		if (elfDir.isEmpty())
+		{
+			skippedList << QString::fromLocal8Bit("%1(未选ELF目录)").arg(cpuName);
+			continue;
+		}
+
+		QDirIterator it(elfDir, QStringList() << QString::fromLatin1("*.elf"), QDir::Files);
+		if (!it.hasNext())
+		{
+			skippedList << QString::fromLocal8Bit("%1(目录无.elf)").arg(cpuName);
+			continue;
+		}
+
+		configureSingleCpu(cpuName);
+		++sentCount;
+	}
+
+	if (sentCount == 0)
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("一键构型"),
+			QString::fromLocal8Bit("未找到可构型的 ELF 文件，请先点击「ELF 变量表」配置各 CPU 的 ELF 路径。"));
+		return;
+	}
+
+	QString msg = QString::fromLocal8Bit("[构型] 一键构型已下发至 %1 台 CPU").arg(sentCount);
+	if (!skippedList.isEmpty())
+	{
+		msg += QString::fromLocal8Bit("；跳过：%1").arg(skippedList.join(QString::fromLocal8Bit("、")));
+	}
+	appendFccLog(QString(), msg, skippedList.isEmpty() ? 0 : 1, QString::fromLocal8Bit("构型"));
+}
+
 void SynchroDebugManagerUI::configureSingleCpu(const QString &cpuFullName)
 {
 	if (!m_CPURunControlManagerMap.contains(cpuFullName))
@@ -849,12 +949,106 @@ void SynchroDebugManagerUI::configureSingleCpu(const QString &cpuFullName)
 
 void SynchroDebugManagerUI::cancelCpuStructure(const QString &cpuFullName)
 {
-	m_cpuStructState.insert(cpuFullName, CpuStructNone);
-	gp_dataManager->m_cpuStructureStatusMap[cpuFullName] = false;
-	applyStructureState(cpuFullName);
+	CPURunControlManager *mgr = m_CPURunControlManagerMap.value(cpuFullName, nullptr);
+	if (mgr == nullptr || mgr->threadWorker() == nullptr)
+	{
+		logCpuLine(cpuFullName, QString::fromLocal8Bit("该 CPU 未接入命令通道，无法下发 0x15 取消构型"), 2);
+		return;
+	}
 
-	logCpuLine(cpuFullName, QString::fromLocal8Bit(
-				   "已取消构型状态（仅上位机；协议无取消命令，目标机已加载的配置保留）"), 1);
+	const QMessageBox::StandardButton ans = QMessageBox::question(
+		this,
+		QString::fromLocal8Bit("取消构型"),
+		QString::fromLocal8Bit("确认向 %1 下发取消构型指令（0x15）并复位构型状态吗？").arg(cpuFullName),
+		QMessageBox::Yes | QMessageBox::No,
+		QMessageBox::No);
+	if (ans != QMessageBox::Yes)
+	{
+		return;
+	}
+
+	mgr->sendSystemCmd(CmdCancelStructure, 0, 0, 0, QString::fromLatin1("ELFUnstructure"));
+	logCpuLine(cpuFullName, QString::fromLocal8Bit("已单独下发 0x15 取消构型请求，等待目标机回执"), 0);
+}
+
+void SynchroDebugManagerUI::oneClickCancelStructureAll()
+{
+	if (gp_dataManager == nullptr)
+	{
+		return;
+	}
+
+	const bool showBfcc = isBfccVisible();
+	QStringList targetCpus;
+	for (int i = 0; i < gp_dataManager->m_cpuNameList.size(); ++i)
+	{
+		const QString &cpuName = gp_dataManager->m_cpuNameList.at(i);
+		if (!showBfcc && isBfccName(cpuName))
+		{
+			continue;
+		}
+
+		CPURunControlManager *mgr = m_CPURunControlManagerMap.value(cpuName, nullptr);
+		if (mgr == nullptr || mgr->threadWorker() == nullptr)
+		{
+			continue;	/* 无以太网通道，跳过 */
+		}
+		targetCpus.append(cpuName);
+	}
+
+	if (targetCpus.isEmpty())
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("取消构型"),
+			QString::fromLocal8Bit("未找到已接入命令通道的可见 CPU。"));
+		return;
+	}
+
+	const QMessageBox::StandardButton ans = QMessageBox::question(
+		this,
+		QString::fromLocal8Bit("取消构型"),
+		QString::fromLocal8Bit("确认向全部 %1 台可见 CPU（%2）下发取消构型指令（0x15）吗？")
+			.arg(targetCpus.size())
+			.arg(targetCpus.join(QString::fromLocal8Bit("、"))),
+		QMessageBox::Yes | QMessageBox::No,
+		QMessageBox::No);
+	if (ans != QMessageBox::Yes)
+	{
+		return;
+	}
+
+	const QString payload = QString::fromLatin1("ELFUnstructure");
+	for (int i = 0; i < targetCpus.size(); ++i)
+	{
+		const QString &cpuName = targetCpus.at(i);
+		CPURunControlManager *mgr = m_CPURunControlManagerMap.value(cpuName, nullptr);
+		if (mgr != nullptr)
+		{
+			mgr->sendSystemCmd(CmdCancelStructure, 0, 0, 0, payload);
+		}
+	}
+
+	appendFccLog(QString(),
+		QString::fromLocal8Bit("[构型] 一键取消构型（0x15）已下发至 %1 台 CPU").arg(targetCpus.size()),
+		0,
+		QString::fromLocal8Bit("构型"));
+}
+
+void SynchroDebugManagerUI::applyCancelStructureResult(const QString &cpuName, bool isSuccess)
+{
+	if (!isSuccess)
+	{
+		logCpuLine(cpuName, QString::fromLocal8Bit("0x15 取消构型失败或超时，保持当前构型状态"), 2);
+		return;
+	}
+
+	m_cpuStructState.insert(cpuName, CpuStructNone);
+	if (gp_dataManager != nullptr)
+	{
+		gp_dataManager->m_cpuStructureStatusMap[cpuName] = false;
+	}
+	applyStructureState(cpuName);
+
+	logCpuLine(cpuName, QString::fromLocal8Bit("0x15 取消构型成功，已复位为未构型状态"), 0);
 }
 
 
@@ -1075,15 +1269,11 @@ void SynchroDebugManagerUI::slotGotoDebugConfigPage()
 	emit signalGotoDebugConfigPage();
 }
 
-void SynchroDebugManagerUI::slotConfigDownloadClicked()
+bool SynchroDebugManagerUI::selectTargetCpusDialog(const QString &title, const QString &hint,
+													 const QString &okText, QStringList &targetsOut)
 {
-	// S13：下发属于测试配置动作，检验角色不可用
-	if (!permAllow(CapConfigDownload, QString::fromLocal8Bit("配置下发")))
-	{
-		return;
-	}
+	targetsOut.clear();
 
-	// 00c Step 5：先选目标 CPU（默认全选 6 台；BFCC 不参与以太网，不列出、不要勾选）
 	QStringList candidates;
 	QMap<QString, CPURunControlManager *>::const_iterator it;
 	for (it = m_CPURunControlManagerMap.constBegin(); it != m_CPURunControlManagerMap.constEnd(); ++it)
@@ -1095,22 +1285,22 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 	}
 	if (candidates.isEmpty())
 	{
-		QMessageBox::information(this, QString::fromLocal8Bit("配置下发"),
-			QString::fromLocal8Bit("没有可下发的 CPU（BFCC 不参与以太网）。"));
-		return;
+		QMessageBox::information(this, title,
+			QString::fromLocal8Bit("没有可操作的 CPU（BFCC 不参与以太网）。"));
+		return false;
 	}
 	std::sort(candidates.begin(), candidates.end());
 
 	QDialog dlg(this);
-	dlg.setWindowTitle(QString::fromLocal8Bit("配置下发"));
+	dlg.setWindowTitle(title);
 	QVBoxLayout *dlgLayout = new QVBoxLayout(&dlg);
-	dlgLayout->addWidget(new QLabel(QString::fromLocal8Bit("选择要下发的 CPU（默认全选）："), &dlg));
+	dlgLayout->addWidget(new QLabel(hint, &dlg));
 
 	QList<QCheckBox *> boxes;
 	for (int i = 0; i < candidates.size(); ++i)
 	{
 		QCheckBox *box = new QCheckBox(candidates.at(i), &dlg);
-		box->setChecked(true);		// 默认全选
+		box->setChecked(true);
 		dlgLayout->addWidget(box);
 		boxes << box;
 	}
@@ -1118,7 +1308,7 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 	QHBoxLayout *btnLayout = new QHBoxLayout();
 	QPushButton *btnAll = new QPushButton(QString::fromLocal8Bit("全选"), &dlg);
 	QPushButton *btnNone = new QPushButton(QString::fromLocal8Bit("全不选"), &dlg);
-	QPushButton *btnOk = new QPushButton(QString::fromLocal8Bit("下发"), &dlg);
+	QPushButton *btnOk = new QPushButton(okText, &dlg);
 	QPushButton *btnCancel = new QPushButton(QString::fromLocal8Bit("取消"), &dlg);
 	btnOk->setDefault(true);
 	btnLayout->addWidget(btnAll);
@@ -1145,26 +1335,85 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 
 	if (dlg.exec() != QDialog::Accepted)
 	{
-		return;
+		return false;
 	}
 
-	QStringList targets;
 	for (int i = 0; i < boxes.size(); ++i)
 	{
 		if (boxes.at(i)->isChecked())
 		{
-			targets << boxes.at(i)->text();
+			targetsOut << boxes.at(i)->text();
 		}
 	}
-	if (targets.isEmpty())
+	if (targetsOut.isEmpty())
 	{
-		QMessageBox::information(this, QString::fromLocal8Bit("配置下发"),
+		QMessageBox::information(this, title,
 			QString::fromLocal8Bit("请至少选择一台 CPU。"));
+		return false;
+	}
+	return true;
+}
+
+void SynchroDebugManagerUI::slotConfigDownloadClicked()
+{
+	// S13：下发属于测试配置动作，检验角色不可用
+	if (!permAllow(CapConfigDownload, QString::fromLocal8Bit("配置下发")))
+	{
+		return;
+	}
+
+	/* R5：取消「未点校验就不让下发」的人工前置卡口，改为下发前自动校验全部 CPU。
+	   校验通过则直接继续选择目标 CPU 并下发；不通过则拦截并弹窗列出错误摘要，
+	   支持一键跳转到已自动定位标红的「调试配置」页。
+	   注意：compileForCpu() 内部仍有重新推导 + 编译期校验作为双保险；
+	   「结束测试(清配置)」（slotClearConfigClicked）下发固定 26 B 空配置，不走此校验。 */
+	if (mp_debugConfigUI == nullptr)
+	{
+		QMessageBox::warning(this, QString::fromLocal8Bit("配置下发"),
+			QString::fromLocal8Bit("调试配置页尚未初始化，无法下发。"));
+		return;
+	}
+	QString errSummary;
+	if (!mp_debugConfigUI->validateAll(&errSummary))
+	{
+		const QString logText = QString::fromLocal8Bit("[配置] 下发已拦截：自动校验未通过：\n%1").arg(errSummary);
+		Log::warn(logText);
+		appendFccLog(QString(), logText, 2, QString::fromLocal8Bit("配置"));
+		QMessageBox box(QMessageBox::Warning, QString::fromLocal8Bit("配置下发"),
+			QString::fromLocal8Bit("当前调试配置未通过校验，已阻止下发。\n已自动定位到出错 CPU 并标红单元格：\n\n%1")
+				.arg(errSummary),
+			QMessageBox::NoButton, this);
+		QPushButton *gotoBtn = box.addButton(QString::fromLocal8Bit("前往调试配置页"), QMessageBox::AcceptRole);
+		box.addButton(QString::fromLocal8Bit("关闭"), QMessageBox::RejectRole);
+		box.exec();
+		if (box.clickedButton() == gotoBtn)
+		{
+			emit signalGotoDebugConfigPage();
+		}
+		return;
+	}
+
+	QStringList targets;
+	if (!selectTargetCpusDialog(QString::fromLocal8Bit("配置下发"),
+								QString::fromLocal8Bit("选择要下发的 CPU（默认全选）："),
+								QString::fromLocal8Bit("下发"), targets))
+	{
 		return;
 	}
 
 	// 00c Step 7：逐台编译 + 真下发。
 	// 顺序必须是"先注入组表、再启动分片下发"——组表不进，回传解析会整帧丢弃。
+	/* R4：新一轮配置下发前，若正在记录上一轮则先自动停录保存，并清除旧预约 */
+	if (m_recording)
+	{
+		stopRecordingInternal();
+		appendFccLog(QString(), QString::fromLocal8Bit("[记录] 新配置下发前已自动停止并保存上一轮记录"), 0,
+			QString::fromLocal8Bit("数据记录"));
+	}
+	m_autoRecordArmed = false;
+	m_autoRecordTargetSeqs.clear();
+	m_autoRecordBaselineValidFrames.clear();
+
 	QStringList failed;
 
 	// S06：新一轮下发，进度文案去重缓存清零（否则首片文案与上轮末片相同时不刷新）
@@ -1255,6 +1504,35 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 			}
 			m_cpuFullNameById.insert(int(portInfo.m_id), cpuFullName);	// S03：cpuId → 名字
 
+			/* R1：下发时刻冻结当次实际编译下发的配置快照 + varDefs + 控制周期 */
+			m_deployedConfigs.insert(int(portInfo.m_id), cfg);
+			{
+				QVector<DeployedVarDef> defs;
+				const size_t defN = std::min(cfg.samples.size(), compiled.plan.slotOfSample.size());
+				for (size_t k = 0; k < defN; ++k)
+				{
+					const SampleItem &sample = cfg.samples[k];
+					if (sample.varName.empty())
+					{
+						continue;
+					}
+					DeployedVarDef def;
+					def.slot = compiled.plan.slotOfSample[k];
+					def.varName = sample.varName;
+					def.type = sample.type;
+					def.width = sample.width;
+					def.addr = sample.addr;
+					def.ppId = sample.ppId;
+					defs.append(def);
+				}
+				m_deployedVarDefs.insert(int(portInfo.m_id), defs);
+			}
+			{
+				const uint32_t profileCycle = (mp_debugConfigUI != nullptr)
+					? mp_debugConfigUI->platformProfile().timing.cycleUs : 0u;
+				m_deployedCycleUs = (profileCycle > 0u) ? profileCycle : 10000u;
+			}
+
 			/* S09：登记"要记录哪些槽位"。
 			   取组表展开（firstSlot..firstSlot+count-1），而不是只取有变量名的槽 ——
 			   空洞槽位也要按原样留存，回放时才能复现同一份组表布局。 */
@@ -1271,6 +1549,7 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 				m_recordSlotsByCpu.insert(int(portInfo.m_id), recordSlots);
 				m_slotVarNameByCpu.insert(int(portInfo.m_id), slotVarName);
 				m_configSeqByCpu.insert(int(portInfo.m_id), compiled.seq);
+				m_clearSeqByCpu.remove(int(portInfo.m_id));
 
 				/* S04：本轮是新配置，之前那个"已生效"不再成立 —— 必须等这次重启后的
 				   状态帧重新确认，否则界面会一直显示上一次的绿灯。 */
@@ -1324,6 +1603,150 @@ void SynchroDebugManagerUI::slotConfigDownloadClicked()
 	refreshDownloadAggregateText();
 
 	runStart();
+}
+
+void SynchroDebugManagerUI::slotClearConfigClicked()
+{
+	if (!permAllow(CapConfigDownload, QString::fromLocal8Bit("结束测试(清配置)")))
+	{
+		return;
+	}
+
+	QStringList targets;
+	if (!selectTargetCpusDialog(
+			QString::fromLocal8Bit("结束测试(清配置)"),
+			QString::fromLocal8Bit("将向所选 CPU 下发 26 B 空配置（0 断点/0 动作）；\n"
+								   "严格 Q-06 下请先点停止；下发成功后重新上电即恢复正常态（不清空当前配置页）："),
+			QString::fromLocal8Bit("下发空配置"), targets))
+	{
+		return;
+	}
+
+	/* R4：结束测试(清配置)不预约自动记录，并立即清除之前的预约 */
+	{
+		const bool wasArmed = m_autoRecordArmed;
+		m_autoRecordArmed = false;
+		m_autoRecordTargetSeqs.clear();
+		m_autoRecordBaselineValidFrames.clear();
+		if (wasArmed)
+		{
+			appendFccLog(QString(), QString::fromLocal8Bit("[记录] 结束测试(清配置)：已取消自动记录预约"), 0,
+				QString::fromLocal8Bit("数据记录"));
+		}
+	}
+
+	/* D1：记录中执行「结束测试(清配置)」——先自动停止并落盘本次记录，
+	   避免后续清掉 m_recordSlotsByCpu 导致正在记录的槽位丢数据。 */
+	if (m_recording)
+	{
+		stopRecordingInternal();
+		appendFccLog(QString(), QString::fromLocal8Bit("[记录] 结束测试(清配置)：已自动停止记录并落盘"), 0,
+			QString::fromLocal8Bit("数据记录"));
+	}
+
+	QStringList failed;
+	m_lastDownloadProgressText.clear();
+	m_downloadAgg.clear();
+	m_downloadTargetCount = targets.size();
+	for (int i = 0; i < targets.size(); ++i)
+	{
+		m_downloadAgg.insert(targets.at(i), DownloadAgg());
+	}
+
+	for (int i = 0; i < targets.size(); ++i)
+	{
+		const QString &cpuFullName = targets.at(i);
+		MulticastPortInfo portInfo;
+		if (!gp_dataManager->getCpuInfo(cpuFullName, portInfo))
+		{
+			logCpuState(cpuFullName, QString::fromLocal8Bit("清配置失败：未在组播配置里"));
+			failed << cpuFullName;
+			continue;
+		}
+		const int cpuId = int(portInfo.m_id);
+
+		CompiledConfig compiled;
+		QString errText;
+		if (mp_debugConfigUI != nullptr)
+		{
+			if (!mp_debugConfigUI->compileEmptyForCpu(cpuId, compiled, errText))
+			{
+				logCpuState(cpuFullName, QString::fromLocal8Bit("编译空配置失败：%1").arg(errText));
+				failed << cpuFullName;
+				continue;
+			}
+		}
+		else
+		{
+			DebugConfig emptyCfg;
+			emptyCfg.cpuId = (uint8_t)cpuId;
+			emptyCfg.goMode = (uint8_t)DC_GO_AUTO;
+			emptyCfg.autoGoCycle = 0u;
+			CompileOptions opts;
+			opts.seq = uint32_t(QDateTime::currentMSecsSinceEpoch() / 1000);
+			if (opts.seq <= m_configSeqByCpu.value(cpuId, 0u))
+			{
+				opts.seq = m_configSeqByCpu.value(cpuId, 0u) + 1u;
+			}
+			std::vector<DcError> errs;
+			if (!compileDebugConfig(emptyCfg, compiled, errs, opts))
+			{
+				logCpuState(cpuFullName, QString::fromLocal8Bit("编译空配置失败"));
+				failed << cpuFullName;
+				continue;
+			}
+		}
+
+		QMap<QString, CPURunControlManager *>::iterator mgrIt =
+			m_CPURunControlManagerMap.find(cpuFullName);
+		MulticastThreadWork *worker =
+			(mgrIt == m_CPURunControlManagerMap.end()) ? nullptr : (*mgrIt)->threadWorker();
+		if (worker == nullptr)
+		{
+			logCpuState(cpuFullName, QString::fromLocal8Bit("清配置失败：通信线程未就绪"));
+			failed << cpuFullName;
+			continue;
+		}
+
+		/* D5 修复：结束测试(清配置)只清记录槽位，**不得覆盖**绘图/动态分析表的变量绑定。
+		   原实现用空 vars 的 SnapshotBinding 覆盖原绑定，导致之后离线回放时
+		   record.json.vars 与「当前绑定变量数 0」判为槽位不一致，且 snapshotValue
+		   找不到变量映射，绘图与动态表都无数据。数据源仍指向同一 dataBus，保留原绑定即可。 */
+		m_cpuFullNameById.insert(cpuId, cpuFullName);
+		m_recordSlotsByCpu.remove(cpuId);
+		m_slotVarNameByCpu.remove(cpuId);
+		m_configSeqByCpu.insert(cpuId, compiled.seq);
+		m_clearSeqByCpu.insert(cpuId, compiled.seq);
+		m_dbgTrack[cpuId].announcedActive = false;
+		m_dbgTrack[cpuId].announcedMismatchSeq = 0;
+		m_dlState[cpuId].onStart();
+
+		const QByteArray emptyPlan;
+		const QByteArray blob(reinterpret_cast<const char *>(compiled.blob.data()),
+							  int(compiled.blob.size()));
+
+		QMetaObject::invokeMethod(worker, "slotApplyConfigPlan", Qt::QueuedConnection,
+			Q_ARG(quint32, compiled.seq), Q_ARG(QByteArray, emptyPlan));
+		QMetaObject::invokeMethod(worker, "slotStartConfigDownload", Qt::QueuedConnection,
+			Q_ARG(QByteArray, blob), Q_ARG(quint32, compiled.seq));
+
+		logCpuState(cpuFullName, QString::fromLocal8Bit("下发空配置中（%1 B，seq=%2）")
+			.arg(int(compiled.blob.size())).arg(compiled.seq));
+	}
+
+	for (int i = 0; i < failed.size(); ++i)
+	{
+		if (m_downloadAgg.contains(failed.at(i)))
+		{
+			m_downloadAgg[failed.at(i)].state = 3;
+		}
+	}
+	refreshDownloadAggregateText();
+	/* U51：结束测试(清配置)不再启动新一轮绘图；仅暂停仿真计时器，保留当前曲线供查看。 */
+	if (mp_variablePlotUI != nullptr)
+	{
+		mp_variablePlotUI->pause();
+	}
 }
 
 void SynchroDebugManagerUI::applyDiscreteToSelected(bool att, bool reset, bool failReset, const QString &actionText)
@@ -1424,18 +1847,22 @@ void SynchroDebugManagerUI::initDiscreteOutput()
 	}
 }
 
-void SynchroDebugManagerUI::appendFccLog(const QString &fccName, const QString &text, int logState)
+void SynchroDebugManagerUI::appendFccLog(const QString &fccName, const QString &text, int logState,
+	const QString &channel)
 {
 	if (fccName.isEmpty())
 	{
-		// 设备级消息（初始化失败、读回不可用）：所有 FCC 控制台各打一条
+		/* 设备级消息（离散量异常 / 数据记录与回放）：所有 FCC 控制台各打一条。
+		   channel 缺省为「离散量」（保持其它设备级日志不变）；
+		   D2：[记录]/[回放] 日志传「数据记录」。 */
+		const QString title = channel.isEmpty() ? QString::fromLocal8Bit("离散量") : channel;
 		QMap<QString, LogUI *>::const_iterator it;
 		for (it = gp_dataManager->mp_LogUIMap.constBegin();
 			 it != gp_dataManager->mp_LogUIMap.constEnd(); ++it)
 		{
 			if (it.value() != nullptr)
 			{
-				it.value()->appendLogText(text, QString::fromLocal8Bit("离散量"), logState);
+				it.value()->appendLogText(text, title, logState);
 			}
 		}
 		return;
@@ -1835,6 +2262,50 @@ bool SynchroDebugManagerUI::pickPlotVariables(const QList<GVNameType> &preselect
 {
 	out.clear();
 
+	/* R1：回放期间变量配置来自该次录制快照，不依赖在线调试配置页 */
+	if (m_replaying)
+	{
+		if (m_replayConfigStore.isEmpty())
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("变量配置"),
+				QString::fromLocal8Bit("当前回放没有可选择的变量配置。"));
+			return false;
+		}
+		const QSet<QString> allowedReplay = preselectedKeysFromGv(m_currentReadDataGvInfoList);
+		if (allowedReplay.isEmpty())
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("变量配置"),
+				QString::fromLocal8Bit(
+					"动态分析还没有选择变量。\n"
+					"只有动态分析里选中的变量才有回放数据，请先在那里点「选择变量」再配置绘图。"));
+			return false;
+		}
+		const QMap<int, DebugConfig> storeReplay =
+			filterStoreBySampleKeys(m_replayConfigStore, m_replayCpuNames, allowedReplay);
+		if (storeReplay.isEmpty())
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("变量配置"),
+				QString::fromLocal8Bit(
+					"动态分析里的变量不在当前回放配置中。\n"
+					"请回动态分析页重新点「选择变量」。"));
+			return false;
+		}
+		DcSamplePicker pickerReplay(storeReplay, m_replayCpuNames, false, this);
+		pickerReplay.setDialogTitle(QString::fromLocal8Bit("离线回放 - 变量配置"));
+		pickerReplay.setHideGotoConfig(true);
+		pickerReplay.setPreselectedKeys(preselectedKeysFromGv(preselect));
+		if (pickerReplay.exec() != QDialog::Accepted)
+		{
+			return false;
+		}
+		if (pickerReplay.gotoConfigRequested())
+		{
+			return false;
+		}
+		out = gvListFromDcSamples(pickerReplay.selectedSamples());
+		return true;
+	}
+
 	if (mp_debugConfigUI == nullptr)
 	{
 		QMessageBox::information(this, QString::fromLocal8Bit("变量配置"),
@@ -1925,6 +2396,330 @@ void SynchroDebugManagerUI::fillDynamicTableFromSamples(const QList<DcPickedSamp
 	}
 }
 
+/* D3/D4/R6-3：从记录目录（record.json + 各台 <cpu>.bin）导出 CSV 到 outDir。
+   R6-3：优先依据 record.json.varDefs（及 config_snapshot）按真实变量类型解码工程值：
+     表头 varName,pktSeq,type,value,rawHex
+     f32/f64 输出浮点（f64 合并相邻两槽），有符号/无符号/布尔按类型输出十进制，rawHex 保留原始位模式；
+     无类型信息的 v1 旧录盘按 u32 输出并保留 rawHex。 */
+static QString csvDoubleText(double v, quint8 type)
+{
+	if (type == (quint8)SIT_TYPE_F64)
+	{
+		return QString::number(v, 'g', 15);
+	}
+	if (type == (quint8)SIT_TYPE_F32)
+	{
+		return QString::number(v, 'g', 9);
+	}
+	if (type == (quint8)SIT_TYPE_U8 || type == (quint8)SIT_TYPE_U16 || type == (quint8)SIT_TYPE_U32)
+	{
+		return QString::number((qulonglong)v);
+	}
+	if (type == (quint8)SIT_TYPE_I8 || type == (quint8)SIT_TYPE_I16 || type == (quint8)SIT_TYPE_I32)
+	{
+		return QString::number((qlonglong)v);
+	}
+	if (type == (quint8)SIT_TYPE_BOOL)
+	{
+		return (v != 0.0) ? QString::fromLatin1("1") : QString::fromLatin1("0");
+	}
+	return QString::number(v, 'g', 15);
+}
+
+static bool exportRecordingCsvFromDir(const QString &recordDir, const QString &outDir,
+	int &written, int &totalEntries, int &overwritten, QStringList &failed)
+{
+	written = 0;
+	totalEntries = 0;
+	overwritten = 0;
+	failed.clear();
+
+	if (recordDir.isEmpty() || outDir.isEmpty())
+	{
+		failed << QString::fromLocal8Bit("参数为空（记录目录或输出目录）");
+		return false;
+	}
+	if (!QDir().mkpath(outDir))
+	{
+		failed << QString::fromLocal8Bit("输出目录创建失败：%1").arg(outDir);
+		return false;
+	}
+
+	QFile jf(QString::fromLatin1("%1/record.json").arg(recordDir));
+	if (!jf.open(QIODevice::ReadOnly))
+	{
+		failed << QString::fromLocal8Bit("record.json（缺失或无法读取）");
+		return false;
+	}
+	const QByteArray jsonRaw = jf.readAll();
+	jf.close();
+
+	QJsonParseError perr;
+	const QJsonDocument doc = QJsonDocument::fromJson(jsonRaw, &perr);
+	if (perr.error != QJsonParseError::NoError || !doc.isObject())
+	{
+		failed << QString::fromLocal8Bit("record.json（解析失败）");
+		return false;
+	}
+	const QJsonArray cpus = doc.object().value(QString::fromLatin1("cpus")).toArray();
+	if (cpus.isEmpty())
+	{
+		failed << QString::fromLocal8Bit("record.json（未列出 CPU）");
+		return false;
+	}
+
+	for (int i = 0; i < cpus.size(); ++i)
+	{
+		const QJsonObject co = cpus.at(i).toObject();
+		const QString cpuName = co.value(QString::fromLatin1("cpu")).toString();
+		if (cpuName.isEmpty())
+		{
+			failed << QString::fromLocal8Bit("record.json 中存在缺少 cpu 名称的条目");
+			continue;
+		}
+		QString binName = co.value(QString::fromLatin1("bin")).toString();
+		if (binName.isEmpty())
+		{
+			binName = QString::fromLatin1("%1.bin").arg(cpuName);
+		}
+
+		QFile bf(QString::fromLatin1("%1/%2").arg(recordDir, binName));
+		if (!bf.open(QIODevice::ReadOnly))
+		{
+			failed << QString::fromLocal8Bit("%1（bin 文件缺失或无法读取）").arg(cpuName);
+			continue;
+		}
+		const QByteArray raw = bf.readAll();
+		bf.close();
+
+		DebugRecorder rec;
+		if (!rec.fromBinary(reinterpret_cast<const uint8_t *>(raw.constData()), size_t(raw.size())))
+		{
+			failed << QString::fromLocal8Bit("%1（bin 格式错误或文件损坏）").arg(cpuName);
+			continue;
+		}
+
+		/* 变量名映射（兼容旧 v1） */
+		QMap<quint16, QString> varsBySlot;
+		const QJsonObject varsObj = co.value(QString::fromLatin1("vars")).toObject();
+		for (QJsonObject::const_iterator it = varsObj.constBegin(); it != varsObj.constEnd(); ++it)
+		{
+			bool ok = false;
+			const uint slot = it.key().toUInt(&ok);
+			if (ok && slot <= 0xFFFFu)
+			{
+				varsBySlot.insert(quint16(slot), it.value().toString());
+			}
+		}
+
+		/* 类型定义：record.json.varDefs 优先 */
+		QMap<quint16, DeployedVarDef> defBySlot;
+		const QJsonArray defsArr = co.value(QString::fromLatin1("varDefs")).toArray();
+		for (int d = 0; d < defsArr.size(); ++d)
+		{
+			const QJsonObject o = defsArr.at(d).toObject();
+			DeployedVarDef def;
+			def.slot = quint16(o.value(QString::fromLatin1("slot")).toInt(0));
+			def.varName = o.value(QString::fromLatin1("varName")).toString().toStdString();
+			def.type = quint8(o.value(QString::fromLatin1("type")).toInt((int)SIT_TYPE_U32));
+			def.width = quint8(o.value(QString::fromLatin1("width")).toInt(4));
+			if (def.width == 0)
+			{
+				def.width = (def.type == (quint8)SIT_TYPE_F64) ? 8 : 4;
+			}
+			defBySlot.insert(def.slot, def);
+		}
+
+		/* 无 varDefs：尝试 config_snapshot XML 补全类型，再退化为 vars + u32/4B */
+		if (defBySlot.isEmpty())
+		{
+			QMap<QString, DeployedVarDef> snapDefs;
+			QString cfgRel = co.value(QString::fromLatin1("configFile")).toString();
+			if (cfgRel.isEmpty())
+			{
+				const int cpuId = co.contains(QString::fromLatin1("cpuId"))
+					? co.value(QString::fromLatin1("cpuId")).toInt(-1) : -1;
+				if (cpuId >= 0)
+				{
+					cfgRel = QString::fromLatin1("config_snapshot/DebugConfig-%1.xml").arg(cpuId);
+				}
+			}
+			QFile cf(QDir(recordDir).filePath(cfgRel));
+			if (!cfgRel.isEmpty() && cf.open(QIODevice::ReadOnly))
+			{
+				DebugConfigDocument sdoc;
+				std::vector<DcError> errs;
+				if (debugConfigFromXml(QString::fromUtf8(cf.readAll()).toStdString(), sdoc, errs))
+				{
+					/* varName → slot 反查（vars 里已有真实槽位） */
+					QMap<QString, quint16> slotByName;
+					for (QMap<quint16, QString>::const_iterator vit = varsBySlot.constBegin();
+						 vit != varsBySlot.constEnd(); ++vit)
+					{
+						slotByName.insert(vit.value(), vit.key());
+					}
+					for (size_t k = 0; k < sdoc.cfg.samples.size(); ++k)
+					{
+						const SampleItem &sample = sdoc.cfg.samples[k];
+						const QString name = QString::fromUtf8(sample.varName.c_str());
+						if (name.isEmpty())
+						{
+							continue;
+						}
+						DeployedVarDef def;
+						def.slot = slotByName.contains(name) ? slotByName.value(name) : sample.slot;
+						def.varName = sample.varName;
+						def.type = sample.type;
+						def.width = sample.width;
+						def.addr = sample.addr;
+						def.ppId = sample.ppId;
+						if (def.width == 0)
+						{
+							def.width = (def.type == (uint8_t)SIT_TYPE_F64) ? 8 : 4;
+						}
+						snapDefs.insert(name, def);
+					}
+				}
+				cf.close();
+			}
+			for (QMap<quint16, QString>::const_iterator vit = varsBySlot.constBegin();
+				 vit != varsBySlot.constEnd(); ++vit)
+			{
+				DeployedVarDef def;
+				if (snapDefs.contains(vit.value()))
+				{
+					def = snapDefs.value(vit.value());
+					def.slot = vit.key();
+				}
+				else
+				{
+					def.slot = vit.key();
+					def.varName = vit.value().toStdString();
+					def.type = (quint8)SIT_TYPE_U32;
+					def.width = 4;
+					def.addr = quint32(vit.key());
+					def.ppId = 0;
+				}
+				defBySlot.insert(def.slot, def);
+			}
+		}
+
+		/* 生成 CSV：按相邻 pktSeq 变化成帧（保留原始顺序，支持 16 位回绕） */
+		QString csv = QString::fromLatin1("varName,pktSeq,type,value,rawHex\n");
+		const std::vector<RecordEntry> &entries = rec.entries();
+		size_t idx = 0;
+		while (idx < entries.size())
+		{
+			const uint16_t pktSeq = entries[idx].pktSeq;
+			QMap<quint16, uint32_t> slotMap;
+			while (idx < entries.size() && entries[idx].pktSeq == pktSeq)
+			{
+				slotMap.insert(entries[idx].slot, entries[idx].value);
+				++idx;
+			}
+
+			if (defBySlot.isEmpty())
+			{
+				/* 无任何变量定义：逐槽按 u32 输出 */
+				for (QMap<quint16, uint32_t>::const_iterator sit = slotMap.constBegin();
+					 sit != slotMap.constEnd(); ++sit)
+				{
+					const QString varName = varsBySlot.value(sit.key(), QString::fromLatin1("?"));
+					csv += QString::fromLatin1("%1,%2,%3,%4,0x%5\n")
+						.arg(varName)
+						.arg(int(pktSeq))
+						.arg(QString::fromLatin1("u32"))
+						.arg(QString::number((qulonglong)sit.value()))
+						.arg(sit.value(), 8, 16, QChar('0'));
+				}
+				continue;
+			}
+
+			for (QMap<quint16, DeployedVarDef>::const_iterator dit = defBySlot.constBegin();
+				 dit != defBySlot.constEnd(); ++dit)
+			{
+				const DeployedVarDef &def = dit.value();
+				if (!slotMap.contains(def.slot))
+				{
+					continue;
+				}
+				const int need = (def.type == (quint8)SIT_TYPE_F64 || def.width >= 8) ? 2 : 1;
+				uint32_t words[2] = { slotMap.value(def.slot, 0), 0 };
+				if (need == 2)
+				{
+					if (!slotMap.contains(quint16(def.slot + 1)))
+					{
+						continue;	// f64 缺低半槽：跳过该行，避免输出半截值
+					}
+					words[1] = slotMap.value(quint16(def.slot + 1), 0);
+				}
+				double value = 0.0;
+				const bool decoded = DebugConfigCodec::multiSlotValueToDouble(words, need, def.type, value);
+				QString typeName = dcSampleTypeText(def.type);
+				QString valueText;
+				QString rawHex;
+				if (decoded)
+				{
+					valueText = csvDoubleText(value, def.type);
+				}
+				else
+				{
+					/* 数组/结构体或未支持类型：保留 rawHex 可读形式，type 原样标注 */
+					valueText = QString::fromLatin1("0x%1").arg(words[0], 8, 16, QChar('0'));
+				}
+				if (need == 2)
+				{
+					const quint64 bits64 = (quint64(words[0]) << 32) | quint64(words[1]);
+					rawHex = QString::fromLatin1("0x%1").arg(bits64, 16, 16, QChar('0'));
+				}
+				else
+				{
+					rawHex = QString::fromLatin1("0x%1").arg(words[0], 8, 16, QChar('0'));
+				}
+				QString varName = QString::fromStdString(def.varName);
+				if (varName.isEmpty())
+				{
+					varName = varsBySlot.value(def.slot, QString::fromLatin1("?"));
+				}
+				csv += QString::fromLatin1("%1,%2,%3,%4,%5\n")
+					.arg(varName).arg(int(pktSeq)).arg(typeName).arg(valueText).arg(rawHex);
+			}
+		}
+
+		const QString outPath = QString::fromLatin1("%1/%2.csv").arg(outDir, cpuName);
+		const bool existed = QFile::exists(outPath);
+		QFile out(outPath);
+		if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate))
+		{
+			failed << QString::fromLocal8Bit("%1（CSV 写入失败）").arg(cpuName);
+			continue;
+		}
+		QByteArray bytes = csv.toUtf8();
+		out.write(bytes.constData(), bytes.size());
+		out.close();
+
+		++written;
+		totalEntries += int(rec.count());
+		if (existed)
+		{
+			++overwritten;
+		}
+	}
+	return failed.isEmpty();
+}
+
+/* D1：记录状态（未记录 / ● 记录中 / 已停止）—— 状态仅用于按钮联动（主窗口按状态启用/禁用开始/停止）。
+   这里只维护状态并发出信号，保证按钮联动与记录流程同源。 */
+void SynchroDebugManagerUI::setRecordState(RecordState state)
+{
+	if (m_recordState == state)
+	{
+		return;
+	}
+	m_recordState = state;
+	emit signalRecordStateChanged(int(m_recordState));
+}
+
 /* ==================== S09：数据记录（存盘） ====================
  * 03 §3.5：主格式二进制（pktSeq + slot + 原始 4 字节）、交换格式 CSV、元数据 .meta.json。
  *
@@ -1950,6 +2745,27 @@ CPURunControlManager *SynchroDebugManagerUI::cpuManagerById(int cpuId) const
 void SynchroDebugManagerUI::slotRecordSample(int cpuId, quint32 dirtyCount)
 {
 	Q_UNUSED(dirtyCount);
+
+	/* R4 兜底路径：仅对从未收到过 0x14 状态帧的旧设备，才用有效匹配帧增量触发。
+	   已支持 0x14 的设备完全由 32 位 configSeq + bootSeq 判定；
+	   TxFrame 配置序号仅校验 LSB 1 bit，连续两次下发 seq 同奇偶时重启前必然撞车抢跑。 */
+	if (m_autoRecordArmed && m_autoRecordTargetSeqs.contains(cpuId) && !m_dbgTrack.value(cpuId).seen)
+	{
+		CPURunControlManager *mgr = cpuManagerById(cpuId);
+		if (mgr != nullptr)
+		{
+			quint32 tf = 0, gp = 0;
+			if (mgr->txPacketStats(tf, gp))
+			{
+				const quint32 mis = mgr->txConfigMismatchCount();
+				const quint32 valid = (tf >= mis) ? (tf - mis) : 0;
+				if (valid > m_autoRecordBaselineValidFrames.value(cpuId, 0))
+				{
+					tryFireAutoRecord(m_cpuFullNameById.value(cpuId, QString::fromLatin1("CPU%1").arg(cpuId)));
+				}
+			}
+		}
+	}
 
 	if (!m_recording)
 	{
@@ -1991,7 +2807,7 @@ void SynchroDebugManagerUI::slotRecordSample(int cpuId, quint32 dirtyCount)
 	}
 }
 
-void SynchroDebugManagerUI::startRecording()
+void SynchroDebugManagerUI::startRecording(bool silent)
 {
 	if (!permAllow(CapDataRecord, QString::fromLocal8Bit("开始记录")))
 	{
@@ -2000,48 +2816,143 @@ void SynchroDebugManagerUI::startRecording()
 
 	if (m_recording)
 	{
+		if (!silent)
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("数据记录"),
+				QString::fromLocal8Bit("已在记录中，请先停止记录。"));
+		}
+		return;
+	}
+
+	if (m_replaying)
+	{
+		if (silent)
+		{
+			Log::warn(QString::fromLocal8Bit("[记录] 开始记录被拦截：正在回放"));
+			appendFccLog(QString(), QString::fromLocal8Bit("[记录] 开始记录已跳过：当前正在回放"), 1,
+				QString::fromLocal8Bit("数据记录"));
+		}
+		else
+		{
+			QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
+				QString::fromLocal8Bit("正在回放，请先停止回放再开始记录。"));
+		}
 		return;
 	}
 
 	if (m_recordSlotsByCpu.isEmpty())
 	{
-		QMessageBox::information(this, QString::fromLocal8Bit("数据记录"),
-			QString::fromLocal8Bit(
-				"还没有下发过配置，不知道要记录哪些槽位。\n\n"
-				"请先「配置下发」，设备下电重上电后再开始记录。"));
+		if (silent)
+		{
+			Log::warn(QString::fromLocal8Bit("[记录] 开始记录被拦截：尚未下发过配置，无可记录槽位"));
+		}
+		else
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("数据记录"),
+				QString::fromLocal8Bit(
+					"还没有下发过配置，不知道要记录哪些槽位。\n\n"
+					"请先「配置下发」，设备下电重上电后再开始记录。"));
+		}
 		return;
 	}
 
-	// 03 §3.4.2 硬规则 4：设备还在跑旧配置时禁止存盘
+	/* 03 §3.4.2 硬规则 4：设备还在跑旧配置时禁止存盘。
+	   修复：原实现看累计 txConfigMismatchCount() > 0，该计数从进程启动起只增不减
+	   （重新下发/设备重启生效后都不清零），一旦收到过旧配置帧就会永久拦截记录。
+	   现在：① 收到过 0x14 的 CPU，以 0x14 上报的当前生效 configSeq == 本次下发 seq 为准；
+	        ② 未收到 0x14 的 CPU，退回"最近一帧合法回传的序号 LSB 是否匹配"（非粘滞）；
+	        ③ 未收到任何回传帧时按原口径不拦截。 */
 	QStringList stale;
 	for (QMap<int, QVector<quint16>>::const_iterator it = m_recordSlotsByCpu.constBegin();
 		 it != m_recordSlotsByCpu.constEnd(); ++it)
 	{
-		CPURunControlManager *mgr = cpuManagerById(it.key());
-		if (mgr != nullptr && mgr->txConfigMismatchCount() > 0)
+		const int checkCpuId = it.key();
+		const quint32 wantSeq = m_configSeqByCpu.value(checkCpuId, 0u);
+		const DbgStatusTrack track = m_dbgTrack.value(checkCpuId);
+		bool effective = false;
+		if (track.seen)
 		{
-			stale << m_cpuFullNameById.value(it.key(), QString::number(it.key()));
+			/* 0x14 已上报过：设备当前生效配置序号必须等于本次下发 seq */
+			effective = (wantSeq != 0u && track.configSeq == wantSeq);
+		}
+		else
+		{
+			CPURunControlManager *mgr = cpuManagerById(checkCpuId);
+			quint32 totalFrames = 0;
+			quint32 gapPackets = 0;
+			const bool hasFrames = (mgr != nullptr && mgr->txPacketStats(totalFrames, gapPackets)
+				&& totalFrames > 0u);
+			effective = !hasFrames || (mgr != nullptr && mgr->txLastFrameConfigMatched());
+		}
+		if (!effective)
+		{
+			stale << m_cpuFullNameById.value(checkCpuId, QString::number(checkCpuId));
 		}
 	}
 	if (!stale.isEmpty())
 	{
-		QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
-			QString::fromLocal8Bit(
-				"设备配置未生效（配置序号不一致）：%1\n\n"
-				"此时回传数据里的槽位含义还是旧配置，记录下来的数据不可用。\n"
-				"请先下电重新上电，等顶部状态条转为「配置已生效」后再记录。").arg(stale.join(QString::fromLatin1(","))));
+		const QString warnMsg = QString::fromLocal8Bit(
+			"设备配置未生效（配置序号不一致）：%1\n\n"
+			"此时回传数据里的槽位含义还是旧配置，记录下来的数据不可用。\n"
+			"请先下电重新上电，待目标机配置生效后再记录。").arg(stale.join(QString::fromLatin1(",")));
+		if (silent)
+		{
+			Log::warn(QString::fromLocal8Bit("[记录] 自动开始记录跳过：配置尚未全部生效（%1）")
+				.arg(stale.join(QString::fromLatin1(","))));
+			appendFccLog(QString(),
+				QString::fromLocal8Bit("[记录] 自动记录未触发：设备配置尚未全部生效（%1）")
+					.arg(stale.join(QString::fromLatin1(","))),
+				1, QString::fromLocal8Bit("数据记录"));
+		}
+		else
+		{
+			QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"), warnMsg);
+		}
 		return;
 	}
 
-	const QString base = QString::fromLatin1("%1/record").arg(ApplicationTools::getConfigPath());
+	const QString base = recordSettingRootDir();	// D3：记录根目录取自设置（默认 <configs>/record）
 	const QString stamp = QDateTime::currentDateTime().toString(QString::fromLatin1("yyyyMMdd-HHmmss"));
 	const QString dir = QString::fromLatin1("%1/%2").arg(base, stamp);
 
 	if (!QDir().mkpath(dir))
 	{
-		QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
-			QString::fromLocal8Bit("创建记录目录失败：%1").arg(dir));
+		if (silent)
+		{
+			Log::warn(QString::fromLocal8Bit("[记录] 创建记录目录失败：%1").arg(dir));
+			appendFccLog(QString(), QString::fromLocal8Bit("[记录] 创建记录目录失败：%1").arg(dir),
+				2, QString::fromLocal8Bit("数据记录"));
+		}
+		else
+		{
+			QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
+				QString::fromLocal8Bit("创建记录目录失败：\n%1\n\n请检查记录根目录是否存在、是否有写权限或磁盘空间是否充足。").arg(dir));
+		}
 		return;
+	}
+
+	/* D2：写权限探测 —— 只读目录 mkpath 可能成功但实际写不进去 */
+	{
+		const QString probePath = QString::fromLatin1("%1/.write_test").arg(dir);
+		QFile probe(probePath);
+		if (!probe.open(QIODevice::WriteOnly))
+		{
+			QDir().rmdir(dir);
+			if (silent)
+			{
+				Log::warn(QString::fromLocal8Bit("[记录] 记录目录不可写：%1").arg(dir));
+				appendFccLog(QString(), QString::fromLocal8Bit("[记录] 记录目录不可写：%1").arg(dir),
+					2, QString::fromLocal8Bit("数据记录"));
+			}
+			else
+			{
+				QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
+					QString::fromLocal8Bit("记录目录不可写（写权限不足）：\n%1\n\n请检查目录权限或更换记录根目录。").arg(dir));
+			}
+			return;
+		}
+		probe.close();
+		QFile::remove(probePath);
 	}
 
 	m_recorders.clear();
@@ -2053,9 +2964,24 @@ void SynchroDebugManagerUI::startRecording()
 
 	m_recordDir = dir;
 	m_recordTimeText = QDateTime::currentDateTime().toString(Qt::ISODate);
+	m_recordStartTimeText = QDateTime::currentDateTime().toString(QString::fromLatin1("yyyy-MM-dd HH:mm:ss"));
 	m_recording = true;
+	m_autoRecordArmed = false;	// R4：手工/自动开始均清除预约，防止重复触发
+	m_autoRecordTargetSeqs.clear();
+	m_autoRecordBaselineValidFrames.clear();
+	setRecordState(RecordActive);	// D1：开始成功 → ● 记录中
 
-	appendFccLog(QString(), QString::fromLocal8Bit("[记录] 开始记录 → %1").arg(dir), 0);
+	appendFccLog(QString(), silent
+		? QString::fromLocal8Bit("[记录] 目标机配置已生效，已自动开始记录 → %1").arg(dir)
+		: QString::fromLocal8Bit("[记录] 开始记录 → %1").arg(dir), 0,
+		QString::fromLocal8Bit("数据记录"));
+
+	/* D2/R4：自动记录触发时静默开始（不弹成功模态框） */
+	if (!silent)
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("数据记录"),
+			QString::fromLocal8Bit("开始记录成功。\n\n输出目录：\n%1").arg(dir));
+	}
 }
 
 void SynchroDebugManagerUI::stopRecording()
@@ -2067,18 +2993,102 @@ void SynchroDebugManagerUI::stopRecording()
 
 	if (!m_recording)
 	{
+		QMessageBox::information(this, QString::fromLocal8Bit("数据记录"),
+			QString::fromLocal8Bit("当前未在记录。"));
 		return;
 	}
+
+	stopRecordingInternal();
+}
+
+void SynchroDebugManagerUI::tryFireAutoRecord(const QString &cpuFullName)
+{
+	if (!m_autoRecordArmed)
+	{
+		return;
+	}
+
+	/* 等待本轮所有目标 CPU 完成下发应答（0=待发 / 1=分片中 未结束前不提前清预约） */
+	for (QMap<QString, DownloadAgg>::const_iterator ait = m_downloadAgg.constBegin();
+		 ait != m_downloadAgg.constEnd(); ++ait)
+	{
+		if (ait.value().state < 2)
+		{
+			return;
+		}
+	}
+
+	/* 与 startRecording() 同一生效判据：全部待记录 CPU 都已生效才触发；
+	   多台 0x14 状态帧相差几毫秒陆续到达时，未齐前保持 m_autoRecordArmed=true 继续等待。 */
+	if (m_recordSlotsByCpu.isEmpty())
+	{
+		return;
+	}
+	for (QMap<int, QVector<quint16>>::const_iterator it = m_recordSlotsByCpu.constBegin();
+		 it != m_recordSlotsByCpu.constEnd(); ++it)
+	{
+		const int checkCpuId = it.key();
+		const quint32 wantSeq = m_configSeqByCpu.value(checkCpuId, 0u);
+		const DbgStatusTrack track = m_dbgTrack.value(checkCpuId);
+		bool effective = false;
+		if (track.seen)
+		{
+			effective = (wantSeq != 0u && track.configSeq == wantSeq);
+		}
+		else
+		{
+			CPURunControlManager *mgr = cpuManagerById(checkCpuId);
+			quint32 totalFrames = 0;
+			quint32 gapPackets = 0;
+			const bool hasFrames = (mgr != nullptr && mgr->txPacketStats(totalFrames, gapPackets)
+				&& totalFrames > 0u);
+			effective = !hasFrames || (mgr != nullptr && mgr->txLastFrameConfigMatched());
+		}
+		if (!effective)
+		{
+			return;	// 仍有台尚未重上电生效：保留预约，等其余台状态到达
+		}
+	}
+
+	m_autoRecordArmed = false;
+	m_autoRecordTargetSeqs.clear();
+	m_autoRecordBaselineValidFrames.clear();
+
+	if (m_replaying)
+	{
+		const QString warnText = QString::fromLocal8Bit("[记录] 自动记录已放弃：当前正在回放（触发 CPU：%1）").arg(cpuFullName);
+		Log::warn(warnText);
+		appendFccLog(QString(), warnText, 1, QString::fromLocal8Bit("数据记录"));
+		return;
+	}
+	if (m_recording)
+	{
+		return;
+	}
+	startRecording(true);
+}
+
+void SynchroDebugManagerUI::stopRecordingInternal()
+{
 	m_recording = false;
 
 	if (m_recordDir.isEmpty())
 	{
+		setRecordState(RecordStopped);	// D1：停止完成（即使无目录可写）
+		QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"),
+			QString::fromLocal8Bit("停止记录完成，但记录目录为空，本次未写入任何文件。"));
 		return;
 	}
 
 	QJsonArray cpuArray;
 	int totalEntries = 0;
 	QStringList verifyFailed;
+	QStringList perCpuCounts;
+
+	/* R1：本次记录的配置快照目录 */
+	const QString snapshotRelDir = QString::fromLatin1("config_snapshot");
+	const QString snapshotDir = QDir(m_recordDir).filePath(snapshotRelDir);
+	QDir().mkpath(snapshotDir);
 
 	for (QMap<int, DebugRecorder>::const_iterator it = m_recorders.constBegin();
 		 it != m_recorders.constEnd(); ++it)
@@ -2087,6 +3097,11 @@ void SynchroDebugManagerUI::stopRecording()
 		const DebugRecorder &rec = it.value();
 		const QString cpuName = m_cpuFullNameById.value(cpuId, QString::fromLatin1("CPU%1").arg(cpuId));
 		const QString binPath = QString::fromLatin1("%1/%2.bin").arg(m_recordDir, cpuName);
+
+		/* D2：汇总口径 —— 每台条数 / 总条数（即使写文件失败也如实统计已记录条数） */
+		const int recCount = int(rec.count());
+		perCpuCounts << QString::fromLocal8Bit("%1：%2 条").arg(cpuName).arg(recCount);
+		totalEntries += recCount;
 
 		// 1) 二进制主格式
 		const std::vector<uint8_t> blob = rec.toBinary();
@@ -2126,8 +3141,6 @@ void SynchroDebugManagerUI::stopRecording()
 			}
 		}
 
-		totalEntries += int(rec.count());
-
 		// 3) record.json 里的一台
 		QJsonObject c;
 		c.insert(QString::fromLatin1("cpu"), cpuName);
@@ -2145,11 +3158,57 @@ void SynchroDebugManagerUI::stopRecording()
 		}
 		c.insert(QString::fromLatin1("vars"), vars);
 
+		/* R1：配置快照 XML + varDefs（槽位/变量名/类型/位宽/地址/程序点） */
+		if (m_deployedConfigs.contains(cpuId))
+		{
+			DebugConfigDocument snapDoc;
+			snapDoc.cfg = m_deployedConfigs.value(cpuId);
+			snapDoc.cfg.cpuId = uint8_t(cpuId);
+			if (mp_debugConfigUI != nullptr)
+			{
+				std::vector<DcError> deriveErrs;
+				dcApplyDerivedPoints(snapDoc.cfg, mp_debugConfigUI->platformProfile(), deriveErrs);
+			}
+			const QString cfgRel = QString::fromLatin1("%1/DebugConfig-%2.xml").arg(snapshotRelDir).arg(cpuId);
+			QFile cfgFile(QDir(m_recordDir).filePath(cfgRel));
+			if (cfgFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
+			{
+				const std::string xml = debugConfigToXml(snapDoc);
+				cfgFile.write(xml.data(), qint64(xml.size()));
+				cfgFile.close();
+				c.insert(QString::fromLatin1("configFile"), cfgRel);
+			}
+		}
+
+		QJsonArray varDefsArr;
+		const QVector<DeployedVarDef> defs = m_deployedVarDefs.value(cpuId);
+		for (int d = 0; d < defs.size(); ++d)
+		{
+			const DeployedVarDef &def = defs.at(d);
+			QJsonObject dobj;
+			dobj.insert(QString::fromLatin1("slot"), int(def.slot));
+			dobj.insert(QString::fromLatin1("varName"), QString::fromStdString(def.varName));
+			dobj.insert(QString::fromLatin1("type"), int(def.type));
+			dobj.insert(QString::fromLatin1("typeName"), dcSampleTypeText(def.type));
+			dobj.insert(QString::fromLatin1("width"), int(def.width));
+			dobj.insert(QString::fromLatin1("addr"), QString::fromLatin1("0x%1").arg(def.addr, 8, 16, QChar('0')));
+			dobj.insert(QString::fromLatin1("ppId"), int(def.ppId));
+			varDefsArr.append(dobj);
+		}
+		c.insert(QString::fromLatin1("varDefs"), varDefsArr);
+
 		cpuArray.append(c);
 	}
 
+	const QString stopTimeText = QDateTime::currentDateTime().toString(QString::fromLatin1("yyyy-MM-dd HH:mm:ss"));
+	const QString startTimeText = m_recordStartTimeText.isEmpty() ? m_recordTimeText : m_recordStartTimeText;
 	QJsonObject root;
-	root.insert(QString::fromLatin1("recordTime"), m_recordTimeText);
+	root.insert(QString::fromLatin1("formatVersion"), 2);
+	root.insert(QString::fromLatin1("recordTime"), stopTimeText);
+	root.insert(QString::fromLatin1("recordStartTime"), startTimeText);
+	root.insert(QString::fromLatin1("recordStopTime"), stopTimeText);
+	root.insert(QString::fromLatin1("cycleUs"), double(m_deployedCycleUs > 0u ? m_deployedCycleUs : 10000u));
+	root.insert(QString::fromLatin1("configSnapshotDir"), snapshotRelDir);
 	root.insert(QString::fromLatin1("software"), QString::fromLocal8Bit("综合监控设备软件V1.0"));
 	root.insert(QString::fromLatin1("totalEntries"), totalEntries);
 	root.insert(QString::fromLatin1("cpus"), cpuArray);
@@ -2161,13 +3220,61 @@ void SynchroDebugManagerUI::stopRecording()
 		jsonFile.close();
 	}
 
+	/* D3：停止后自动导出 CSV（设置项，默认关闭；在当前记录目录生成各台 <CPU>.csv） */
+	QString autoExportText;
+	if (recordSettingAutoExportCsv())
+	{
+		int csvWritten = 0;
+		int csvTotal = 0;
+		int csvOverwritten = 0;
+		QStringList csvFailed;
+		exportRecordingCsvFromDir(m_recordDir, m_recordDir,
+			csvWritten, csvTotal, csvOverwritten, csvFailed);
+		autoExportText = QString::fromLocal8Bit("已按设置自动导出 CSV：%1 个文件（共 %2 条）")
+			.arg(csvWritten).arg(csvTotal);
+		if (!csvFailed.isEmpty())
+		{
+			autoExportText += QString::fromLocal8Bit("；失败：%1")
+				.arg(csvFailed.join(QString::fromLocal8Bit("、")));
+		}
+		appendFccLog(QString(), QString::fromLocal8Bit("[记录] 自动导出 CSV %1 个 → %2")
+			.arg(csvWritten).arg(m_recordDir), csvFailed.isEmpty() ? 0 : 2,
+			QString::fromLocal8Bit("数据记录"));
+	}
+
 	QString msg = QString::fromLocal8Bit("[记录] 结束：共 %1 条，目录 %2")
 		.arg(totalEntries).arg(m_recordDir);
 	if (!verifyFailed.isEmpty())
 	{
 		msg += QString::fromLocal8Bit("；自检未通过：%1").arg(verifyFailed.join(QString::fromLatin1(",")));
 	}
-	appendFccLog(QString(), msg, verifyFailed.isEmpty() ? 0 : 2);
+	appendFccLog(QString(), msg, verifyFailed.isEmpty() ? 0 : 2,
+		QString::fromLocal8Bit("数据记录"));
+
+	/* D1：停止完成（含写文件/自检失败）→ 已停止 */
+	setRecordState(RecordStopped);
+
+	/* D2：停止汇总弹窗 —— 目录、各台条数/总条数、自检结果与失败台原因 */
+	QString summary = QString::fromLocal8Bit("停止记录完成。\n\n输出目录：\n%1\n\n各台条数：\n%2\n\n总条数：%3\n\n自检结果：%4")
+		.arg(m_recordDir)
+		.arg(perCpuCounts.join(QString::fromLatin1("\n")))
+		.arg(totalEntries)
+		.arg(verifyFailed.isEmpty() ? QString::fromLocal8Bit("通过")
+									: QString::fromLocal8Bit("未通过"));
+	if (!autoExportText.isEmpty())
+	{
+		summary += QString::fromLocal8Bit("\n\n%1").arg(autoExportText);
+	}
+	if (!verifyFailed.isEmpty())
+	{
+		summary += QString::fromLocal8Bit("\n\n失败台与原因：\n%1")
+			.arg(verifyFailed.join(QString::fromLatin1("\n")));
+		QMessageBox::warning(this, QString::fromLocal8Bit("数据记录"), summary);
+	}
+	else
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("数据记录"), summary);
+	}
 
 	// 注意：这里**不清 m_recordDir** —— 导出 CSV 还要用它；下一次 startRecording 会覆盖。
 }
@@ -2191,52 +3298,871 @@ void SynchroDebugManagerUI::exportRecordingCsv()
 			QString::fromLocal8Bit("还没有可导出的记录。"));
 		return;
 	}
+	if (!QDir(m_recordDir).exists())
+	{
+		QMessageBox::warning(this, QString::fromLocal8Bit("导出 CSV"),
+			QString::fromLocal8Bit("记录目录不存在：\n%1").arg(QDir::toNativeSeparators(m_recordDir)));
+		return;
+	}
+
+	/* D4：先选择输出目录（默认定位到当前记录目录）；确认后执行 */
+	const QString chosen = QFileDialog::getExistingDirectory(this,
+		QString::fromLocal8Bit("选择 CSV 输出目录"), m_recordDir);
+	if (chosen.isEmpty())
+	{
+		return;	// 用户取消
+	}
+	const QString outDir = QDir::fromNativeSeparators(chosen);
+
+	/* D4：从记录目录的 record.json + 各台 .bin 解码导出（与历史记录同一套逻辑，
+	   不依赖进程内存；列格式仍为 varName,pktSeq,value） */
+	int written = 0;
+	int totalEntries = 0;
+	int overwritten = 0;
+	QStringList failed;
+	exportRecordingCsvFromDir(m_recordDir, outDir, written, totalEntries, overwritten, failed);
+
+	appendFccLog(QString(), QString::fromLocal8Bit("[记录] 导出 CSV：%1 个文件，共 %2 条 → %3（源 %4）")
+		.arg(written).arg(totalEntries).arg(outDir).arg(m_recordDir),
+		failed.isEmpty() ? 0 : 2, QString::fromLocal8Bit("数据记录"));
+
+	showCsvExportResult(outDir, written, totalEntries, overwritten, failed);
+}
+
+void SynchroDebugManagerUI::showCsvExportResult(const QString &outDir, int written,
+	int totalEntries, int overwritten, const QStringList &failed)
+{
+	QString text = QString::fromLocal8Bit("导出 CSV 完成。\n\n输出目录：\n%1\n文件数：%2\n总条数：%3")
+		.arg(QDir::toNativeSeparators(outDir)).arg(written).arg(totalEntries);
+	if (overwritten > 0)
+	{
+		text += QString::fromLocal8Bit("\n覆盖同名文件：%1 个").arg(overwritten);
+	}
+	if (!failed.isEmpty())
+	{
+		text += QString::fromLocal8Bit("\n\n失败台与原因：\n%1")
+			.arg(failed.join(QString::fromLocal8Bit("\n")));
+	}
+
+	QMessageBox box(failed.isEmpty() ? QMessageBox::Information : QMessageBox::Warning,
+		QString::fromLocal8Bit("导出 CSV"), text, QMessageBox::NoButton, this);
+	QPushButton *openBtn = box.addButton(QString::fromLocal8Bit("打开目录"), QMessageBox::ActionRole);
+	box.addButton(QMessageBox::Ok);
+	box.exec();
+	if (box.clickedButton() == openBtn && QDir(outDir).exists())
+	{
+		QDesktopServices::openUrl(QUrl::fromLocalFile(outDir));
+	}
+}
+
+/* ==================== D3：记录设置（根目录 / 自动导出 / 历史记录） ==================== */
+
+QString SynchroDebugManagerUI::recordScopeSummary() const
+{
+	if (m_recordSlotsByCpu.isEmpty())
+	{
+		return QString::fromLocal8Bit("尚未下发配置，暂无可记录的槽位。");
+	}
+
+	int cpuCount = 0;
+	int varCount = 0;
+	int slotCount = 0;
+	for (QMap<int, QVector<quint16>>::const_iterator it = m_recordSlotsByCpu.constBegin();
+		 it != m_recordSlotsByCpu.constEnd(); ++it)
+	{
+		++cpuCount;
+		slotCount += it.value().size();
+		varCount += m_slotVarNameByCpu.value(it.key()).size();
+	}
+
+	return QString::fromLocal8Bit("已下发配置：CPU %1 台，变量 %2 个，槽位 %3 个。\n记录内容：按下发时编译出的槽位组逐拍记录原始槽位值。")
+		.arg(cpuCount).arg(varCount).arg(slotCount);
+}
+
+void SynchroDebugManagerUI::openRecordSettingDialog()
+{
+	if (!permHas(CapDataRecord) && !permHas(CapDataView))
+	{
+		Log::warn(QString::fromLocal8Bit("[权限] 拒绝：当前角色无数据记录/数据查看权限，动作=记录设置"));
+		QMessageBox::warning(this, QString::fromLocal8Bit("权限不足"),
+			QString::fromLocal8Bit("当前角色没有「数据记录」或「数据查看」权限，无法打开记录设置。"));
+		return;
+	}
+
+	RecordSettingDialog dlg(this, this);
+	dlg.exec();
+}
+
+void SynchroDebugManagerUI::exportHistoryRecordingCsv(const QString &recordDir)
+{
+	if (!permAllow(CapDataRecord, QString::fromLocal8Bit("导出 CSV")))
+	{
+		return;
+	}
+
+	const QString srcDir = QDir::fromNativeSeparators(recordDir);
+	if (srcDir.isEmpty() || !QDir(srcDir).exists())
+	{
+		QMessageBox::warning(this, QString::fromLocal8Bit("导出 CSV"),
+			QString::fromLocal8Bit("记录目录不存在：\n%1").arg(QDir::toNativeSeparators(srcDir)));
+		return;
+	}
+
+	/* D4 口径：先选输出目录（默认定位到所选记录目录） */
+	const QString chosen = QFileDialog::getExistingDirectory(this,
+		QString::fromLocal8Bit("选择 CSV 输出目录"), srcDir);
+	if (chosen.isEmpty())
+	{
+		return;	// 用户取消
+	}
+	const QString outDir = QDir::fromNativeSeparators(chosen);
 
 	int written = 0;
-	for (QMap<int, DebugRecorder>::const_iterator it = m_recorders.constBegin();
-		 it != m_recorders.constEnd(); ++it)
-	{
-		const int cpuId = it.key();
-		const QString cpuName = m_cpuFullNameById.value(cpuId, QString::fromLatin1("CPU%1").arg(cpuId));
+	int totalEntries = 0;
+	int overwritten = 0;
+	QStringList failed;
+	exportRecordingCsvFromDir(srcDir, outDir, written, totalEntries, overwritten, failed);
 
-		// toCsv 按 slot 直接索引变量名数组，所以数组要按"最大槽位 + 1"开
-		const QHash<quint16, QString> slotVar = m_slotVarNameByCpu.value(cpuId);
-		quint16 maxSlot = 0;
-		for (QHash<quint16, QString>::const_iterator vit = slotVar.constBegin();
-			 vit != slotVar.constEnd(); ++vit)
+	appendFccLog(QString(), QString::fromLocal8Bit("[记录] 历史记录导出 CSV：%1 个，共 %2 条 → %3（源 %4）")
+		.arg(written).arg(totalEntries).arg(outDir).arg(srcDir), failed.isEmpty() ? 0 : 2,
+		QString::fromLocal8Bit("数据记录"));
+
+	showCsvExportResult(outDir, written, totalEntries, overwritten, failed);
+}
+
+void SynchroDebugManagerUI::loadReplayFromRecordDir(const QString &recordDir)
+{
+	if (!permAllow(CapDataView, QString::fromLocal8Bit("加载回放")))
+	{
+		return;
+	}
+	loadReplayPath(QDir::fromNativeSeparators(recordDir));
+}
+
+/* ==================== S10：回放（R1 配置快照 / R2 冷启动免下发 / R3 对齐偏置 / R6 体验修复） ==================== */
+
+/* record.json 中一台 CPU 的记录描述（兼容 v1/v2） */
+struct ReplayJsonCpuEntry
+{
+	QString cpu;
+	int cpuId = -1;
+	QString binFile;
+	bool hasVars = false;
+	QMap<quint16, QString> slotVarNames;		// slot → varName
+	QVector<DeployedVarDef> varDefs;			// v2 varDefs
+	QString configFile;							// v2 config_snapshot 相对路径
+};
+
+struct ReplayRecordMeta
+{
+	int formatVersion = 1;
+	quint32 cycleUs = 0;
+	QString configSnapshotDir;
+	QMap<int, int> shiftByCpuId;
+	QMap<QString, int> shiftByCpuName;
+};
+
+static bool parseReplayRecordJson(const QString &jsonPath, QList<ReplayJsonCpuEntry> &entries,
+	ReplayRecordMeta *metaOut, QString &errorText)
+{
+	entries.clear();
+	if (metaOut != nullptr)
+	{
+		*metaOut = ReplayRecordMeta();
+	}
+	QFile jf(jsonPath);
+	if (!jf.open(QIODevice::ReadOnly))
+	{
+		errorText = QString::fromLocal8Bit("无法读取 record.json：\n%1").arg(QDir::toNativeSeparators(jsonPath));
+		return false;
+	}
+	const QByteArray raw = jf.readAll();
+	jf.close();
+
+	QJsonParseError perr;
+	const QJsonDocument doc = QJsonDocument::fromJson(raw, &perr);
+	if (perr.error != QJsonParseError::NoError || !doc.isObject())
+	{
+		errorText = QString::fromLocal8Bit("record.json 格式不正确：\n%1").arg(QDir::toNativeSeparators(jsonPath));
+		return false;
+	}
+	const QJsonObject root = doc.object();
+
+	if (metaOut != nullptr)
+	{
+		metaOut->formatVersion = root.value(QString::fromLatin1("formatVersion")).toInt(1);
+		metaOut->cycleUs = quint32(root.value(QString::fromLatin1("cycleUs")).toDouble(0));
+		metaOut->configSnapshotDir = root.value(QString::fromLatin1("configSnapshotDir")).toString();
+		const QJsonObject align = root.value(QString::fromLatin1("alignment")).toObject();
+		const QJsonArray offsets = align.value(QString::fromLatin1("offsets")).toArray();
+		for (int i = 0; i < offsets.size(); ++i)
 		{
-			if (vit.key() > maxSlot)
+			const QJsonObject o = offsets.at(i).toObject();
+			const int shiftK = o.value(QString::fromLatin1("shiftK")).toInt(0);
+			const QString cpu = o.value(QString::fromLatin1("cpu")).toString();
+			if (o.contains(QString::fromLatin1("cpuId")))
 			{
-				maxSlot = vit.key();
+				metaOut->shiftByCpuId.insert(o.value(QString::fromLatin1("cpuId")).toInt(-1), shiftK);
+			}
+			if (!cpu.isEmpty())
+			{
+				metaOut->shiftByCpuName.insert(cpu, shiftK);
+			}
+		}
+		const QJsonArray oldArr = align.value(QString::fromLatin1("alignments")).toArray();
+		for (int i = 0; i < oldArr.size(); ++i)
+		{
+			const QJsonObject o = oldArr.at(i).toObject();
+			const QString cpu = o.value(QString::fromLatin1("cpu")).toString();
+			if (!cpu.isEmpty() && !metaOut->shiftByCpuName.contains(cpu))
+			{
+				metaOut->shiftByCpuName.insert(cpu, o.value(QString::fromLatin1("shiftK")).toInt(0));
+			}
+		}
+	}
+
+	const QJsonArray cpus = root.value(QString::fromLatin1("cpus")).toArray();
+	if (cpus.isEmpty())
+	{
+		errorText = QString::fromLocal8Bit("record.json 中未列出任何 CPU 记录：\n%1").arg(QDir::toNativeSeparators(jsonPath));
+		return false;
+	}
+	for (int i = 0; i < cpus.size(); ++i)
+	{
+		const QJsonObject obj = cpus.at(i).toObject();
+		ReplayJsonCpuEntry e;
+		e.cpu = obj.value(QString::fromLatin1("cpu")).toString().trimmed();
+		e.cpuId = obj.contains(QString::fromLatin1("cpuId")) ? obj.value(QString::fromLatin1("cpuId")).toInt(-1) : -1;
+		e.binFile = obj.value(QString::fromLatin1("bin")).toString().trimmed();
+		if (e.binFile.isEmpty() && !e.cpu.isEmpty())
+		{
+			e.binFile = QString::fromLatin1("%1.bin").arg(e.cpu);
+		}
+		e.configFile = obj.value(QString::fromLatin1("configFile")).toString().trimmed();
+
+		const QJsonValue varsVal = obj.value(QString::fromLatin1("vars"));
+		if (varsVal.isObject())
+		{
+			e.hasVars = true;
+			const QJsonObject varsObj = varsVal.toObject();
+			for (QJsonObject::const_iterator vit = varsObj.constBegin(); vit != varsObj.constEnd(); ++vit)
+			{
+				bool ok = false;
+				const uint slot = vit.key().toUInt(&ok);
+				if (ok && slot <= 0xFFFFu)
+				{
+					e.slotVarNames.insert(quint16(slot), vit.value().toString());
+				}
 			}
 		}
 
-		std::vector<std::string> varNames(size_t(maxSlot) + 1);
-		for (QHash<quint16, QString>::const_iterator vit = slotVar.constBegin();
-			 vit != slotVar.constEnd(); ++vit)
+		const QJsonArray defsArr = obj.value(QString::fromLatin1("varDefs")).toArray();
+		for (int d = 0; d < defsArr.size(); ++d)
 		{
-			varNames[size_t(vit.key())] = vit.value().toStdString();
+			const QJsonObject o = defsArr.at(d).toObject();
+			DeployedVarDef def;
+			def.slot = quint16(o.value(QString::fromLatin1("slot")).toInt(0));
+			def.varName = o.value(QString::fromLatin1("varName")).toString().toStdString();
+			def.type = quint8(o.value(QString::fromLatin1("type")).toInt((int)SIT_TYPE_U32));
+			def.width = quint8(o.value(QString::fromLatin1("width")).toInt(4));
+			if (def.width == 0)
+			{
+				def.width = (def.type == (quint8)SIT_TYPE_F64) ? 8 : 4;
+			}
+			const QJsonValue av = o.value(QString::fromLatin1("addr"));
+			if (av.isString())
+			{
+				def.addr = av.toString().toUInt(nullptr, 16);
+			}
+			else
+			{
+				def.addr = quint32(av.toDouble(0));
+			}
+			def.ppId = quint8(o.value(QString::fromLatin1("ppId")).toInt(0));
+			e.varDefs.append(def);
 		}
+		entries.append(e);
+	}
+	if (entries.isEmpty())
+	{
+		errorText = QString::fromLocal8Bit("record.json 中没有有效的 CPU 记录：\n%1").arg(QDir::toNativeSeparators(jsonPath));
+		return false;
+	}
+	return true;
+}
 
-		const std::string csv = it.value().toCsv(varNames);
-		QFile f(QString::fromLatin1("%1/%2.csv").arg(m_recordDir, cpuName));
-		if (!f.open(QIODevice::WriteOnly))
+QString SynchroDebugManagerUI::replayCpuNameById(int cpuId) const
+{
+	if (cpuId < 0)
+	{
+		return QString();
+	}
+	if (m_cpuFullNameById.contains(cpuId))
+	{
+		const QString n = m_cpuFullNameById.value(cpuId);
+		if (!n.isEmpty())
+		{
+			return n;
+		}
+	}
+	const MulticastConfigInfo &mi = gp_dataManager->m_configInfo.m_multicastConfigInfo;
+	for (int i = 0; i < mi.m_portInfoList.size(); ++i)
+	{
+		const MulticastPortInfo &p = mi.m_portInfoList.at(i);
+		if (int(p.m_id) == cpuId)
+		{
+			return QString("%1%2").arg(p.m_fccName).arg(p.m_cpuName);
+		}
+	}
+	return QString();
+}
+
+int SynchroDebugManagerUI::replayCpuIdByName(const QString &cpuFullName) const
+{
+	if (cpuFullName.isEmpty())
+	{
+		return -1;
+	}
+	for (QMap<int, QString>::const_iterator it = m_cpuFullNameById.constBegin(); it != m_cpuFullNameById.constEnd(); ++it)
+	{
+		if (it.value().compare(cpuFullName, Qt::CaseInsensitive) == 0)
+		{
+			return it.key();
+		}
+	}
+	const MulticastConfigInfo &mi = gp_dataManager->m_configInfo.m_multicastConfigInfo;
+	for (int i = 0; i < mi.m_portInfoList.size(); ++i)
+	{
+		const MulticastPortInfo &p = mi.m_portInfoList.at(i);
+		const QString n = QString("%1%2").arg(p.m_fccName).arg(p.m_cpuName);
+		if (n.compare(cpuFullName, Qt::CaseInsensitive) == 0)
+		{
+			return int(p.m_id);
+		}
+	}
+	return -1;
+}
+
+QStringList SynchroDebugManagerUI::replayKnownCpuNames() const
+{
+	QStringList names;
+	for (QMap<int, QString>::const_iterator it = m_cpuFullNameById.constBegin(); it != m_cpuFullNameById.constEnd(); ++it)
+	{
+		if (!it.value().isEmpty() && !names.contains(it.value()))
+		{
+			names << it.value();
+		}
+	}
+	const MulticastConfigInfo &mi = gp_dataManager->m_configInfo.m_multicastConfigInfo;
+	for (int i = 0; i < mi.m_portInfoList.size(); ++i)
+	{
+		const MulticastPortInfo &p = mi.m_portInfoList.at(i);
+		const QString n = QString("%1%2").arg(p.m_fccName).arg(p.m_cpuName);
+		if (!n.isEmpty() && !names.contains(n))
+		{
+			names << n;
+		}
+	}
+	return names;
+}
+
+void SynchroDebugManagerUI::clearReplayStreams()
+{
+	for (QMap<int, ReplayCpuStream>::iterator it = m_replayStreams.begin(); it != m_replayStreams.end(); ++it)
+	{
+		delete it.value().source;
+		it.value().source = nullptr;
+	}
+	m_replayStreams.clear();
+}
+
+void SynchroDebugManagerUI::clearDynamicTableValues()
+{
+	const int kValueColumn = 4;
+	const int rows = ui.dynamicAnalysisTableWidget->rowCount();
+	for (int row = 0; row < rows; ++row)
+	{
+		QTableWidgetItem *item = ui.dynamicAnalysisTableWidget->item(row, kValueColumn);
+		if (item != nullptr)
+		{
+			item->setText(QString());
+		}
+	}
+}
+
+void SynchroDebugManagerUI::setDynamicTablePlaceholder(int cpuId, const QString &text)
+{
+	QString cpuFullName;
+	const QMap<int, ReplayCpuStream>::const_iterator sit = m_replayStreams.constFind(cpuId);
+	if (sit != m_replayStreams.constEnd())
+	{
+		cpuFullName = sit.value().cpuFullName;
+	}
+	if (cpuFullName.isEmpty() && mp_variablePlotUI != nullptr)
+	{
+		cpuFullName = mp_variablePlotUI->snapshotCpuFullName(cpuId);
+	}
+	if (cpuFullName.isEmpty())
+	{
+		return;
+	}
+	const int kValueColumn = 4;
+	const int rows = qMin(m_currentReadDataGvInfoList.size(), ui.dynamicAnalysisTableWidget->rowCount());
+	for (int row = 0; row < rows; ++row)
+	{
+		if (m_currentReadDataGvInfoList.at(row).m_cpuFullName != cpuFullName)
 		{
 			continue;
 		}
-		f.write(csv.data(), qint64(csv.size()));
-		f.close();
-		++written;
+		QTableWidgetItem *item = ui.dynamicAnalysisTableWidget->item(row, kValueColumn);
+		if (item != nullptr && item->text() != text)
+		{
+			item->setText(text);
+		}
 	}
-
-	appendFccLog(QString(), QString::fromLocal8Bit("[记录] 导出 CSV %1 个 → %2")
-		.arg(written).arg(m_recordDir), 0);
 }
 
-/* ==================== S10：回放 ==================== */
+void SynchroDebugManagerUI::initReplayProgressBar()
+{
+	mp_replayProgressLabel = new QLabel(this);
+	QFont f = mp_replayProgressLabel->font();
+	f.setPointSize(12);
+	mp_replayProgressLabel->setFont(f);
+	mp_replayProgressLabel->setStyleSheet(QString::fromLatin1("color:#1565C0;font-weight:bold;"));
+	mp_replayProgressLabel->setVisible(false);
+	if (ui.gridLayout_3 != nullptr)
+	{
+		ui.gridLayout_3->addWidget(mp_replayProgressLabel, 3, 0, 1, 2);
+	}
+}
+
+void SynchroDebugManagerUI::updateReplayProgressLabel(const QString &suffix)
+{
+	if (mp_replayProgressLabel == nullptr)
+	{
+		return;
+	}
+	if (!m_replaying)
+	{
+		mp_replayProgressLabel->setVisible(false);
+		mp_replayProgressLabel->clear();
+		return;
+	}
+	mp_replayProgressLabel->setVisible(true);
+	const int shown = (m_replayCurrentStep < 0) ? 0 : (m_replayCurrentStep + 1);
+	mp_replayProgressLabel->setText(QString::fromLocal8Bit("回放进度：%1/%2 步（%3 台 CPU）%4")
+		.arg(shown).arg(m_replayTotalSteps).arg(m_replayStreams.size()).arg(suffix));
+}
+
+void SynchroDebugManagerUI::saveOnlineContextBeforeReplay()
+{
+	m_savedOnline = SavedOnlineContext();
+	if (mp_variablePlotUI != nullptr)
+	{
+		m_savedOnline.bindings = mp_variablePlotUI->takeSnapshotBindings();
+		m_savedOnline.plotVars = mp_variablePlotUI->currentPlotVarList();
+		m_savedOnline.plotCompare = mp_variablePlotUI->plotCompareMode();
+		m_savedOnline.plotRows = mp_variablePlotUI->plotRowCount();
+		m_savedOnline.plotCols = mp_variablePlotUI->plotColCount();
+	}
+	m_savedOnline.dynamicGvList = m_currentReadDataGvInfoList;
+
+	const int rows = ui.dynamicAnalysisTableWidget->rowCount();
+	const int cols = ui.dynamicAnalysisTableWidget->columnCount();
+	for (int r = 0; r < rows; ++r)
+	{
+		QStringList cells;
+		for (int c = 0; c < cols; ++c)
+		{
+			QTableWidgetItem *item = ui.dynamicAnalysisTableWidget->item(r, c);
+			cells << (item != nullptr ? item->text() : QString());
+		}
+		m_savedOnline.tableRows.append(cells);
+	}
+	m_savedOnline.hasContext = !m_savedOnline.bindings.isEmpty()
+		|| !m_savedOnline.dynamicGvList.isEmpty()
+		|| !m_savedOnline.plotVars.isEmpty()
+		|| !m_savedOnline.tableRows.isEmpty();
+}
+
+void SynchroDebugManagerUI::restoreOnlineContextAfterReplay(bool showFeedback)
+{
+	const SavedOnlineContext saved = m_savedOnline;
+	m_savedOnline = SavedOnlineContext();
+
+	bool anyRealtimeData = false;
+	if (saved.hasContext)
+	{
+		if (mp_variablePlotUI != nullptr)
+		{
+			mp_variablePlotUI->clearSnapshotBindings();
+			mp_variablePlotUI->restoreSnapshotBindings(saved.bindings);
+			mp_variablePlotUI->setReplayMode(false);
+			mp_variablePlotUI->clearPlotData();
+		}
+
+		/* 恢复动态分析表行与 GV 列表 */
+		m_currentReadDataGvInfoList = saved.dynamicGvList;
+		ui.dynamicAnalysisTableWidget->setRowCount(0);
+		for (int r = 0; r < saved.tableRows.size(); ++r)
+		{
+			const QStringList &cells = saved.tableRows.at(r);
+			ui.dynamicAnalysisTableWidget->insertRow(r);
+			for (int c = 0; c < cells.size(); ++c)
+			{
+				QTableWidgetItem *item = new QTableWidgetItem(cells.at(c));
+				item->setFlags(item->flags() & (~Qt::ItemIsEditable));
+				ui.dynamicAnalysisTableWidget->setItem(r, c, item);
+			}
+		}
+
+		if (mp_variablePlotUI != nullptr && !saved.plotVars.isEmpty())
+		{
+			mp_variablePlotUI->applyVariableSelection(saved.plotVars, saved.plotCompare,
+				saved.plotRows, saved.plotCols);
+			mp_variablePlotUI->clearPlotData();
+		}
+		else if (mp_variablePlotUI != nullptr)
+		{
+			mp_variablePlotUI->clearVariablePlot();
+		}
+
+		/* 恢复实时数据源并刷新一次实时值 */
+		if (mp_variablePlotUI != nullptr)
+		{
+			for (QMap<int, VariablePlotUI::SnapshotBinding>::const_iterator it = saved.bindings.constBegin();
+				 it != saved.bindings.constEnd(); ++it)
+			{
+				const int cpuId = it.key();
+				if (mp_variablePlotUI->snapshotHasData(cpuId))
+				{
+					anyRealtimeData = true;
+				}
+				mp_variablePlotUI->slotSnapshotPushed(cpuId, 1);
+				slotRefreshDynamicTableValues(cpuId, 1);
+			}
+		}
+	}
+	else
+	{
+		/* 冷启动直接回放：干净回到空闲等待状态 */
+		if (mp_variablePlotUI != nullptr)
+		{
+			mp_variablePlotUI->clearSnapshotBindings();
+			mp_variablePlotUI->setReplayMode(false);
+			mp_variablePlotUI->clearVariablePlot();
+		}
+		m_currentReadDataGvInfoList.clear();
+		ui.dynamicAnalysisTableWidget->setRowCount(0);
+	}
+
+	if (showFeedback)
+	{
+		if (saved.hasContext)
+		{
+			if (!anyRealtimeData)
+			{
+				QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+					QString::fromLocal8Bit("已停止回放，已恢复实时数据源；当前没有实时数据，界面未显示实时曲线。"));
+			}
+			else
+			{
+				QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+					QString::fromLocal8Bit("已停止回放，已恢复实时数据源。"));
+			}
+		}
+		else
+		{
+			QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("已停止回放。"));
+		}
+	}
+}
+
+int SynchroDebugManagerUI::replayStepsPerTick() const
+{
+	const quint32 cycleUs = (m_replayCycleUs > 0u) ? m_replayCycleUs : 10000u;
+	const double stepMs = double(cycleUs) / 1000.0 / double(qMax(1, m_replaySpeed));
+	int n = int(20.0 / qMax(0.1, stepMs) + 0.5);
+	if (n < 1)
+	{
+		n = 1;
+	}
+	if (n > 2000)
+	{
+		n = 2000;
+	}
+	return n;
+}
+
+bool SynchroDebugManagerUI::stepReplayOneFrame()
+{
+	if (!m_replaying || m_replayStreams.isEmpty() || m_replayTotalSteps <= 0)
+	{
+		return false;
+	}
+	if (m_replayCurrentStep + 1 >= m_replayTotalSteps)
+	{
+		return false;
+	}
+	m_replayCurrentStep += 1;
+	const quint32 cycleUs = (m_replayCycleUs > 0u) ? m_replayCycleUs : 10000u;
+	const double stepSec = double(cycleUs) / 1000000.0;
+	m_replayTimeSec = double(m_replayCurrentStep) * stepSec;
+	if (mp_variablePlotUI != nullptr)
+	{
+		mp_variablePlotUI->setReplayTime(m_replayTimeSec);
+	}
+
+	m_replayStepPushing = true;
+	for (QMap<int, ReplayCpuStream>::iterator it = m_replayStreams.begin(); it != m_replayStreams.end(); ++it)
+	{
+		ReplayCpuStream &st = it.value();
+		const int local = m_replayCurrentStep + st.shiftK;
+		if (local < 0)
+		{
+			setDynamicTablePlaceholder(st.cpuId, QString::fromLocal8Bit("—"));
+			continue;
+		}
+		if (local >= st.totalSteps)
+		{
+			/* 该台数据已结束：不追加作图点，动态表保持末值 */
+			slotRefreshDynamicTableValues(st.cpuId, 1);
+			continue;
+		}
+		if (st.source != nullptr)
+		{
+			if (st.source->currentStep() + 1 == local)
+			{
+				st.source->stepForward();
+			}
+			else
+			{
+				st.source->seekTo(size_t(local));
+			}
+			st.currentStep = local;
+		}
+		if (mp_variablePlotUI != nullptr)
+		{
+			mp_variablePlotUI->slotSnapshotPushed(st.cpuId, 1);
+		}
+		slotRefreshDynamicTableValues(st.cpuId, 1);
+	}
+	m_replayStepPushing = false;
+	return true;
+}
+
+void SynchroDebugManagerUI::refreshReplayCurrentView()
+{
+	if (!m_replaying || m_replayCurrentStep < 0)
+	{
+		return;
+	}
+	const quint32 cycleUs = (m_replayCycleUs > 0u) ? m_replayCycleUs : 10000u;
+	const double stepSec = double(cycleUs) / 1000000.0;
+	m_replayTimeSec = double(m_replayCurrentStep) * stepSec;
+	if (mp_variablePlotUI != nullptr)
+	{
+		mp_variablePlotUI->setReplayTime(m_replayTimeSec);
+	}
+	m_replayStepPushing = true;
+	for (QMap<int, ReplayCpuStream>::const_iterator it = m_replayStreams.constBegin();
+		 it != m_replayStreams.constEnd(); ++it)
+	{
+		const ReplayCpuStream &st = it.value();
+		const int local = m_replayCurrentStep + st.shiftK;
+		if (local < 0)
+		{
+			setDynamicTablePlaceholder(st.cpuId, QString::fromLocal8Bit("—"));
+			continue;
+		}
+		if (local >= st.totalSteps)
+		{
+			slotRefreshDynamicTableValues(st.cpuId, 1);
+			continue;
+		}
+		if (mp_variablePlotUI != nullptr)
+		{
+			mp_variablePlotUI->slotSnapshotPushed(st.cpuId, 1);
+		}
+		slotRefreshDynamicTableValues(st.cpuId, 1);
+	}
+	m_replayStepPushing = false;
+}
+
+void SynchroDebugManagerUI::advanceReplayStep()
+{
+	if (!m_replaying || !m_replayPlaying)
+	{
+		return;
+	}
+	if (m_replayStreams.isEmpty() || m_replayTotalSteps <= 0)
+	{
+		m_replayPlaying = false;
+		if (mp_replayTimer != nullptr)
+		{
+			mp_replayTimer->stop();
+		}
+		return;
+	}
+
+	const int steps = replayStepsPerTick();
+	for (int i = 0; i < steps; ++i)
+	{
+		if (!m_replaying || !m_replayPlaying)
+		{
+			return;
+		}
+		if (!stepReplayOneFrame())
+		{
+			m_replayPlaying = false;
+			if (mp_replayTimer != nullptr)
+			{
+				mp_replayTimer->stop();
+			}
+			updateReplayProgressLabel(QString::fromLocal8Bit("（到达末尾）"));
+			appendFccLog(QString(), QString::fromLocal8Bit("[回放] 到达末尾，已暂停"), 0,
+				QString::fromLocal8Bit("数据记录"));
+			QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("回放到达末尾，已暂停。"));
+			return;
+		}
+	}
+	updateReplayProgressLabel();
+}
+
+void SynchroDebugManagerUI::refreshReplayVariableView()
+{
+	if (!m_replaying)
+	{
+		return;
+	}
+	if (mp_variablePlotUI != nullptr)
+	{
+		mp_variablePlotUI->clearPlotData();
+		mp_variablePlotUI->setReplayTime(m_replayTimeSec);
+	}
+	if (m_replayCurrentStep < 0)
+	{
+		if (m_replayTotalSteps > 0)
+		{
+			stepReplayOneFrame();
+		}
+	}
+	else
+	{
+		refreshReplayCurrentView();
+	}
+	updateReplayProgressLabel(m_replayPlaying ? QString() : QString::fromLocal8Bit("（已暂停）"));
+}
+
+bool SynchroDebugManagerUI::openReplayVariablePicker()
+{
+	if (m_replayConfigStore.isEmpty())
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("离线回放"),
+			QString::fromLocal8Bit("当前回放没有可选择的变量配置。"));
+		return false;
+	}
+	DcSamplePicker picker(m_replayConfigStore, m_replayCpuNames, true, this);
+	picker.setDialogTitle(QString::fromLocal8Bit("离线回放 - 选择分析与绘图变量"));
+	picker.setHideGotoConfig(true);
+	picker.setPreselectedKeys(preselectedKeysFromGv(m_currentReadDataGvInfoList));
+	if (mp_variablePlotUI != nullptr)
+	{
+		picker.setPlotState(mp_variablePlotUI->plotCompareMode(),
+			mp_variablePlotUI->plotRowCount(),
+			mp_variablePlotUI->plotColCount());
+	}
+	if (picker.exec() != QDialog::Accepted)
+	{
+		return false;
+	}
+	if (picker.gotoConfigRequested())
+	{
+		return false;
+	}
+	fillDynamicTableFromSamples(picker.selectedSamples());
+	if (picker.plotImmediately() && mp_variablePlotUI != nullptr
+		&& !m_currentReadDataGvInfoList.isEmpty())
+	{
+		mp_variablePlotUI->applyVariableSelection(m_currentReadDataGvInfoList,
+			picker.plotCompareMode(), picker.plotRows(), picker.plotCols());
+	}
+	refreshReplayVariableView();
+	return true;
+}
+
+void SynchroDebugManagerUI::applyReplayAlignmentInternal(const QMap<int, int> &shifts)
+{
+	if (!m_replaying)
+	{
+		return;
+	}
+	const bool wasPlaying = m_replayPlaying;
+	if (mp_replayTimer != nullptr)
+	{
+		mp_replayTimer->stop();
+	}
+	m_replayShiftByCpu = shifts;
+	int maxSteps = 0;
+	for (QMap<int, ReplayCpuStream>::iterator it = m_replayStreams.begin(); it != m_replayStreams.end(); ++it)
+	{
+		ReplayCpuStream &st = it.value();
+		st.shiftK = shifts.value(st.cpuId, 0);
+		st.currentStep = -1;
+		if (st.source != nullptr)
+		{
+			st.source->rewind();
+		}
+		const int eff = st.totalSteps - st.shiftK;
+		if (eff > maxSteps)
+		{
+			maxSteps = eff;
+		}
+	}
+	m_replayTotalSteps = qMax(0, maxSteps);
+	m_replayCurrentStep = -1;
+	m_replayTimeSec = 0.0;
+	if (mp_variablePlotUI != nullptr)
+	{
+		mp_variablePlotUI->clearPlotData();
+		mp_variablePlotUI->setReplayTime(0.0);
+	}
+	clearDynamicTableValues();
+	if (m_replayTotalSteps > 0)
+	{
+		stepReplayOneFrame();
+	}
+	m_replayPlaying = wasPlaying;
+	if (wasPlaying && mp_replayTimer != nullptr)
+	{
+		mp_replayTimer->start(20);
+	}
+	updateReplayProgressLabel(wasPlaying ? QString() : QString::fromLocal8Bit("（已暂停）"));
+	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 已应用离线对齐偏移并回到第 0 步（最大步数 %1）")
+		.arg(m_replayTotalSteps), 0, QString::fromLocal8Bit("数据记录"));
+}
+
+void SynchroDebugManagerUI::applyReplayAlignmentToActive(const QString &recordDir, const QMap<int, int> &shifts)
+{
+	if (!m_replaying)
+	{
+		return;
+	}
+	if (QDir::cleanPath(QDir::fromNativeSeparators(recordDir))
+			.compare(QDir::cleanPath(m_replayRecordDir), Qt::CaseInsensitive) != 0)
+	{
+		return;
+	}
+	applyReplayAlignmentInternal(shifts);
+}
 
 void SynchroDebugManagerUI::loadReplay()
 {
+	const QString base = m_replayBrowseDir.isEmpty() ? recordSettingRootDir() : m_replayBrowseDir;
+	m_replayBrowseDir.clear();
+
 	if (!permAllow(CapDataView, QString::fromLocal8Bit("加载回放")))
 	{
 		return;
@@ -2244,9 +4170,8 @@ void SynchroDebugManagerUI::loadReplay()
 
 	if (m_replaying)
 	{
-		stopReplay();
+		stopReplayInternal(false);
 	}
-
 	if (m_recording)
 	{
 		QMessageBox::information(this, QString::fromLocal8Bit("回放"),
@@ -2254,99 +4179,613 @@ void SynchroDebugManagerUI::loadReplay()
 		return;
 	}
 
-	// 选 .bin 文件（默认路径在 configs/record/ 下）
-	const QString base = QString::fromLatin1("%1/record").arg(ApplicationTools::getConfigPath());
-	const QString binPath = QFileDialog::getOpenFileName(this,
-		QString::fromLocal8Bit("选择录制文件"), base,
-		QString::fromLocal8Bit("录制文件 (*.bin);;所有文件 (*)"));
-	if (binPath.isEmpty())
+	/* R2.2：直接弹出目录选择对话框（不再二级询问目录/文件） */
+	const QString dir = QFileDialog::getExistingDirectory(this,
+		QString::fromLocal8Bit("选择录制目录"), base);
+	if (dir.isEmpty())
 	{
 		return;
 	}
+	loadReplayPath(dir);
+}
 
-	if (!m_replaySource.loadFromFile(binPath.toLocal8Bit().constData()))
+void SynchroDebugManagerUI::loadReplayPath(const QString &pathIn)
+{
+	if (m_recording)
+	{
+		QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+			QString::fromLocal8Bit("正在记录数据，请先停止记录再回放。"));
+		return;
+	}
+	if (m_replaying)
+	{
+		stopReplayInternal(false);
+	}
+
+	const QString path = QDir::fromNativeSeparators(pathIn);
+	const QFileInfo fi(path);
+	if (!fi.exists())
 	{
 		QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
-			QString::fromLocal8Bit("加载录制文件失败（格式不正确或文件损坏）：\n%1").arg(binPath));
+			QString::fromLocal8Bit("录制路径不存在：\n%1").arg(QDir::toNativeSeparators(path)));
+		return;
+	}
+	if (mp_variablePlotUI == nullptr)
+	{
+		QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+			QString::fromLocal8Bit("绘图界面尚未初始化，无法加载回放。"));
 		return;
 	}
 
-	// 从文件名推断 cpuId（FCC1CPU1.bin → 匹配 m_cpuFullNameById）
-	const QString cpuName = QFileInfo(binPath).completeBaseName();
-	int cpuId = -1;
-	for (QMap<int, QString>::const_iterator it = m_cpuFullNameById.constBegin();
-		 it != m_cpuFullNameById.constEnd(); ++it)
+	QList<ReplayJsonCpuEntry> entries;
+	ReplayRecordMeta meta;
+	QString baseDir;
+	QString errText;
+	if (fi.isDir())
 	{
-		if (it.value() == cpuName)
+		baseDir = fi.absoluteFilePath();
+		const QString jsonPath = QDir(baseDir).filePath(QString::fromLatin1("record.json"));
+		if (QFile::exists(jsonPath))
 		{
-			cpuId = it.key();
-			break;
+			if (!parseReplayRecordJson(jsonPath, entries, &meta, errText))
+			{
+				QMessageBox::warning(this, QString::fromLocal8Bit("回放"), errText);
+				return;
+			}
+		}
+		else
+		{
+			/* 缺 record.json：按目录内 .bin 文件名匹配 CPU 尝试兼容加载 */
+			const QStringList bins = QDir(baseDir).entryList(QStringList() << QString::fromLatin1("*.bin"),
+				QDir::Files, QDir::Name);
+			if (bins.isEmpty())
+			{
+				QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+					QString::fromLocal8Bit("该目录既没有 record.json 也没有 .bin 文件，无法加载回放：\n%1")
+						.arg(QDir::toNativeSeparators(baseDir)));
+				return;
+			}
+			for (int i = 0; i < bins.size(); ++i)
+			{
+				ReplayJsonCpuEntry e;
+				e.binFile = bins.at(i);
+				e.cpu = QFileInfo(bins.at(i)).completeBaseName();
+				e.cpuId = -1;
+				entries.append(e);
+			}
 		}
 	}
-	if (cpuId < 0)
+	else
 	{
-		// 文件名不匹配任何已知 CPU，尝试从 record.json 同目录找
-		cpuId = 0;	// 默认用 0
-	}
-
-	// 保存当前绑定，换上回放数据源 —— 只换匹配的那台 CPU（.bin 是一台一个文件）
-	m_savedBindings.clear();
-	if (mp_variablePlotUI != nullptr && cpuId >= 0)
-	{
-		VarDataSource *old = mp_variablePlotUI->swapSnapshotSource(cpuId, &m_replaySource);
-		if (old != nullptr)
+		baseDir = fi.absolutePath();
+		const QString fileName = fi.fileName();
+		const QString suffix = fi.suffix().toLower();
+		if (fileName.compare(QString::fromLatin1("record.json"), Qt::CaseInsensitive) == 0 || suffix == QString::fromLatin1("json"))
 		{
-			SavedBinding sb;
-			sb.cpuFullName = cpuName;
-			sb.source = old;
-			m_savedBindings.insert(cpuId, sb);
+			if (!parseReplayRecordJson(fi.absoluteFilePath(), entries, &meta, errText))
+			{
+				QMessageBox::warning(this, QString::fromLocal8Bit("回放"), errText);
+				return;
+			}
+		}
+		else if (suffix == QString::fromLatin1("bin"))
+		{
+			bool matched = false;
+			const QString sameJson = QDir(baseDir).filePath(QString::fromLatin1("record.json"));
+			if (QFile::exists(sameJson))
+			{
+				QList<ReplayJsonCpuEntry> tmp;
+				QString ignored;
+				if (parseReplayRecordJson(sameJson, tmp, &meta, ignored))
+				{
+					for (int i = 0; i < tmp.size(); ++i)
+					{
+						if (tmp.at(i).binFile.compare(fileName, Qt::CaseInsensitive) == 0
+							|| (!tmp.at(i).cpu.isEmpty()
+								&& QString("%1.bin").arg(tmp.at(i).cpu).compare(fileName, Qt::CaseInsensitive) == 0))
+						{
+							entries.append(tmp.at(i));
+							matched = true;
+							break;
+						}
+					}
+				}
+			}
+			if (!matched)
+			{
+				ReplayJsonCpuEntry e;
+				e.cpu = fi.completeBaseName();
+				e.cpuId = -1;
+				e.binFile = fileName;
+				entries.append(e);
+			}
+			else
+			{
+				entries[0].binFile = fileName;
+			}
+		}
+		else
+		{
+			QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("不支持的录制文件类型（请选择记录目录）：\n%1")
+					.arg(QDir::toNativeSeparators(path)));
+			return;
 		}
 	}
-	m_replayCpuId = cpuId;
 
-	// 设置回放
-	m_replaying = true;
-	m_replayPlaying = true;
+	/* 在线绑定仅供 v1 旧录盘补全 type/width 参考，不再作为回放前置依赖 */
+	const QMap<int, VariablePlotUI::SnapshotBinding> onlineBindings =
+		mp_variablePlotUI->copySnapshotBindings();
+	auto findOnlineVarSlot = [&onlineBindings](int cpuId, const QString &varName,
+		quint16 &slot, quint8 &type, quint8 &width) -> bool
+	{
+		const QMap<int, VariablePlotUI::SnapshotBinding>::const_iterator bit = onlineBindings.constFind(cpuId);
+		if (bit == onlineBindings.constEnd())
+		{
+			return false;
+		}
+		const QHash<QString, VariablePlotUI::VarSlot>::const_iterator vit = bit->vars.constFind(varName);
+		if (vit == bit->vars.constEnd())
+		{
+			return false;
+		}
+		slot = vit.value().slot;
+		type = vit.value().type;
+		width = vit.value().width;
+		return true;
+	};
+
+	QMap<int, ReplayCpuStream> streams;
+	QMap<int, DebugConfig> loadStore;
+	QMap<int, QString> loadNames;
+	QMap<int, QVector<DeployedVarDef>> loadVarDefs;
+	QStringList loadedNames;
+	int totalEntriesSum = 0;
+	bool loadHasSnapshot = false;
+	bool usedLegacyFallback = false;
+
+	auto cleanupStreams = [&streams]() {
+		for (QMap<int, ReplayCpuStream>::iterator it = streams.begin(); it != streams.end(); ++it)
+		{
+			delete it.value().source;
+			it.value().source = nullptr;
+		}
+		streams.clear();
+	};
+
+	for (int idx = 0; idx < entries.size(); ++idx)
+	{
+		const ReplayJsonCpuEntry &e = entries.at(idx);
+		const QString binPath = QDir(baseDir).filePath(e.binFile);
+		const QString binName = QFileInfo(e.binFile).fileName();
+
+		/* CPU 映射：record.json 的 cpu/cpuId 优先，其次 .bin 文件名；匹配不上明确选择/取消 */
+		int resolvedId = -1;
+		QString resolvedName = e.cpu;
+		if (!resolvedName.isEmpty())
+		{
+			resolvedId = replayCpuIdByName(resolvedName);
+			if (resolvedId >= 0)
+			{
+				resolvedName = replayCpuNameById(resolvedId);
+			}
+		}
+		if (resolvedId < 0 && e.cpuId >= 0)
+		{
+			const QString byId = replayCpuNameById(e.cpuId);
+			if (!byId.isEmpty())
+			{
+				resolvedId = e.cpuId;
+				resolvedName = byId;
+			}
+		}
+		if (resolvedId < 0 && resolvedName.isEmpty())
+		{
+			const QString baseName = QFileInfo(e.binFile).completeBaseName();
+			resolvedId = replayCpuIdByName(baseName);
+			if (resolvedId >= 0)
+			{
+				resolvedName = replayCpuNameById(resolvedId);
+			}
+		}
+		if (resolvedId < 0)
+		{
+			const QStringList choices = replayKnownCpuNames();
+			if (choices.isEmpty())
+			{
+				cleanupStreams();
+				QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+					QString::fromLocal8Bit("无法确定该记录属于哪台 CPU：\n%1\n\n当前没有可用的 CPU 映射。")
+						.arg(QDir::toNativeSeparators(binPath)));
+				return;
+			}
+			bool ok = false;
+			const QString picked = QInputDialog::getItem(this, QString::fromLocal8Bit("无法确定 CPU"),
+				QString::fromLocal8Bit("无法确定该记录属于哪台 CPU：\n%1\n\n请选择对应的 CPU，或取消不加载。").arg(binName),
+				choices, 0, false, &ok);
+			if (!ok || picked.isEmpty())
+			{
+				cleanupStreams();
+				return;
+			}
+			resolvedId = replayCpuIdByName(picked);
+			if (resolvedId < 0)
+			{
+				cleanupStreams();
+				return;
+			}
+			resolvedName = replayCpuNameById(resolvedId);
+		}
+		if (resolvedName.isEmpty())
+		{
+			resolvedName = QString("CPU%1").arg(resolvedId);
+		}
+		if (streams.contains(resolvedId))
+		{
+			cleanupStreams();
+			QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("同一 CPU 在记录中重复出现：%1，已中止加载。").arg(resolvedName));
+			return;
+		}
+
+		/* 读 .bin 并校验 DRB1 */
+		QFile bf(binPath);
+		if (!bf.open(QIODevice::ReadOnly))
+		{
+			cleanupStreams();
+			QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("加载录制文件失败（格式不正确或文件损坏）：\n%1").arg(QDir::toNativeSeparators(binPath)));
+			return;
+		}
+		const QByteArray raw = bf.readAll();
+		bf.close();
+
+		ReplayVarDataSource *src = new ReplayVarDataSource();
+		if (!src->loadFromBinary(reinterpret_cast<const uint8_t *>(raw.constData()), size_t(raw.size())))
+		{
+			delete src;
+			cleanupStreams();
+			QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("加载录制文件失败（格式不正确或文件损坏）：\n%1").arg(QDir::toNativeSeparators(binPath)));
+			return;
+		}
+		if (src->totalEntries() == 0 || src->totalSteps() == 0)
+		{
+			delete src;
+			cleanupStreams();
+			QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+				QString::fromLocal8Bit("该录制文件没有记录到任何数据（0 条），无法回放：\n%1").arg(QDir::toNativeSeparators(binPath)));
+			return;
+		}
+
+		/* 配置快照 XML（v2） */
+		DebugConfig snapCfg;
+		bool hasSnap = false;
+		QString cfgRel = e.configFile;
+		if (cfgRel.isEmpty() && resolvedId >= 0)
+		{
+			cfgRel = QString::fromLatin1("config_snapshot/DebugConfig-%1.xml").arg(resolvedId);
+		}
+		if (!cfgRel.isEmpty())
+		{
+			QFile cf(QDir(baseDir).filePath(cfgRel));
+			if (cf.open(QIODevice::ReadOnly))
+			{
+				DebugConfigDocument sdoc;
+				std::vector<DcError> errs;
+				if (debugConfigFromXml(QString::fromUtf8(cf.readAll()).toStdString(), sdoc, errs))
+				{
+					snapCfg = sdoc.cfg;
+					snapCfg.cpuId = uint8_t(resolvedId);
+					hasSnap = true;
+				}
+				cf.close();
+			}
+		}
+
+		/* 变量定义：varDefs（v2）> config_snapshot samples > 在线同名绑定 > u32/4B（v1） */
+		QVector<DeployedVarDef> defs;
+		if (!e.varDefs.isEmpty())
+		{
+			defs = e.varDefs;
+		}
+		else
+		{
+			QMap<quint16, QString> slotVar = e.slotVarNames;
+			if (slotVar.isEmpty() && hasSnap)
+			{
+				int autoSlot = 1;
+				for (size_t k = 0; k < snapCfg.samples.size(); ++k)
+				{
+					const SampleItem &sm = snapCfg.samples[k];
+					const QString nm = QString::fromUtf8(sm.varName.c_str());
+					if (nm.isEmpty())
+					{
+						continue;
+					}
+					quint16 sl = sm.slot;
+					if (sl == 0)
+					{
+						sl = quint16(autoSlot++);
+					}
+					slotVar.insert(sl, nm);
+				}
+			}
+			QMap<QString, DeployedVarDef> snapByName;
+			if (hasSnap)
+			{
+				for (size_t k = 0; k < snapCfg.samples.size(); ++k)
+				{
+					const SampleItem &sm = snapCfg.samples[k];
+					const QString nm = QString::fromUtf8(sm.varName.c_str());
+					if (nm.isEmpty())
+					{
+						continue;
+					}
+					DeployedVarDef d;
+					d.varName = sm.varName;
+					d.type = sm.type;
+					d.width = (sm.width == 0) ? ((sm.type == (uint8_t)SIT_TYPE_F64) ? 8 : 4) : sm.width;
+					d.addr = sm.addr;
+					d.ppId = sm.ppId;
+					snapByName.insert(nm, d);
+				}
+			}
+			for (QMap<quint16, QString>::const_iterator vit = slotVar.constBegin(); vit != slotVar.constEnd(); ++vit)
+			{
+				DeployedVarDef d;
+				d.slot = vit.key();
+				d.varName = vit.value().toStdString();
+				if (snapByName.contains(vit.value()))
+				{
+					const DeployedVarDef sd = snapByName.value(vit.value());
+					d.type = sd.type;
+					d.width = sd.width;
+					d.addr = sd.addr;
+					d.ppId = sd.ppId;
+				}
+				else
+				{
+					quint16 os = 0;
+					quint8 ot = (quint8)SIT_TYPE_U32;
+					quint8 ow = 4;
+					if (findOnlineVarSlot(resolvedId, vit.value(), os, ot, ow))
+					{
+						d.type = ot;
+						d.width = (ow == 0) ? 4 : ow;
+					}
+					else
+					{
+						d.type = (quint8)SIT_TYPE_U32;
+						d.width = 4;
+						usedLegacyFallback = true;
+					}
+					d.addr = quint32(d.slot);
+					d.ppId = 0;
+				}
+				defs.append(d);
+			}
+		}
+
+		/* 构建回放用 DebugConfig（配置快照优先；v1 由 vars/varDefs 合成 samples） */
+		DebugConfig replayCfg;
+		if (hasSnap)
+		{
+			replayCfg = snapCfg;
+			replayCfg.cpuId = uint8_t(resolvedId);
+		}
+		else
+		{
+			replayCfg.cpuId = uint8_t(resolvedId);
+			replayCfg.goMode = DC_GO_AUTO;
+			for (int d = 0; d < defs.size(); ++d)
+			{
+				const DeployedVarDef &def = defs.at(d);
+				SampleItem sm;
+				sm.varName = def.varName;
+				sm.addr = def.addr;
+				sm.type = def.type;
+				sm.width = def.width;
+				sm.ppId = def.ppId;
+				sm.slot = def.slot;
+				replayCfg.samples.push_back(sm);
+			}
+		}
+
+		int shiftK = meta.shiftByCpuId.value(resolvedId, 0);
+		if (!meta.shiftByCpuId.contains(resolvedId) && !resolvedName.isEmpty())
+		{
+			shiftK = meta.shiftByCpuName.value(resolvedName, 0);
+		}
+
+		ReplayCpuStream st;
+		st.cpuId = resolvedId;
+		st.cpuFullName = resolvedName;
+		st.source = src;
+		st.totalEntries = int(src->totalEntries());
+		st.totalSteps = src->totalSteps();
+		st.currentStep = -1;
+		st.shiftK = shiftK;
+		st.varDefs = defs;
+		streams.insert(resolvedId, st);
+
+		loadStore.insert(resolvedId, replayCfg);
+		loadNames.insert(resolvedId, resolvedName);
+		loadVarDefs.insert(resolvedId, defs);
+		loadedNames << resolvedName;
+		totalEntriesSum += st.totalEntries;
+		if (hasSnap)
+		{
+			loadHasSnapshot = true;
+		}
+	}
+
+	if (streams.isEmpty())
+	{
+		cleanupStreams();
+		QMessageBox::warning(this, QString::fromLocal8Bit("回放"),
+			QString::fromLocal8Bit("没有可回放的 CPU 记录。"));
+		return;
+	}
+
+	/* 全局总步数 = max_i max(0, N_i - shiftK_i) */
+	int maxSteps = 0;
+	for (QMap<int, ReplayCpuStream>::const_iterator it = streams.constBegin(); it != streams.constEnd(); ++it)
+	{
+		const int eff = it.value().totalSteps - it.value().shiftK;
+		if (eff > maxSteps)
+		{
+			maxSteps = eff;
+		}
+	}
+
+	/* R2：保存在线上下文并清空在线绑定；清空动态表/绘图变量以迎接回放选变量 */
+	saveOnlineContextBeforeReplay();
+	m_currentReadDataGvInfoList.clear();
+	ui.dynamicAnalysisTableWidget->setRowCount(0);
+	mp_variablePlotUI->clearVariablePlot();
+
+	QMap<int, VariablePlotUI::SnapshotBinding> replayBindings;
+	for (QMap<int, ReplayCpuStream>::const_iterator it = streams.constBegin(); it != streams.constEnd(); ++it)
+	{
+		const ReplayCpuStream &st = it.value();
+		VariablePlotUI::SnapshotBinding rb;
+		rb.cpuFullName = st.cpuFullName;
+		rb.source = st.source;
+		for (int d = 0; d < st.varDefs.size(); ++d)
+		{
+			const DeployedVarDef &def = st.varDefs.at(d);
+			VariablePlotUI::VarSlot vs;
+			vs.slot = def.slot;
+			vs.type = def.type;
+			vs.width = def.width;
+			const QString varName = QString::fromUtf8(def.varName.c_str());
+			if (!varName.isEmpty())
+			{
+				rb.vars.insert(varName, vs);
+			}
+		}
+		replayBindings.insert(st.cpuId, rb);
+	}
+	mp_variablePlotUI->restoreSnapshotBindings(replayBindings);
+	mp_variablePlotUI->setReplayMode(true);
+	mp_variablePlotUI->clearPlotData();
+	mp_variablePlotUI->setReplayTime(0.0);
+	clearDynamicTableValues();
+
+	clearReplayStreams();
+	m_replayStreams = streams;
+	streams.clear();	// 所有权已转移，不清理
+
+	quint32 cycleUs = meta.cycleUs;
+	if (cycleUs == 0u)
+	{
+		const uint32_t pc = (mp_debugConfigUI != nullptr)
+			? mp_debugConfigUI->platformProfile().timing.cycleUs : 0u;
+		cycleUs = (pc > 0u) ? pc : 10000u;
+	}
+	m_replayConfigStore = loadStore;
+	m_replayCpuNames = loadNames;
+	m_replayVarDefs = loadVarDefs;
+	m_replayCycleUs = cycleUs;
+	m_replayRecordDir = baseDir;
+	m_replayHasSnapshot = loadHasSnapshot;
+	m_replayShiftByCpu.clear();
+	for (QMap<int, ReplayCpuStream>::const_iterator it = m_replayStreams.constBegin();
+		 it != m_replayStreams.constEnd(); ++it)
+	{
+		m_replayShiftByCpu.insert(it.key(), it.value().shiftK);
+	}
+
+	m_replayTotalSteps = qMax(0, maxSteps);
+	m_replayCurrentStep = -1;
 	m_replayTimeSec = 0.0;
 	m_replaySpeed = 1;
+	m_replaying = true;
+	m_replayPlaying = false;
+	m_replayStepPushing = false;
 
-	if (mp_variablePlotUI != nullptr)
-	{
-		mp_variablePlotUI->setReplayMode(true);
-		mp_variablePlotUI->setReplayTime(0.0);
-	}
-
-	// 建定时器（20 ms 一步 = 50 Hz，与实时快照同频率）
 	if (mp_replayTimer == nullptr)
 	{
 		mp_replayTimer = new QTimer(this);
-		connect(mp_replayTimer, &QTimer::timeout, this, [this]() {
-			if (!m_replaying || !m_replayPlaying) return;
-
-			if (!m_replaySource.stepForward())
-			{
-				// 到末尾，暂停
-				m_replayPlaying = false;
-				if (mp_replayTimer != nullptr) mp_replayTimer->stop();
-				appendFccLog(QString(), QString::fromLocal8Bit("[回放] 到达末尾，已暂停"), 0);
-				return;
-			}
-
-			// 每步 20 ms 录制间隔 → 回放时间步进 0.02 s（按倍速缩放实际定时器间隔）
-			m_replayTimeSec += 0.02;
-
-			if (mp_variablePlotUI != nullptr)
-			{
-				mp_variablePlotUI->setReplayTime(m_replayTimeSec);
-				// 手动触发绘图刷新（回放不走 signalDataSnapshotPushed，避免触发记录/动态表）
-				mp_variablePlotUI->slotSnapshotPushed(m_replayCpuId, 1);
-			}
-		});
+		connect(mp_replayTimer, &QTimer::timeout, this, &SynchroDebugManagerUI::advanceReplayStep);
 	}
-	mp_replayTimer->start(20 / m_replaySpeed);
 
-	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 加载 %1（%2 条，%3 步）")
-		.arg(binPath).arg(m_replaySource.totalEntries()).arg(m_replaySource.totalSteps()), 0);
+	int sampleCnt = 0;
+	int writeCnt = 0;
+	int waveCnt = 0;
+	for (QMap<int, DebugConfig>::const_iterator it = m_replayConfigStore.constBegin();
+		 it != m_replayConfigStore.constEnd(); ++it)
+	{
+		sampleCnt += int(it.value().samples.size());
+		writeCnt += int(it.value().writes.size());
+		waveCnt += int(it.value().waves.size());
+	}
+	const QString sourceName = QDir::toNativeSeparators(fi.absoluteFilePath());
+	appendFccLog(QString(), QString::fromLocal8Bit(
+		"[回放] 加载 %1：%2 台 CPU（%3），共 %4 条，总步数 %5，周期 %6 us，配置快照：%7（采集 %8 / 写回 %9 / 波形 %10）")
+		.arg(sourceName).arg(loadedNames.size()).arg(loadedNames.join(QString::fromLatin1(",")))
+		.arg(totalEntriesSum).arg(m_replayTotalSteps).arg(cycleUs)
+		.arg(m_replayHasSnapshot ? QString::fromLocal8Bit("有") : QString::fromLocal8Bit("无"))
+		.arg(sampleCnt).arg(writeCnt).arg(waveCnt), 0, QString::fromLocal8Bit("数据记录"));
+	{
+		QStringList perCpu;
+		for (QMap<int, DebugConfig>::const_iterator it = m_replayConfigStore.constBegin();
+			 it != m_replayConfigStore.constEnd(); ++it)
+		{
+			perCpu << QString::fromLocal8Bit("%1(采集%2/写回%3/波形%4)")
+				.arg(m_replayCpuNames.value(it.key(), QString::fromLatin1("CPU%1").arg(it.key())))
+				.arg(int(it.value().samples.size())).arg(int(it.value().writes.size())).arg(int(it.value().waves.size()));
+		}
+		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 配置摘要：%1").arg(perCpu.join(QString::fromLocal8Bit("；"))),
+			0, QString::fromLocal8Bit("数据记录"));
+	}
+	if (usedLegacyFallback)
+	{
+		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 历史 v1 录盘缺类型定义，部分变量按 u32 兼容显示"), 1,
+			QString::fromLocal8Bit("数据记录"));
+	}
+
+	if (mp_replayProgressLabel != nullptr)
+	{
+		mp_replayProgressLabel->setVisible(true);
+		mp_replayProgressLabel->setText(QString::fromLocal8Bit("回放已加载：0/%1 步（%2 台 CPU，请选择变量）")
+			.arg(m_replayTotalSteps).arg(m_replayStreams.size()));
+	}
+
+	/* R1.3：加载成功后自动弹出选变量窗口 */
+	const bool picked = openReplayVariablePicker();
+	if (picked)
+	{
+		if (!m_currentReadDataGvInfoList.isEmpty())
+		{
+			m_replayPlaying = true;
+			if (mp_replayTimer != nullptr)
+			{
+				mp_replayTimer->start(20);
+			}
+			updateReplayProgressLabel();
+		}
+		else
+		{
+			m_replayPlaying = false;
+			updateReplayProgressLabel(QString::fromLocal8Bit("（未选择变量）"));
+		}
+	}
+	else
+	{
+		m_replayPlaying = false;
+		if (mp_replayProgressLabel != nullptr)
+		{
+			mp_replayProgressLabel->setVisible(true);
+			mp_replayProgressLabel->setText(QString::fromLocal8Bit(
+				"回放已加载：0/%1 步（未选择变量，可通过动态分析「选择变量」或绘图「变量配置」随时选择）")
+				.arg(m_replayTotalSteps));
+		}
+		appendFccLog(QString(), QString::fromLocal8Bit(
+			"[回放] 已保留加载的回放目录；可通过动态分析「选择变量」或绘图「变量配置」随时选择回放变量"),
+			0, QString::fromLocal8Bit("数据记录"));
+	}
 }
 
 void SynchroDebugManagerUI::toggleReplayPlay()
@@ -2360,11 +4799,13 @@ void SynchroDebugManagerUI::toggleReplayPlay()
 	m_replayPlaying = !m_replayPlaying;
 	if (m_replayPlaying)
 	{
+		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 继续播放"), 0,
+			QString::fromLocal8Bit("数据记录"));
 		if (mp_replayTimer != nullptr)
 		{
-			mp_replayTimer->start(20 / m_replaySpeed);
+			mp_replayTimer->start(20);
 		}
-		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 继续播放"), 0);
+		updateReplayProgressLabel();
 	}
 	else
 	{
@@ -2372,7 +4813,9 @@ void SynchroDebugManagerUI::toggleReplayPlay()
 		{
 			mp_replayTimer->stop();
 		}
-		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 暂停"), 0);
+		appendFccLog(QString(), QString::fromLocal8Bit("[回放] 暂停"), 0,
+			QString::fromLocal8Bit("数据记录"));
+		updateReplayProgressLabel(QString::fromLocal8Bit("（已暂停）"));
 	}
 }
 
@@ -2385,32 +4828,40 @@ void SynchroDebugManagerUI::stopReplay()
 
 	if (!m_replaying)
 	{
+		QMessageBox::information(this, QString::fromLocal8Bit("回放"),
+			QString::fromLocal8Bit("当前没有正在回放。"));
 		return;
 	}
 
+	stopReplayInternal(true);
+}
+
+void SynchroDebugManagerUI::stopReplayInternal(bool showFeedback)
+{
 	if (mp_replayTimer != nullptr)
 	{
 		mp_replayTimer->stop();
 	}
-
-	// 恢复实时数据源
-	if (mp_variablePlotUI != nullptr)
-	{
-		for (QMap<int, SavedBinding>::const_iterator it = m_savedBindings.constBegin();
-			 it != m_savedBindings.constEnd(); ++it)
-		{
-			mp_variablePlotUI->swapSnapshotSource(it.key(), it.value().source);
-		}
-		mp_variablePlotUI->setReplayMode(false);
-	}
-	m_savedBindings.clear();
+	m_replayStepPushing = false;
 
 	m_replaying = false;
 	m_replayPlaying = false;
 	m_replayTimeSec = 0.0;
-	m_replaySource.clear();
+	m_replayCurrentStep = -1;
+	m_replayTotalSteps = 0;
+	m_replayConfigStore.clear();
+	m_replayCpuNames.clear();
+	m_replayVarDefs.clear();
+	m_replayRecordDir.clear();
+	m_replayHasSnapshot = false;
+	m_replayShiftByCpu.clear();
+	updateReplayProgressLabel();
 
-	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 停止，恢复实时数据源"), 0);
+	restoreOnlineContextAfterReplay(showFeedback);
+	clearReplayStreams();
+
+	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 停止，恢复实时数据源"), 0,
+		QString::fromLocal8Bit("数据记录"));
 }
 
 void SynchroDebugManagerUI::setReplaySpeed(int speed)
@@ -2421,9 +4872,10 @@ void SynchroDebugManagerUI::setReplaySpeed(int speed)
 
 	if (m_replaying && m_replayPlaying && mp_replayTimer != nullptr)
 	{
-		mp_replayTimer->start(20 / m_replaySpeed);
+		mp_replayTimer->start(20);
 	}
-	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 倍速 %1×").arg(speed), 0);
+	appendFccLog(QString(), QString::fromLocal8Bit("[回放] 倍速 %1×").arg(speed), 0,
+		QString::fromLocal8Bit("数据记录"));
 }
 
 /* ==================== S11：离线对齐 ==================== */
@@ -2441,12 +4893,34 @@ void SynchroDebugManagerUI::openTimeAlignDialog()
 			QString::fromLocal8Bit("正在记录数据，请先停止记录。"));
 		return;
 	}
-	if (m_replaying)
-	{
-		stopReplay();
-	}
 
+	/* R3：不停止当前回放 —— 已加载回放时默认直连当前录盘，保存后立即应用到回放 */
 	TimeAlignDialog dlg(this);
+	dlg.setOnAlignmentApplied([this](const QString &dir, const QMap<int, int> &shifts) {
+		applyReplayAlignmentToActive(dir, shifts);
+	});
+	if (m_replaying && !m_replayRecordDir.isEmpty())
+	{
+		/* 已加载回放：默认直连当前录盘 */
+		if (!dlg.loadRecordDir(m_replayRecordDir))
+		{
+			return;
+		}
+	}
+	else
+	{
+		/* 未加载回放：提示选择录制目录 */
+		const QString dir = QFileDialog::getExistingDirectory(this,
+			QString::fromLocal8Bit("选择录制目录"), recordSettingRootDir());
+		if (dir.isEmpty())
+		{
+			return;
+		}
+		if (!dlg.loadRecordDir(dir))
+		{
+			return;
+		}
+	}
 	dlg.exec();
 }
 
@@ -2454,13 +4928,31 @@ void SynchroDebugManagerUI::slotRefreshDynamicTableValues(int cpuId, quint32 dir
 {
 	Q_UNUSED(dirtyCount);
 
+	/* D5：回放期间屏蔽实时快照刷新，仅接受回放步进驱动（m_replayStepPushing）的刷新 */
+	if (m_replaying && !m_replayStepPushing)
+	{
+		return;
+	}
+
 	if (mp_variablePlotUI == nullptr)
 	{
 		return;
 	}
 
-	// cpuId → CPU 全名：只登记过下发成功的 CPU，没下发过的直接返回（表里也不会有它的值）
-	const QString cpuFullName = m_cpuFullNameById.value(cpuId);
+	// cpuId → CPU 全名：回放时取回放流/绑定里的名字（冷启动 m_cpuFullNameById 可能为空）
+	QString cpuFullName = m_cpuFullNameById.value(cpuId);
+	if (m_replaying)
+	{
+		const QMap<int, ReplayCpuStream>::const_iterator rit = m_replayStreams.constFind(cpuId);
+		if (rit != m_replayStreams.constEnd() && !rit.value().cpuFullName.isEmpty())
+		{
+			cpuFullName = rit.value().cpuFullName;
+		}
+	}
+	if (cpuFullName.isEmpty() && mp_variablePlotUI != nullptr)
+	{
+		cpuFullName = mp_variablePlotUI->snapshotCpuFullName(cpuId);
+	}
 	if (cpuFullName.isEmpty())
 	{
 		return;
@@ -2535,6 +5027,33 @@ void SynchroDebugManagerUI::slotConfigDownloadResult(const QString &cpuFullName,
 		else
 		{
 			emit signalConfigStatusChanged(QString::fromLocal8Bit("已落盘，待下电重上电"), 1);
+		}
+
+		/* R4（时机 4A）：常规配置下发成功（非清配置）且设置开启 → 预约自动记录 */
+		const int doneCpuId = cpuIdOf(cpuFullName);
+		const quint32 doneSeq = m_configSeqByCpu.value(doneCpuId, 0);
+		const bool doneClear = (m_clearSeqByCpu.value(doneCpuId, 0) != 0
+			&& m_clearSeqByCpu.value(doneCpuId, 0) == doneSeq);
+		if (!doneClear && doneSeq != 0 && recordSettingAutoStartAfterDownload() && permHas(CapDataRecord))
+		{
+			if (!m_autoRecordArmed)
+			{
+				m_autoRecordArmed = true;
+				appendFccLog(QString(), QString::fromLocal8Bit("[记录] 已开启自动记录，等待目标机重启配置生效后自动开始…"), 0,
+					QString::fromLocal8Bit("数据记录"));
+			}
+			m_autoRecordTargetSeqs.insert(doneCpuId, doneSeq);
+			quint32 baseValid = 0;
+			if (CPURunControlManager *armMgr = cpuManagerById(doneCpuId))
+			{
+				quint32 tf = 0, gp = 0;
+				if (armMgr->txPacketStats(tf, gp))
+				{
+					const quint32 mis = armMgr->txConfigMismatchCount();
+					baseValid = (tf >= mis) ? (tf - mis) : 0;
+				}
+			}
+			m_autoRecordBaselineValidFrames.insert(doneCpuId, baseValid);
 		}
 		return;
 	}
@@ -2630,6 +5149,8 @@ void SynchroDebugManagerUI::slotDebugStatus(const QString &cpuFullName, const De
 	   真正的异常是"重启了却仍是旧 seq"（写 Flash 没成功 / 引导没读新块）。
 	   wantSeq==0 表示本轮没给这台下发过，比了没意义。 */
 	const quint32 wantSeq = m_configSeqByCpu.value(cpuId, 0);
+	const quint32 clearSeq = m_clearSeqByCpu.value(cpuId, 0);
+	const bool isClearMode = (clearSeq != 0u && wantSeq == clearSeq && st.configSeq == clearSeq);
 	if (wantSeq != 0 && bootChanged)
 	{
 		if (st.configSeq == wantSeq)
@@ -2642,14 +5163,33 @@ void SynchroDebugManagerUI::slotDebugStatus(const QString &cpuFullName, const De
 				/* 状态机的唯一"转 ACTIVE"入口 —— 不是上位机自己推断的 */
 				m_dlState[cpuId].onBootSeqChanged();
 
-				logCpuLine(cpuFullName, QString::fromLocal8Bit(
-					"[状态] 配置已生效（seq=%1，下发状态机=%2，上电 %3 拍）")
-					.arg(st.configSeq)
-					.arg(QString::fromLocal8Bit(m_dlState[cpuId].stateName()))
-					.arg(st.cycleCounter), 0);
-				Log::info(QString::fromLocal8Bit("[状态] %1 配置已生效（seq=%2，boot=%3）")
-					.arg(cpuFullName).arg(st.configSeq).arg(st.bootSeq));
+				if (isClearMode)
+				{
+					logCpuLine(cpuFullName, QString::fromLocal8Bit(
+						"[状态] 测试已结束，目标机已恢复正常态（空配置 seq=%1，0 断点，SAFE_MODE）")
+						.arg(st.configSeq), 0);
+					Log::info(QString::fromLocal8Bit("[状态] %1 已恢复正常态（空配置 seq=%2，boot=%3）")
+						.arg(cpuFullName).arg(st.configSeq).arg(st.bootSeq));
+				}
+				else
+				{
+					logCpuLine(cpuFullName, QString::fromLocal8Bit(
+						"[状态] 配置已生效（seq=%1，下发状态机=%2，上电 %3 拍）")
+						.arg(st.configSeq)
+						.arg(QString::fromLocal8Bit(m_dlState[cpuId].stateName()))
+						.arg(st.cycleCounter), 0);
+					Log::info(QString::fromLocal8Bit("[状态] %1 配置已生效（seq=%2，boot=%3）")
+						.arg(cpuFullName).arg(st.configSeq).arg(st.bootSeq));
+				}
 				refreshActiveAggregate();
+
+				/* R4（时机 4A 主路径）：预约期间任一目标 CPU 重启且新配置生效 → 静默自动开始记录 */
+				if (!isClearMode && m_autoRecordArmed
+					&& m_autoRecordTargetSeqs.contains(cpuId)
+					&& m_autoRecordTargetSeqs.value(cpuId) == st.configSeq)
+				{
+					tryFireAutoRecord(cpuFullName);
+				}
 			}
 		}
 		else if (track.announcedMismatchSeq != st.configSeq)
@@ -2674,9 +5214,30 @@ void SynchroDebugManagerUI::slotDebugStatus(const QString &cpuFullName, const De
 	/* ④ 状态/标志变化才留痕（1 Hz 全打会把控制台刷满） */
 	if (firstSeen || st.state != track.lastState || st.flags != track.lastFlags)
 	{
+		const bool expectedNormalSafe = isClearMode && (st.state == SIT_DBG_STATE_SAFE_MODE);
+		int logLevel = 0;
+		if (st.state == SIT_DBG_STATE_FAULT || (st.state == SIT_DBG_STATE_SAFE_MODE && !expectedNormalSafe))
+			logLevel = 2;
+		else if (st.state == SIT_DBG_STATE_DEGRADED)
+			logLevel = 1;
+
 		logCpuLine(cpuFullName, QString::fromLocal8Bit("[状态] %1 · %2")
 			.arg(QString::fromLocal8Bit(dbgStateName(st.state)))
-			.arg(QString::fromLocal8Bit(dbgFlagsText(st.flags).c_str())), 0);
+			.arg(QString::fromLocal8Bit(dbgFlagsText(st.flags).c_str())), logLevel);
+
+		if (firstSeen || st.state != track.lastState)
+		{
+			if (st.state == SIT_DBG_STATE_FAULT)
+			{
+				emit signalConfigStatusChanged(
+					QString::fromLocal8Bit("设备故障 FAULT（%1）").arg(cpuFullName), 3);
+			}
+			else if (st.state == SIT_DBG_STATE_SAFE_MODE && !expectedNormalSafe)
+			{
+				emit signalConfigStatusChanged(
+					QString::fromLocal8Bit("设备处于安全模式（%1）").arg(cpuFullName), 3);
+			}
+		}
 		track.lastState = st.state;
 		track.lastFlags = st.flags;
 	}
@@ -2779,7 +5340,7 @@ void SynchroDebugManagerUI::refreshActiveAggregate()
    追加写 CSV：一行一次上电，方便直接丢进 Excel 对账。 */
 void SynchroDebugManagerUI::appendPowerOnRecord(const QString &cpuFullName, const DebugStatus &st)
 {
-	const QString dir = QString("%1/record").arg(ApplicationTools::getConfigPath());
+	const QString dir = recordSettingRootDir();	// D3：上电记录跟随记录根目录设置
 	QDir().mkpath(dir);
 
 	const QString path = dir + "/PowerOnLog.csv";

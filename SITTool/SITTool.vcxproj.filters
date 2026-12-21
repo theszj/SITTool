@@ -755,9 +755,6 @@
     <ClCompile Include="data\debugconfig\DebugRecorder.cpp">
       <Filter>Source Files\data</Filter>
     </ClCompile>
-    <ClCompile Include="DebugConfigUI\DeviceStatusBar.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="DebugConfigUI\PointTableEditor.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -778,15 +775,6 @@
     </ClCompile>
     <ClCompile Include="CardControlUI\BaseWidgetUI.cpp">
       <Filter>Source Files\CardControlUI</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedFiles\Debug\moc_OneClickStructureUI.cpp">
-      <Filter>Generated Files\Debug</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedFiles\Release\moc_OneClickStructureUI.cpp">
-      <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="TestRunControlUI\OneClickStructureUI.cpp">
-      <Filter>Source Files\TestRunControlUI</Filter>
     </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_ScriptEditWidget.cpp">
       <Filter>Generated Files\Debug</Filter>
@@ -848,6 +836,9 @@
     <ClCompile Include="SynchroDebug\SynchroDebugManagerUI.cpp">
       <Filter>Source Files\SynchroDebug</Filter>
     </ClCompile>
+    <ClCompile Include="SynchroDebug\RecordSettingDialog.cpp">
+      <Filter>Source Files\SynchroDebug</Filter>
+    </ClCompile>
     <ClCompile Include="GeneratedFiles\Debug\moc_VariablePlotUI.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
@@ -857,13 +848,7 @@
     <ClCompile Include="GeneratedFiles\Debug\moc_DebugConfigUI.cpp">
       <Filter>Generated Files\Debug</Filter>
     </ClCompile>
-    <ClCompile Include="GeneratedFiles\Debug\moc_DeviceStatusBar.cpp">
-      <Filter>Generated Files\Debug</Filter>
-    </ClCompile>
     <ClCompile Include="GeneratedFiles\Release\moc_DebugConfigUI.cpp">
-      <Filter>Generated Files\Release</Filter>
-    </ClCompile>
-    <ClCompile Include="GeneratedFiles\Release\moc_DeviceStatusBar.cpp">
       <Filter>Generated Files\Release</Filter>
     </ClCompile>
     <ClCompile Include="PlotUI\VariablePlotUI.cpp">
@@ -1087,20 +1072,11 @@
     <CustomBuild Include="DebugConfigUI\DebugConfigUI.h">
       <Filter>Header Files\CardControlUI</Filter>
     </CustomBuild>
-    <CustomBuild Include="DebugConfigUI\DeviceStatusBar.h">
-      <Filter>Header Files\CardControlUI</Filter>
-    </CustomBuild>
     <CustomBuild Include="CardControlUI\CardControlUI.h">
       <Filter>Header Files\CardControlUI</Filter>
     </CustomBuild>
     <CustomBuild Include="CardControlUI\BaseWidgetUI.h">
       <Filter>Header Files\CardControlUI</Filter>
-    </CustomBuild>
-    <CustomBuild Include="TestRunControlUI\OneClickStructure.ui">
-      <Filter>Form Files\TestRunControlUI</Filter>
-    </CustomBuild>
-    <CustomBuild Include="TestRunControlUI\OneClickStructureUI.h">
-      <Filter>Header Files\TestRunControlUI</Filter>
     </CustomBuild>
     <CustomBuild Include="TestRunControlUI\ScriptEditWidget.h">
       <Filter>Header Files\TestRunControlUI</Filter>
@@ -1377,9 +1353,6 @@
     <ClInclude Include="data\debugconfig\DebugRecorder.h">
       <Filter>Header Files\data</Filter>
     </ClInclude>
-    <ClInclude Include="DebugConfigUI\DeviceStatusBar.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="DebugConfigUI\PointTableEditor.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1388,6 +1361,9 @@
     </ClInclude>
     <ClInclude Include="DebugConfigUI\DcPreviewPanel.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SynchroDebug\RecordSettingDialog.h">
+      <Filter>Header Files\SynchroDebug</Filter>
     </ClInclude>
     <ClInclude Include="DebugConfigUI\DcSamplePicker.h">
       <Filter>Header Files</Filter>
@@ -1423,9 +1399,6 @@
       <Filter>Generated Files</Filter>
     </ClInclude>
     <ClInclude Include="GeneratedFiles\ui_DiscreteSignalDataUI.h">
-      <Filter>Generated Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GeneratedFiles\ui_OneClickStructure.h">
       <Filter>Generated Files</Filter>
     </ClInclude>
     <ClInclude Include="GeneratedFiles\ui_ScriptEditWidget.h">

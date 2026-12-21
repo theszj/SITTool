@@ -113,3 +113,30 @@ bool DebugConfigTableModel::hasError(int group, int row, int col) const
 	}
 	return false;
 }
+
+std::string DebugConfigTableModel::errorMessage(int group, int row, int col) const
+{
+	std::string out;
+	for (size_t i = 0; i < m_errors.size(); i++)
+	{
+		const DcCellError &e = m_errors[i];
+		if (e.group != group || e.row != row || (e.col != col && e.col >= 0))
+		{
+			continue;
+		}
+		if (e.message.empty())
+		{
+			continue;
+		}
+		if (!out.empty())
+		{
+			if (out.find(e.message) != std::string::npos)
+			{
+				continue;
+			}
+			out += "；";
+		}
+		out += e.message;
+	}
+	return out;
+}

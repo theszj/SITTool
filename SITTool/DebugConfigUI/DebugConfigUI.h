@@ -31,7 +31,7 @@
 	  1. 程序点地址**没有输入口**：唯一来源是 PlatformProfile（推导时带入）
 	  2. 每行显示"所属程序点"（ppId 列），候选取自推导结果
 	  3. 注入点早于采集点的校验在行内红标
-	  4. 非法条目无法保存（校验不过 → 禁用保存按钮）
+	  4. 非法条目无法保存（点击保存/下发时自动校验，校验不通过则弹窗拦截并红标定位）
 	  5. 预览内容与编译产物同源（都读 m_config.points，不另算一份）
 */
 
@@ -105,6 +105,17 @@ public:
 	   失败时 errorText 给出前几条原因（可读中文），不产出可下发的 blob。 */
 	bool compileForCpu(int cpuId, CompiledConfig &out, QString &errorText);
 
+	/* U3：编译一份 26 B 空配置（0 断点/0 采集/0 写回/0 波形），不修改编辑页 m_configs */
+	bool compileEmptyForCpu(int cpuId, CompiledConfig &out, QString &errorText);
+
+	/* R6：查询缓存状态 —— 当前内存中全部 CPU 最近一次 applyValidation() 是否通过且无未同步编辑。
+	   R5 起「保存」「配置下发」不再依赖该状态做人工前置门控，改为点击时自动调用 validateAll()。 */
+	bool isValidated() const;
+
+	/* R5：自动校验全部 CPU（同步视图 → 推导程序点 → 校验条目与平台门禁 → 刷新摘要/红标）。
+	   通过返回 true；不通过时自动切到出错 CPU 并标红单元格，errorSummaryOut 输出中文错误摘要。 */
+	bool validateAll(QString *errorSummaryOut = nullptr);
+
 public slots:
 	void slotAddRow();
 	void slotRemoveRow();
@@ -128,8 +139,10 @@ signals:
 private:
 	/* 初始化三组表格 */
 	void initTables();
-	/* 校验并红标；返回是否通过（同时决定"保存"按钮可用性） */
+	/* 校验并红标；返回是否通过；通过时置 m_allValidated = true（R5 起不再据此禁用保存按钮） */
 	bool applyValidation();
+	/* R6：界面里是否有尚未同步回 DebugConfigTableModel 的编辑（isValidated() 兜底判定用） */
+	bool viewHasUnsavedEdits() const;
 	/* 纯逻辑模型 → 视图（按行重建，含只读列与红标底色） */
 	void rebuildTable(int group);
 	/* 视图 → 纯逻辑模型（用户可能正在单元格里编辑，取值前必须先同步） */
@@ -142,8 +155,12 @@ private:
 	void clearHighlights();
 	/* 内容被改过：作废上一次校验结论，禁用保存 */
 	void markDirty();
-	/* 校验结果 → 多行中文摘要 */
+	/* 校验结果 → 多行中文摘要（附精确数值范围，供弹窗与状态栏共用） */
 	QString errorSummary() const;
+	/* 按当前平台周期计算奈奎斯特上限（Hz），最少为 1 */
+	uint32_t waveMaxFreqHz() const;
+	/* 把错误码格式化为中文说明，并在需要时带上当前配置的可编辑范围 */
+	QString formatErrorText(const DcError &err) const;
 	/* 从表格读回 DebugConfig（非 const：解码失败时顺带记录坏行到 m_cellErrors） */
 	DebugConfig readConfigFromTables();
 	/* 从纯逻辑模型取某组全部行 */
@@ -196,8 +213,9 @@ private:
 	   不写死 id 列表；取不到名字或序号返回空表。
 	   遍历范围 0~5 与 mp_cpuIdSpin 的 range 保持一致（6/7 是 BFCC 预留）。 */
 	QList<int> cpuGroupMembers(int cpuId) const;
-	/* 只重写 <Points>...</Points>（其余字节原样保留；先备份 .bak）；成功返回 true */
-	bool savePointsToProfileFile(const std::vector<ProfilePoint> &points, QString *errorText);
+	/* 重写 <Points>...</Points> 并把 breakpointLimit 写回 <Breakpoint limit="N" .../>
+	   （其余字节原样保留；先备份 .bak）；成功返回 true */
+	bool savePointsToProfileFile(const std::vector<ProfilePoint> &points, uint32_t breakpointLimit, QString *errorText);
 
 	QTabWidget *mp_tabWidget = nullptr;
 	QTableView *mp_tables[5] = {};			// 1~4 有效
@@ -206,6 +224,8 @@ private:
 	QStyledItemDelegate *mp_ppIdDelegates[5] = {};
 	/* 变量类型下拉委托（2~4 组各一个，选中后联动同行的宽度列） */
 	QStyledItemDelegate *mp_typeDelegates[5] = {};
+	/* 波形类型下拉委托（波形组专用，保留指针以便平台周期刷新时更新奈奎斯特上限） */
+	QStyledItemDelegate *mp_waveTypeDelegate = nullptr;
 	QPushButton *mp_btnAdd = nullptr;
 	QPushButton *mp_btnDel = nullptr;
 	QPushButton *mp_btnFanout = nullptr;
@@ -230,6 +250,7 @@ private:
 
 	DebugConfig m_config;				// 当前表格对应的一份（= m_configs[m_editingCpu]）
 	QMap<int, DebugConfig> m_configs;	// 每台 CPU 一份，key = cpuId（0~5）
+	QMap<int, uint32_t> m_lastSeqByCpu;	// H-P2-3：本进程各 CPU 已编译的最新 seq，防同秒/回退撞号
 	int m_editingCpu = 0;				// 当前正在编辑的 CPU 号
 	PlatformProfile m_profile;
 	std::vector<DcError> m_errors;		// 最近一次校验的阻断项
@@ -238,5 +259,6 @@ private:
 	std::vector<DcError> m_deriveErrors;	// 程序点推导期的阻断项（如超硬件断点上限）
 	DcGateResult m_lastGate;			// 最近一次地址门禁结论（预览摘要/状态条用）
 	bool m_parseFailed = false;			// 有行解码失败：即使校验器没报错也不许保存
+	bool m_allValidated = false;		// R6：全部 CPU 最近一次 applyValidation() 通过（任何编辑/重载即失效）
 	bool m_rebuilding = false;			// 程序改视图时置位，避免 itemChanged 误判为"用户编辑"
 };

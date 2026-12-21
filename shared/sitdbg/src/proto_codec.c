@@ -199,6 +199,9 @@ uint32_t proto_encode_cfg_ack(uint8_t *out, uint32_t cap, uint8_t cpu_id,
 
 static uint8_t status_state_of(const sitdbg_ctx_t *ctx)
 {
+    if (ctx->diag.state == (uint8_t)SITDBG_ST_FAULT) {
+        return (uint8_t)SIT_DBG_STATE_FAULT;
+    }
     if (ctx->cfg.loaded == 0u) {
         return (uint8_t)SIT_DBG_STATE_SAFE_MODE;
     }
@@ -283,7 +286,9 @@ uint32_t status_build_payload(const sitdbg_ctx_t *ctx, uint8_t *out,
     out[5] = status_flags_of(ctx);
     out[6] = status_go_of(ctx);
     out[7] = bp_used;
-    out[8] = (uint8_t)ctx->init.bp_limit;
+    out[8] = (ctx->diag.bp_limit_eff != 0u)
+           ? ctx->diag.bp_limit_eff
+           : (uint8_t)ctx->init.bp_limit;
     wr16(out + 9, ctx->disp.unreg_mask);
     wr16(out + 11, status_miss_mask(ctx));
     wr32(out + 13, ctx->diag.boot_seq);
@@ -325,6 +330,10 @@ uint32_t proto_encode_tx_frame(uint8_t *out, uint32_t cap, uint16_t pkt_seq,
     for (i = 0u; i < (uint32_t)slot_count; ++i) {
         wr32(out + 6u + i * 4u, slots[i]);
     }
+#if SIT_TX_CHECKSUM_MODE == 1
+    wr16(out + 6u + payload_len, crc16_ccitt(out + 6u, (size_t)payload_len));
+#else
     wr16(out + 6u + payload_len, (uint16_t)proto_xor32(out + 6u, payload_len));
+#endif
     return total;
 }

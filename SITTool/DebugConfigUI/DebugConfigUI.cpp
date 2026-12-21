@@ -79,6 +79,185 @@ const int kWidthColumn[5] = { -1, -1, 4, 3, 2 };
    由 DebugConfigCodec::writeTextToValue 按类型转位模式；其余三组没有这一列。 */
 const int kValueColumn[5] = { -1, -1, -1, 4, -1 };
 
+/* 写回 / 波形组的「起始周期」「结束周期」列（与 columnsForGroup 对齐）：
+   写回 startCycle=5,endCycle=6；波形 startCycle=6,endCycle=7 */
+const int kStartCycleColumn[5] = { -1, -1, -1, 5, 6 };
+const int kEndCycleColumn[5] = { -1, -1, -1, 6, 7 };
+
+/* 「结束周期」列真值放 Qt::UserRole+3（显示与真值分离：4294967295 显示「一直有效」，
+   其余整数显示十进制；写回逻辑模型时用真值，不解析显示文本） */
+const int kEndCycleValueRole = (int)Qt::UserRole + 3;
+
+/* 结束周期显示文本：真值 4294967295 统一显示中文「一直有效」，其余整数显示十进制 */
+QString endCycleDisplayText(uint32_t value)
+{
+	return (value == DC_CYCLE_ALWAYS_VALID)
+		? QString::fromLocal8Bit("一直有效")
+		: QString::number(value);
+}
+
+/* 波形组（group 4）状态列下标（与 columnsForGroup 对齐）：
+   0=waveType, 3=amp, 4=freq, 5=freqEnd, 10=injectMode */
+const int kWaveTypeColumn = 0;
+const int kWaveAmpColumn = 3;
+const int kWaveFreqColumn = 4;
+const int kWaveFreqEndColumn = 5;
+const int kWaveInjectModeColumn = 10;
+
+/* 波形类型 / 注入方式列显示中文，真值（协议数字）放 Qt::UserRole+4 */
+const int kEnumValueRole = (int)Qt::UserRole + 4;
+
+QString waveTypeLabel(uint32_t waveType)
+{
+	switch (waveType)
+	{
+	case (uint32_t)DC_WAVE_STEP:	return QString::fromLocal8Bit("阶跃波");
+	case (uint32_t)DC_WAVE_TRI:		return QString::fromLocal8Bit("三角波");
+	case (uint32_t)DC_WAVE_SWEEP:	return QString::fromLocal8Bit("扫频正弦波");
+	default:						return QString::fromLocal8Bit("未知(%1)").arg(waveType);
+	}
+}
+
+QString injectModeLabel(uint32_t mode)
+{
+	switch (mode)
+	{
+	case (uint32_t)DC_INJECT_REPLACE:	return QString::fromLocal8Bit("覆盖");
+	case (uint32_t)DC_INJECT_ADD:		return QString::fromLocal8Bit("叠加");
+	default:							return QString::fromLocal8Bit("未知(%1)").arg(mode);
+	}
+}
+
+/* 波形注入：按波形类型自动置灰无关的频率格（R4）。
+   - fillDefaults == true（仅在下拉切换波形类型时传 true）：切到三角/扫频且原格为 0/空/「—」时自动给合法初值；
+   - fillDefaults == false（rebuildTable / clearHighlights 时传 false）：绝不改写用户已有输入（包括校验报错的 0 或超限值），
+     只对被本波形忽略的格子锁定只读、置灰并显示「—」。 */
+void applyWaveFreqPolicy(QStandardItemModel *model, int row, int waveType,
+						 bool fillDefaults, uint32_t maxFreqHz)
+{
+	if (model == nullptr || row < 0 || row >= model->rowCount())
+	{
+		return;
+	}
+	QStandardItem *freqItem = model->item(row, kWaveFreqColumn);
+	QStandardItem *freqEndItem = model->item(row, kWaveFreqEndColumn);
+	if (freqItem == nullptr || freqEndItem == nullptr)
+	{
+		return;
+	}
+
+	const uint32_t safeMaxHz = (maxFreqHz > 0u) ? maxFreqHz : 50u;
+	const QBrush disabledBg(QColor(240, 240, 240));
+	const QBrush disabledFg(QColor(130, 130, 130));
+
+	auto isBlankOrDash = [](const QStandardItem *it) -> bool {
+		const QString t = it->text().trimmed();
+		return t.isEmpty() || t == QString::fromLocal8Bit("—");
+	};
+	auto readUint = [](const QStandardItem *it, bool &okOut) -> uint32_t {
+		const QString t = it->text().trimmed();
+		okOut = false;
+		const uint v = t.toUInt(&okOut, 10);
+		return okOut ? (uint32_t)v : 0u;
+	};
+	auto setCellState = [&](QStandardItem *it, bool editable) {
+		Qt::ItemFlags flags = it->flags();
+		if (editable)
+		{
+			flags |= Qt::ItemIsEditable;
+			it->setBackground(QBrush());
+			it->setForeground(QBrush());
+		}
+		else
+		{
+			flags &= ~Qt::ItemIsEditable;
+			it->setBackground(disabledBg);
+			it->setForeground(disabledFg);
+		}
+		it->setFlags(flags);
+	};
+
+	if (waveType == (int)DC_WAVE_STEP)
+	{
+		setCellState(freqItem, false);
+		setCellState(freqEndItem, false);
+		freqItem->setText(QString::fromLocal8Bit("—"));
+		freqEndItem->setText(QString::fromLocal8Bit("—"));
+		freqItem->setToolTip(QString::fromLocal8Bit("阶跃波不使用频率参数（底层存 0）"));
+		freqEndItem->setToolTip(QString::fromLocal8Bit("阶跃波不使用频率参数（底层存 0）"));
+	}
+	else if (waveType == (int)DC_WAVE_TRI)
+	{
+		setCellState(freqItem, true);
+		setCellState(freqEndItem, false);
+		if (fillDefaults)
+		{
+			bool ok = false;
+			const uint32_t freqVal = readUint(freqItem, ok);
+			if (isBlankOrDash(freqItem) || (ok && freqVal == 0u))
+			{
+				freqItem->setText(QStringLiteral("1"));
+			}
+		}
+		else if (freqItem->text().trimmed() == QString::fromLocal8Bit("—"))
+		{
+			freqItem->setText(QStringLiteral("0"));
+		}
+		freqEndItem->setText(QString::fromLocal8Bit("—"));
+		freqItem->setToolTip(QString::fromLocal8Bit(
+			"三角波：起始频率（Hz），允许范围 1 ~ %1 Hz").arg(safeMaxHz));
+		freqEndItem->setToolTip(QString::fromLocal8Bit("三角波不使用终止频率（底层存 0）"));
+	}
+	else if (waveType == (int)DC_WAVE_SWEEP)
+	{
+		setCellState(freqItem, true);
+		setCellState(freqEndItem, true);
+		bool okStart = false;
+		uint32_t freqVal = readUint(freqItem, okStart);
+		if (fillDefaults)
+		{
+			if (isBlankOrDash(freqItem) || (okStart && freqVal == 0u))
+			{
+				freqVal = 1u;
+				freqItem->setText(QStringLiteral("1"));
+			}
+			bool okEnd = false;
+			const uint32_t freqEndVal = readUint(freqEndItem, okEnd);
+			if (isBlankOrDash(freqEndItem) || (okEnd && freqEndVal == 0u))
+			{
+				// 默认给与起始频率不同的合法初值（起始恰为 10 或超过上限时改用 1），减少试错
+				uint32_t defEnd = (freqVal == 10u || safeMaxHz < 10u) ? 1u : 10u;
+				if (defEnd == freqVal && safeMaxHz >= 2u)
+				{
+					defEnd = (freqVal == 1u) ? 2u : 1u;
+				}
+				freqEndItem->setText(QString::number(defEnd));
+			}
+		}
+		else
+		{
+			if (freqItem->text().trimmed() == QString::fromLocal8Bit("—"))
+			{
+				freqItem->setText(QStringLiteral("0"));
+			}
+			if (freqEndItem->text().trimmed() == QString::fromLocal8Bit("—"))
+			{
+				freqEndItem->setText(QStringLiteral("0"));
+			}
+		}
+		freqItem->setToolTip(QString::fromLocal8Bit(
+			"扫频正弦波：起始频率（Hz），允许范围 1 ~ %1 Hz").arg(safeMaxHz));
+		freqEndItem->setToolTip(QString::fromLocal8Bit(
+			"扫频正弦波：终止频率（Hz），允许范围 1 ~ %1 Hz，且不能等于起始频率").arg(safeMaxHz));
+	}
+	else
+	{
+		// 未知/非法波形类型：不动频率值，只保证两格可编辑，校验会拦非法类型
+		setCellState(freqItem, true);
+		setCellState(freqEndItem, true);
+	}
+}
+
 /* 类型值放在 Qt::UserRole+1，单元格显示英文缩写（避免解码时把 "u8" 当数字解析） */
 const int kTypeValueRole = (int)Qt::UserRole + 1;
 
@@ -260,6 +439,215 @@ private:
 	QStringList m_items;
 };
 
+/* 「结束周期」下拉委托（常值写回 / 波形注入）：
+   - 下拉提供「一直有效」快捷项（真值 4294967295），也允许直接输入正整数周期值（如 500）；
+   - 输入文字「一直有效」同样识别为 4294967295；
+   - 显示与真值分离：4294967295 在界面统一显示「一直有效」，其余整数显示十进制；
+     真值存 kEndCycleValueRole（Qt::UserRole+3），syncTableToModel 按真值回写模型。
+   非法输入原样留在格子里（由解析/校验红标定位），同时清掉真值避免旧值被回写。
+   同样不带 Q_OBJECT —— 只重写虚函数，不需要 moc。 */
+class EndCycleDelegate : public QStyledItemDelegate
+{
+public:
+	explicit EndCycleDelegate(QObject *parent = nullptr)
+		: QStyledItemDelegate(parent)
+	{
+	}
+
+	QWidget *createEditor(QWidget *parent, const QStyleOptionViewItem &option,
+						  const QModelIndex &index) const override
+	{
+		Q_UNUSED(option);
+		Q_UNUSED(index);
+		QComboBox *box = new QComboBox(parent);
+		box->setEditable(true);
+		box->addItem(QString::fromLocal8Bit("一直有效"), QString::number(DC_CYCLE_ALWAYS_VALID));
+		box->setToolTip(QString::fromLocal8Bit(
+			"可选「一直有效」，或直接输入正整数周期值（如 500）。\n"
+			"内部真值 4294967295 = 一直有效（按 10 ms 控制周期约 497 天）。\n"
+			"扫频正弦波必须填有限结束周期，不能选「一直有效」。"));
+		return box;
+	}
+
+	void setEditorData(QWidget *editor, const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setEditorData(editor, index);
+			return;
+		}
+		// 编辑时展示与单元格一致：一直有效 / 十进制周期数
+		const QString text = index.data(Qt::EditRole).toString();
+		const int found = box->findText(text);
+		if (found >= 0)
+		{
+			box->setCurrentIndex(found);
+		}
+		else
+		{
+			box->setEditText(text);
+		}
+	}
+
+	void setModelData(QWidget *editor, QAbstractItemModel *model,
+					  const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setModelData(editor, model, index);
+			return;
+		}
+
+		const QString raw = box->currentText().trimmed();
+		if (raw == QString::fromLocal8Bit("一直有效"))
+		{
+			model->setData(index, endCycleDisplayText(DC_CYCLE_ALWAYS_VALID), Qt::DisplayRole);
+			model->setData(index, QString::number(DC_CYCLE_ALWAYS_VALID), kEndCycleValueRole);
+			return;
+		}
+
+		bool ok = false;
+		const qulonglong value = raw.toULongLong(&ok, 10);
+		if (ok && value <= 0xFFFFFFFFULL)
+		{
+			// 十进制整数（0 也落表，由校验按周期区间报错并定位到该行）
+			const uint32_t cycle = (uint32_t)value;
+			model->setData(index, endCycleDisplayText(cycle), Qt::DisplayRole);
+			model->setData(index, QString::number(cycle), kEndCycleValueRole);
+		}
+		else
+		{
+			model->setData(index, raw, Qt::DisplayRole);
+			model->setData(index, QVariant(), kEndCycleValueRole);
+		}
+	}
+};
+
+/* 波形类型下拉委托（仅波形组「波形类型」列）：中文下拉、不可手填，
+   真值（1/2/3）存 kEnumValueRole；选完后联动同行「起始频率 / 终止频率」两格。
+   同样不带 Q_OBJECT —— 只重写虚函数，不需要 moc。 */
+class WaveTypeDelegate : public QStyledItemDelegate
+{
+public:
+	explicit WaveTypeDelegate(uint32_t maxFreqHz, QObject *parent = nullptr)
+		: QStyledItemDelegate(parent)
+		, m_maxFreqHz(maxFreqHz > 0u ? maxFreqHz : 50u)
+	{
+	}
+
+	void setMaxFreqHz(uint32_t maxFreqHz)
+	{
+		m_maxFreqHz = (maxFreqHz > 0u) ? maxFreqHz : 50u;
+	}
+
+	QWidget *createEditor(QWidget *parent, const QStyleOptionViewItem &option,
+						  const QModelIndex &index) const override
+	{
+		Q_UNUSED(option);
+		Q_UNUSED(index);
+		QComboBox *box = new QComboBox(parent);
+		box->setEditable(false);
+		box->addItem(waveTypeLabel((uint32_t)DC_WAVE_STEP), (int)DC_WAVE_STEP);
+		box->addItem(waveTypeLabel((uint32_t)DC_WAVE_TRI), (int)DC_WAVE_TRI);
+		box->addItem(waveTypeLabel((uint32_t)DC_WAVE_SWEEP), (int)DC_WAVE_SWEEP);
+		return box;
+	}
+
+	void setEditorData(QWidget *editor, const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setEditorData(editor, index);
+			return;
+		}
+		const int value = index.data(kEnumValueRole).toInt();
+		const int found = box->findData(value);
+		if (found >= 0)
+		{
+			box->setCurrentIndex(found);
+		}
+	}
+
+	void setModelData(QWidget *editor, QAbstractItemModel *model,
+					  const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setModelData(editor, model, index);
+			return;
+		}
+		const int value = box->currentData().toInt();
+		model->setData(index, waveTypeLabel((uint32_t)value), Qt::DisplayRole);
+		model->setData(index, value, kEnumValueRole);
+
+		QStandardItemModel *itemModel = qobject_cast<QStandardItemModel *>(model);
+		if (itemModel != nullptr)
+		{
+			applyWaveFreqPolicy(itemModel, index.row(), value, true, m_maxFreqHz);
+		}
+	}
+
+private:
+	uint32_t m_maxFreqHz = 50u;
+};
+
+/* 注入方式下拉委托（仅波形组「注入方式」列）：覆盖 / 叠加，中文下拉不可手填，
+   真值（0/1）存 kEnumValueRole。不带 Q_OBJECT。 */
+class InjectModeDelegate : public QStyledItemDelegate
+{
+public:
+	explicit InjectModeDelegate(QObject *parent = nullptr)
+		: QStyledItemDelegate(parent)
+	{
+	}
+
+	QWidget *createEditor(QWidget *parent, const QStyleOptionViewItem &option,
+						  const QModelIndex &index) const override
+	{
+		Q_UNUSED(option);
+		Q_UNUSED(index);
+		QComboBox *box = new QComboBox(parent);
+		box->setEditable(false);
+		box->addItem(injectModeLabel((uint32_t)DC_INJECT_REPLACE), (int)DC_INJECT_REPLACE);
+		box->addItem(injectModeLabel((uint32_t)DC_INJECT_ADD), (int)DC_INJECT_ADD);
+		return box;
+	}
+
+	void setEditorData(QWidget *editor, const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setEditorData(editor, index);
+			return;
+		}
+		const int value = index.data(kEnumValueRole).toInt();
+		const int found = box->findData(value);
+		if (found >= 0)
+		{
+			box->setCurrentIndex(found);
+		}
+	}
+
+	void setModelData(QWidget *editor, QAbstractItemModel *model,
+					  const QModelIndex &index) const override
+	{
+		QComboBox *box = qobject_cast<QComboBox *>(editor);
+		if (box == nullptr)
+		{
+			QStyledItemDelegate::setModelData(editor, model, index);
+			return;
+		}
+		const int value = box->currentData().toInt();
+		model->setData(index, injectModeLabel((uint32_t)value), Qt::DisplayRole);
+		model->setData(index, value, kEnumValueRole);
+	}
+};
+
 /* 变量类型下拉委托：选完类型后把同一行的宽度格自动填好（标量类型宽度唯一）。
    array/struct 的宽度要用户自己填，所以那两种只改类型不动宽度。
    写回组额外传 valueColumn：类型变了要按新类型重新解释目标值，解释不了就清空
@@ -300,7 +688,7 @@ public:
 			}
 			box->addItem(text, (int)t);
 
-			// 写回目标值只有 4 字节：f64 / 聚合类型置灰（可见但选不了，好过让人去猜为什么报错）
+			// 写回/波形目标只有 4 字节：f64 / 聚合类型置灰（可见但选不了，好过让人去猜为什么报错）
 			if (m_isWriteTarget && !DebugConfigCodec::writeTypeSupported((uint8_t)t))
 			{
 				QStandardItemModel *itemModel = qobject_cast<QStandardItemModel *>(box->model());
@@ -311,7 +699,7 @@ public:
 					{
 						item->setEnabled(false);
 						item->setToolTip(QString::fromLocal8Bit(
-							"写回的目标值只有 4 字节，装不下该类型；请选 1/2/4 字节的标量"));
+							"写回/波形注入只支持 1/2/4 字节标量类型（不支持 f64 或数组/结构体）；请选 1/2/4 字节标量"));
 					}
 				}
 			}
@@ -661,7 +1049,7 @@ DebugConfigUI::DebugConfigUI(QWidget *parent)
 
 	// 配置预览（只读）：程序点改为自动推导后，这里是把推导结果摊开核对的地方。
 	// 位置固定在页面底部——它随「当前编辑 CPU」变化，与逐 CPU 存盘的编辑模型一致；
-	// 跨 CPU 的设备状态统一由顶部状态条（DeviceStatusBar）显示，不属于本页内容。
+	// 跨 CPU 的设备状态由同步调试页各自展示，不属于本页内容。
 	// 00c Step 4：配置预览已移到外部（DcPreviewPanel），本页不再创建预览控件。
 	// 数据由 configStore() / platformProfile() / cpuNames() 供出，变更走 signalPreviewDataChanged()。
 
@@ -701,7 +1089,7 @@ DebugConfigUI::DebugConfigUI(QWidget *parent)
 	updateGoCycleEnabled();
 
 	// 硬约束：没校验通过不允许保存
-	mp_btnSave->setEnabled(false);
+	/* R5：保存按钮保持可点击（点击时自动校验） */
 }
 
 DebugConfigUI::~DebugConfigUI()
@@ -719,7 +1107,7 @@ void DebugConfigUI::initTables()
 		"",
 		"命中所属程序点时，把变量当前值打包回传。变量号决定槽位顺序，不可手改。",
 		"在指定程序点把固定值写入变量；结束周期到后由前置段恢复原值。",
-		"在指定程序点按拍递推波形写入目标变量；幅值按定点 Q 格式填。"
+		"在指定程序点按拍递推波形写入目标变量；幅值直接按工程量输入（如 10、1.5，自动转 Q16.16）。"
 	};
 
 	for (int g = 2; g <= 4; g++)
@@ -780,11 +1168,27 @@ void DebugConfigUI::initTables()
 			mp_ppIdDelegates[g] = delegate;
 			table->setItemDelegateForColumn(kPpIdColumn[g], delegate);
 
-			// 类型列改下拉，选中后联动同行的宽度列；写回组还要联动目标值的解释方式
+			// 类型列改下拉，选中后联动同行的宽度列；写回组还要联动目标值的解释方式；
+			// 写回与波形组同样只允许 1/2/4 字节标量（不支持 f64 / array / struct）
 			TypeWidthDelegate *typeDelegate = new TypeWidthDelegate(
-				kWidthColumn[g], kValueColumn[g], (g == 3), table);
+				kWidthColumn[g], kValueColumn[g], (g == 3 || g == 4), table);
 			mp_typeDelegates[g] = typeDelegate;
 			table->setItemDelegateForColumn(kTypeColumn[g], typeDelegate);
+		}
+
+		// 结束周期列（常值写回 / 波形注入）：下拉选「一直有效」或直接输入正整数
+		if (g == 3 || g == 4)
+		{
+			table->setItemDelegateForColumn(kEndCycleColumn[g], new EndCycleDelegate(table));
+		}
+
+		// 波形类型 / 注入方式列（波形注入）：中文下拉，不可手填
+		if (g == 4)
+		{
+			WaveTypeDelegate *waveDelegate = new WaveTypeDelegate(waveMaxFreqHz(), table);
+			mp_waveTypeDelegate = waveDelegate;
+			table->setItemDelegateForColumn(kWaveTypeColumn, waveDelegate);
+			table->setItemDelegateForColumn(kWaveInjectModeColumn, new InjectModeDelegate(table));
 		}
 
 		// 用户编辑 → 作废上一次校验结论
@@ -795,6 +1199,12 @@ void DebugConfigUI::initTables()
 
 void DebugConfigUI::setConfig(const DebugConfig &cfg)
 {
+	m_allValidated = false;
+	if (mp_btnSave != nullptr)
+	{
+		/* R5：保存按钮保持可点击（点击时自动校验） */
+	}
+
 	int cpuId = (int)cfg.cpuId;
 	if (cpuId < 0 || cpuId > 5)
 	{
@@ -812,6 +1222,12 @@ void DebugConfigUI::setConfig(const DebugConfig &cfg)
 
 void DebugConfigUI::setConfigStore(const QMap<int, DebugConfig> &cfgMap, int currentCpu)
 {
+	m_allValidated = false;
+	if (mp_btnSave != nullptr)
+	{
+		/* R5：保存按钮保持可点击（点击时自动校验） */
+	}
+
 	m_configs = cfgMap;
 
 	// key 与 cfg.cpuId 对齐（文件名/键才是权威）
@@ -846,6 +1262,16 @@ QMap<int, DebugConfig> DebugConfigUI::configStore()
 void DebugConfigUI::setPlatformProfile(const PlatformProfile &profile)
 {
 	m_profile = profile;
+	if (mp_waveTypeDelegate != nullptr)
+	{
+		static_cast<WaveTypeDelegate *>(mp_waveTypeDelegate)->setMaxFreqHz(waveMaxFreqHz());
+	}
+	// R6：平台表变了，上一次校验结论作废
+	m_allValidated = false;
+	if (mp_btnSave != nullptr)
+	{
+		/* R5：保存按钮保持可点击（点击时自动校验） */
+	}
 }
 
 void DebugConfigUI::setPlatformProfilePath(const QString &filePath)
@@ -856,6 +1282,13 @@ void DebugConfigUI::setPlatformProfilePath(const QString &filePath)
 
 void DebugConfigUI::slotReloadPlatformProfile()
 {
+	// R6：重新加载平台表 → 上一次校验结论作废（即使本次加载失败也不保留旧的"已校验"）
+	m_allValidated = false;
+	if (mp_btnSave != nullptr)
+	{
+		/* R5：保存按钮保持可点击（点击时自动校验） */
+	}
+
 	if (m_profilePath.isEmpty())
 	{
 		mp_statusLabel->setText(QString::fromLocal8Bit("平台表路径未指定，无法加载"));
@@ -876,6 +1309,10 @@ void DebugConfigUI::slotReloadPlatformProfile()
 	std::vector<DcError> errors;
 	parsePlatformProfile(QString::fromUtf8(data).toStdString(), profile, errors);
 	m_profile = profile;
+	if (mp_waveTypeDelegate != nullptr)
+	{
+		static_cast<WaveTypeDelegate *>(mp_waveTypeDelegate)->setMaxFreqHz(waveMaxFreqHz());
+	}
 
 	/* 平台表变了 → 每台 CPU 的 points[] 都要按新表重推（地址唯一来源是平台表）；
 	   条目内容不动，但地址变了必须重新校验才能保存。 */
@@ -885,7 +1322,7 @@ void DebugConfigUI::slotReloadPlatformProfile()
 		dcApplyDerivedPoints(it.value(), m_profile, deriveErrs);
 	}
 	refreshPreview();
-	mp_btnSave->setEnabled(false);
+	/* R5：保存按钮保持可点击（点击时自动校验） */
 
 	if (!profile.loaded)
 	{
@@ -901,7 +1338,8 @@ void DebugConfigUI::slotReloadPlatformProfile()
 
 void DebugConfigUI::slotOpenPointTable()
 {
-	PointTableEditor editor(m_profile.points, this);
+	// 打开时带上当前 <Breakpoint limit>（0 = 未设定，对话框界面按 5 显示）
+	PointTableEditor editor(m_profile.points, m_profile.breakpoint.limit, this);
 	if (editor.exec() != QDialog::Accepted)
 	{
 		return;
@@ -909,7 +1347,8 @@ void DebugConfigUI::slotOpenPointTable()
 
 	QString errorText;
 	const std::vector<ProfilePoint> points = editor.points();
-	if (!savePointsToProfileFile(points, &errorText))
+	const uint32_t breakpointLimit = (uint32_t)editor.maxPointCount();
+	if (!savePointsToProfileFile(points, breakpointLimit, &errorText))
 	{
 		mp_statusLabel->setText(QString::fromLocal8Bit("程序点表写回失败：%1").arg(errorText));
 		return;
@@ -918,11 +1357,57 @@ void DebugConfigUI::slotOpenPointTable()
 	// 写回成功 → 重新解析并按新表重新推导程序点地址（旧文件已备份为 .bak）
 	slotReloadPlatformProfile();
 	mp_statusLabel->setText(QString::fromLocal8Bit(
-		"程序点表已写回 PlatformProfile.xml（旧文件存为 .bak）：%1 个程序点，程序点地址已重新推导，请重新校验")
-		.arg((int)points.size()));
+		"程序点表已写回 PlatformProfile.xml（旧文件存为 .bak）：%1 个程序点，最大程序点个数 %2，"
+		"程序点地址已重新推导，请重新校验")
+		.arg((int)points.size()).arg(breakpointLimit));
 }
 
-bool DebugConfigUI::savePointsToProfileFile(const std::vector<ProfilePoint> &points, QString *errorText)
+/* 把 <Breakpoint .../> 标签上的 limit 改成 N：provisional / note 等其余属性原样保留；
+   原 XML 缺少 <Breakpoint> 标签时在 </PlatformProfile> 前自动补写一条。
+   标签外的字节一律不动。 */
+static QString rewriteBreakpointLimit(const QString &xml, uint32_t limit)
+{
+	const QString num = QString::number(limit);
+	const int start = xml.indexOf(QLatin1String("<Breakpoint"));
+	if (start >= 0)
+	{
+		const int tagEnd = xml.indexOf(QLatin1Char('>'), start);
+		if (tagEnd < 0)
+		{
+			return xml;		// 标签不完整（非法 XML），不动
+		}
+		QString tag = xml.mid(start, tagEnd - start + 1);
+		const QRegularExpression re(QString::fromLatin1("\\blimit\\s*=\\s*(\"[^\"]*\"|'[^']*')"));
+		const QRegularExpressionMatch m = re.match(tag);
+		if (m.hasMatch())
+		{
+			tag.replace(m.capturedStart(), m.capturedLength(),
+						QString::fromLatin1("limit=\"%1\"").arg(num));
+		}
+		else
+		{
+			// 无 limit 属性：插到闭合的 "/>" 或 ">" 之前
+			int insertAt = tag.size() - 1;
+			if (insertAt > 0 && tag.at(insertAt - 1) == QLatin1Char('/'))
+			{
+				insertAt--;
+			}
+			tag.insert(insertAt, QString::fromLatin1(" limit=\"%1\"").arg(num));
+		}
+		return xml.left(start) + tag + xml.mid(tagEnd + 1);
+	}
+
+	// 无 <Breakpoint> 标签：在根标签结束前补写（provisional 保持从严的 true）
+	const QString newTag = QString::fromLatin1("  <Breakpoint limit=\"%1\" provisional=\"true\"/>\n").arg(num);
+	const int rootEnd = xml.lastIndexOf(QLatin1String("</PlatformProfile>"));
+	if (rootEnd >= 0)
+	{
+		return xml.left(rootEnd) + newTag + xml.mid(rootEnd);
+	}
+	return xml + QLatin1Char('\n') + newTag;
+}
+
+bool DebugConfigUI::savePointsToProfileFile(const std::vector<ProfilePoint> &points, uint32_t breakpointLimit, QString *errorText)
 {
 	if (errorText != nullptr)
 	{
@@ -1031,7 +1516,7 @@ bool DebugConfigUI::savePointsToProfileFile(const std::vector<ProfilePoint> &poi
 	}
 	block += QString::fromLatin1("  </Points>");
 
-	// 先备份，再整段替换（只动 <Points>...</Points>，其余字节原样）
+	// 先备份，再整段替换（只动 <Points>...</Points> 与 <Breakpoint limit>，其余字节原样）
 	const QString bakPath = m_profilePath + QString::fromLatin1(".bak");
 	QFile::remove(bakPath);
 	if (!QFile::copy(m_profilePath, bakPath))
@@ -1052,7 +1537,8 @@ bool DebugConfigUI::savePointsToProfileFile(const std::vector<ProfilePoint> &poi
 		}
 		return false;
 	}
-	const QByteArray bytes = (head + block + tail).toUtf8();
+	// 同步写回「最大程序点个数」：<Breakpoint limit="N" .../>（保留原有 provisional 等属性）
+	const QByteArray bytes = rewriteBreakpointLimit(head + block + tail, breakpointLimit).toUtf8();
 	const qint64 written = outFile.write(bytes);
 	outFile.close();
 
@@ -1122,7 +1608,7 @@ void DebugConfigUI::loadCpuToTable(int cpuId)
 	// 推导出的程序点 + 槽位占用 + 地址门禁，一次性摊到预览区
 	refreshPreview();
 
-	mp_btnSave->setEnabled(false);
+	/* R5：保存按钮保持可点击（点击时自动校验） */
 	mp_statusLabel->setText(QString::fromLocal8Bit("CPU%1：采集 %2 / 写回 %3 / 波形 %4，尚未校验")
 		.arg(cpuId)
 		.arg((int)m_config.samples.size()).arg((int)m_config.writes.size())
@@ -1199,6 +1685,60 @@ void DebugConfigUI::rebuildTable(int group)
 					"以 0x 开头表示直接给位模式（高级用法，不做范围检查）。"));
 			}
 
+			/* 波形类型 / 注入方式（波形组）：中文显示，协议数字存 kEnumValueRole
+			   （解码读 UserRole，不解析中文显示文本）。 */
+			if (group == 4 && (int)c == kWaveTypeColumn)
+			{
+				uint32_t waveType = 0;
+				if (DebugConfigCodec::strToU32(m_model.cell(group, r, (int)c), waveType))
+				{
+					item->setText(waveTypeLabel(waveType));
+					item->setData((int)waveType, kEnumValueRole);
+					item->setToolTip(QString::fromLocal8Bit(
+						"波形类型：阶跃波（1）/ 三角波（2）/ 扫频正弦波（3）"));
+				}
+			}
+			if (group == 4 && (int)c == kWaveInjectModeColumn)
+			{
+				uint32_t mode = 0;
+				if (DebugConfigCodec::strToU32(m_model.cell(group, r, (int)c), mode))
+				{
+					item->setText(injectModeLabel(mode));
+					item->setData((int)mode, kEnumValueRole);
+					item->setToolTip(QString::fromLocal8Bit("注入方式：覆盖（0）/ 叠加（1）"));
+				}
+			}
+
+			// 结束周期（写回 / 波形）：4294967295 统一显示「一直有效」，真值存 UserRole+3
+			if (group >= 3 && (int)c == kEndCycleColumn[group])
+			{
+				uint32_t cycleValue = 0;
+				if (DebugConfigCodec::strToU32(m_model.cell(group, r, (int)c), cycleValue))
+				{
+					item->setText(endCycleDisplayText(cycleValue));
+					item->setData(QString::number(cycleValue), kEndCycleValueRole);
+					item->setToolTip(cycleValue == DC_CYCLE_ALWAYS_VALID
+						? QString::fromLocal8Bit(
+							"「一直有效」（内部真值 4294967295）：本次试验期间一直生效；"
+							"扫频正弦波不可选它（必须填有限结束周期）")
+						: QString::fromLocal8Bit(
+							"结束周期（闭区间含义：k ≤ 结束周期 时生效）；"
+							"填 4294967295 或选「一直有效」即本次试验期间一直生效"));
+				}
+				else
+				{
+					item->setToolTip(QString::fromLocal8Bit("结束周期必须是正整数，或选「一直有效」"));
+				}
+			}
+
+			// 波形幅值：工程量输入（自动与 Q16.16 互转），仍兼容 0x 原始位模式
+			if (group == 4 && (int)c == kWaveAmpColumn)
+			{
+				item->setToolTip(QString::fromLocal8Bit(
+					"按工程量输入幅值（如 10、1.5、-5），自动转 Q16.16 定点（×65536），\n"
+					"允许范围：-32768 ~ 32767.9999（且不为 0）；以 0x 开头表示直接给原始 Q16.16 位模式。"));
+			}
+
 			// 采集组的 cpuId：显示完整名（真值存 UserRole+2），省得用户去查"CPU 2 是哪台"
 			if (group == 2 && (int)c == kSampleCpuIdColumn)
 			{
@@ -1217,14 +1757,41 @@ void DebugConfigUI::rebuildTable(int group)
 					: QString::fromLocal8Bit("协议 CPU 号 %1；组播配置里查不到这台").arg((int)cpuValue));
 			}
 
-			if (cellIsError(group, r, (int)c))
-			{
-				item->setBackground(QBrush(kErrorCellColor));
-				item->setToolTip(QString::fromLocal8Bit("该单元格校验未通过"));
-			}
 			items << item;
 		}
 		viewModel->appendRow(items);
+
+		/* 波形组：先按波形类型设置频率格的只读/置灰样式（fillDefaults=false，不覆写用户已有输入），
+		   再叠放红标错误底色与具体范围提示，避免红标或错误提示被冲掉。 */
+		if (group == 4)
+		{
+			uint32_t waveType = 0;
+			if (DebugConfigCodec::strToU32(m_model.cell(group, r, kWaveTypeColumn), waveType))
+			{
+				applyWaveFreqPolicy(viewModel, r, (int)waveType, false, waveMaxFreqHz());
+			}
+		}
+
+		for (size_t c = 0; c < cols.size(); c++)
+		{
+			if (!cellIsError(group, r, (int)c))
+			{
+				continue;
+			}
+			QStandardItem *errItem = viewModel->item(r, (int)c);
+			if (errItem == nullptr)
+			{
+				continue;
+			}
+			errItem->setBackground(QBrush(kErrorCellColor));
+			errItem->setForeground(QBrush());
+			const std::string errMsg = m_model.errorMessage(group, r, (int)c);
+			errItem->setToolTip(!errMsg.empty()
+				? QString::fromLocal8Bit(errMsg.c_str())
+				: QString::fromLocal8Bit(
+					"该单元格输入非法或为空（幅值请填 -32768 ~ 32767.9999 的工程量或 0x 位模式；"
+					"周期请填正整数或「一直有效」；频率请填 1 ~ %1 Hz）").arg(waveMaxFreqHz()));
+		}
 	}
 
 	m_rebuilding = false;
@@ -1267,6 +1834,51 @@ void DebugConfigUI::syncTableToModel(int group)
 				continue;
 			}
 
+			// 波形组：波形类型 / 注入方式列显示中文，真值在 UserRole+4
+			if (group == 4 && (c == kWaveTypeColumn || c == kWaveInjectModeColumn))
+			{
+				const QVariant enumValue = item->data(kEnumValueRole);
+				if (enumValue.isValid())
+				{
+					m_model.setCell(group, r, c, DebugConfigCodec::u32ToStr((uint32_t)enumValue.toInt()));
+				}
+				else
+				{
+					m_model.setCell(group, r, c, item->text().trimmed().toStdString());
+				}
+				continue;
+			}
+
+			// 波形组：起始/终止频率被置灰时显示「—」，底层模型存 0；其余按单元格文本
+			if (group == 4 && (c == kWaveFreqColumn || c == kWaveFreqEndColumn))
+			{
+				const QString text = item->text().trimmed();
+				if (text == QString::fromLocal8Bit("—"))
+				{
+					m_model.setCell(group, r, c, "0");
+				}
+				else
+				{
+					m_model.setCell(group, r, c, text.toStdString());
+				}
+				continue;
+			}
+
+			// 结束周期列显示「一直有效」/十进制，真值在 UserRole+3；解析失败时退回单元格文本
+			if (group >= 3 && c == kEndCycleColumn[group])
+			{
+				const QVariant endValue = item->data(kEndCycleValueRole);
+				if (endValue.isValid())
+				{
+					m_model.setCell(group, r, c, endValue.toString().toStdString());
+				}
+				else
+				{
+					m_model.setCell(group, r, c, item->text().trimmed().toStdString());
+				}
+				continue;
+			}
+
 			m_model.setCell(group, r, c, item->text().toStdString());
 		}
 	}
@@ -1292,7 +1904,22 @@ void DebugConfigUI::clearHighlights()
 				if (item != nullptr)
 				{
 					item->setBackground(QBrush());
+					item->setForeground(QBrush());
 					item->setToolTip(QString());
+				}
+			}
+
+			// 波形组清红标后恢复禁用频率列的置灰样式与范围提示（不改用户输入）
+			if (g == 4)
+			{
+				const QStandardItem *wtItem = viewModel->item(r, kWaveTypeColumn);
+				if (wtItem != nullptr)
+				{
+					const QVariant enumVal = wtItem->data(kEnumValueRole);
+					if (enumVal.isValid())
+					{
+						applyWaveFreqPolicy(viewModel, r, enumVal.toInt(), false, waveMaxFreqHz());
+					}
 				}
 			}
 		}
@@ -1315,7 +1942,8 @@ void DebugConfigUI::markDirty()
 	m_model.clearErrors();
 	clearHighlights();
 
-	mp_btnSave->setEnabled(false);
+	m_allValidated = false;		// R6：任何编辑/增删/扇出/运行参数改动都作废已校验状态
+	/* R5：保存按钮保持可点击（点击时自动校验） */
 	mp_statusLabel->setText(QString::fromLocal8Bit("CPU%1 已修改，尚未校验").arg(m_editingCpu));
 
 	/* 引用关系一改，推导出的点表 / 槽位 / 门禁摘要都要跟着变。
@@ -1677,8 +2305,8 @@ void DebugConfigUI::appendPickedVars(int group, const QList<DcPickedVar> &picked
 			row.cells.push_back(DebugConfigCodec::u32ToStr(mapped.type));
 			row.cells.push_back(DebugConfigCodec::u32ToStr(mapped.width));
 			row.cells.push_back("");			// targetValue：工程量由用户填，不替他想值
-			row.cells.push_back("0");			// startCycle
-			row.cells.push_back("0");			// endCycle：等用户填，校验会拦 0
+			row.cells.push_back("1");			// startCycle：默认 1
+			row.cells.push_back(DebugConfigCodec::u32ToStr(DC_CYCLE_ALWAYS_VALID));	// endCycle：默认「一直有效」
 			row.cells.push_back(DebugConfigCodec::u32ToStr(ppIdValue));
 			row.cells.push_back("0");			// slot
 		}
@@ -1691,10 +2319,12 @@ void DebugConfigUI::appendPickedVars(int group, const QList<DcPickedVar> &picked
 			row.cells.push_back(DebugConfigCodec::u32ToStr(mapped.type));
 			row.cells.push_back(DebugConfigCodec::u32ToStr(mapped.width));
 			row.cells.push_back("0");			// amp
-			row.cells.push_back("1");			// freq：不能用 0
-			row.cells.push_back("0");			// freqEnd
-			row.cells.push_back("0");			// startCycle
-			row.cells.push_back("0");			// endCycle：等用户填
+			/* 波形默认阶跃波：阶跃波不使用频率参数，底层存 0（界面显示「—」）；
+			   切到三角/扫频时由 applyWaveFreqPolicy 给默认值 */
+			row.cells.push_back("0");			// freq：阶跃波不用，底层存 0
+			row.cells.push_back("0");			// freqEnd：阶跃波不用，底层存 0
+			row.cells.push_back("1");			// startCycle：默认 1
+			row.cells.push_back(DebugConfigCodec::u32ToStr(DC_CYCLE_ALWAYS_VALID));	// endCycle：默认「一直有效」
 			row.cells.push_back(DebugConfigCodec::u32ToHex(pickedVar.addr));
 			row.cells.push_back(pickedVar.varName.toStdString());
 			row.cells.push_back(DebugConfigCodec::u32ToStr((uint32_t)DC_INJECT_REPLACE));
@@ -1725,11 +2355,12 @@ void DebugConfigUI::appendPickedVars(int group, const QList<DcPickedVar> &picked
 	}
 	if (group == 3 && added > 0)
 	{
-		message += QString::fromLocal8Bit("。请补填目标值与周期区间（结束周期不能为 0）");
+		message += QString::fromLocal8Bit("。起始周期默认 1、结束周期默认「一直有效」，请按需补填目标值与周期");
 	}
 	if (group == 4 && added > 0)
 	{
-		message += QString::fromLocal8Bit("。请补填幅值、起始/终止频率与周期区间（结束周期不能为 0）");
+		message += QString::fromLocal8Bit(
+			"。起始周期默认 1、结束周期默认「一直有效」，请补填幅值与频率（扫频正弦波须填有限结束周期）");
 	}
 	mp_statusLabel->setText(message);
 }
@@ -1888,6 +2519,10 @@ void DebugConfigUI::switchEditingCpu(int cpuId)
 		return;
 	}
 
+	/* R6：仅当切换前已校验、且目标 CPU 本来就在已校验的 m_configs 里时，才允许"纯查看"保持已校验；
+	   否则（切到一台尚未纳入校验的新 CPU）切换会新建配置，必须作废。 */
+	const bool keepValidated = m_allValidated && m_configs.contains(cpuId);
+
 	// 先看当前表格有没有填错的行：有就拒绝切换（否则保存会把坏行丢掉）
 	for (int g = 2; g <= 4; g++)
 	{
@@ -1897,6 +2532,8 @@ void DebugConfigUI::switchEditingCpu(int cpuId)
 
 	if (m_parseFailed)
 	{
+		m_allValidated = false;
+		/* R5：保存按钮保持可点击（点击时自动校验） */
 		paintErrors();		// 把坏行标红，让用户看到是哪几行
 		mp_statusLabel->setText(QString::fromLocal8Bit("CPU%1 有 %2 行填错（已标红），先修正再切换 CPU")
 			.arg(m_editingCpu).arg((int)m_cellErrors.size()));
@@ -1910,7 +2547,64 @@ void DebugConfigUI::switchEditingCpu(int cpuId)
 	m_configs.insert(m_editingCpu, keep);
 
 	m_editingCpu = cpuId;
-	loadCpuToTable(cpuId);
+	loadCpuToTable(cpuId);		// 内部会把保存按钮置灰、状态栏写成"尚未校验"
+
+	if (keepValidated)
+	{
+		/* R6：已校验状态下单纯切到另一台已校验的 CPU 查看（未触发编辑、当前表无解析错）：
+		   保持已校验标志与保存按钮可用，不因"纯查看"破坏下发门控。 */
+		m_allValidated = true;
+		mp_btnSave->setEnabled(true);
+		mp_statusLabel->setText(QString::fromLocal8Bit(
+			"已切换到 CPU%1（仅查看，未修改）：全部 %2 台 CPU 配置仍为已校验状态，可直接保存或下发")
+			.arg(cpuId).arg(m_configs.size()));
+	}
+	else
+	{
+		m_allValidated = false;
+	}
+}
+
+uint32_t DebugConfigUI::waveMaxFreqHz() const
+{
+	uint32_t nyquistHz = (m_profile.timing.cycleUs > 0u)
+		? (500000u / m_profile.timing.cycleUs) : 50u;
+	return (nyquistHz == 0u) ? 1u : nyquistHz;
+}
+
+QString DebugConfigUI::formatErrorText(const DcError &err) const
+{
+	const uint32_t maxHz = waveMaxFreqHz();
+	const uint32_t cycleUs = (m_profile.timing.cycleUs > 0u) ? m_profile.timing.cycleUs : 10000u;
+	const double cycleMs = (double)cycleUs / 1000.0;
+
+	switch (err.code)
+	{
+	case DC_E_WAVE_FREQ_INVALID:
+		return QString::fromLocal8Bit(
+			"频率超限或非法（当前控制周期 %1 ms，允许范围 1 ~ %2 Hz；扫频终止频率须与起始频率不同；阶跃波不使用频率）")
+			.arg(QString::number(cycleMs, 'g', 4))
+			.arg(maxHz);
+	case DC_E_WAVE_AMP_ZERO:
+		return QString::fromLocal8Bit(
+			"波形幅值不能为 0（工程量允许范围：-32768 ~ 32767.9999，且不为 0）");
+	case DC_E_CYCLE_WINDOW_INVALID:
+		return QString::fromLocal8Bit(
+			"周期区间非法（起始周期须 >= 1，且起始周期 <= 结束周期；结束周期可填正整数或选「一直有效」）");
+	case DC_E_SWEEP_ENDCYCLE_INFINITE:
+		return QString::fromLocal8Bit(
+			"扫频正弦波必须填写有限的结束周期（例如 1000），不能选「一直有效」");
+	case DC_E_PP_OVER_BP_LIMIT:
+		if (m_profile.breakpoint.limit > 0u)
+		{
+			return QString::fromLocal8Bit("%1（当前上限 %2 个）")
+				.arg(QString::fromLocal8Bit(dcErrorText(err.code)))
+				.arg(m_profile.breakpoint.limit);
+		}
+		return QString::fromLocal8Bit(dcErrorText(err.code));
+	default:
+		return QString::fromLocal8Bit(dcErrorText(err.code));
+	}
 }
 
 bool DebugConfigUI::validateConfig(const DebugConfig &cfg,
@@ -1920,8 +2614,9 @@ bool DebugConfigUI::validateConfig(const DebugConfig &cfg,
 	errors.clear();
 	warnings.clear();
 
-	// 条目自查（03 号文 3.1.2 / 5.7.3）
+	// 条目自查（03 号文 3.1.2 / 5.7.3）；H-P2-2 按平台周期计算奈奎斯特上限
 	DcValidateOptions options;
+	options.maxWaveFreqHz = waveMaxFreqHz();
 	errors = validateDebugConfig(cfg, options);
 
 	// 平台门禁（U08：地址门禁 + 时序拟定提示），提示项不阻断
@@ -1947,7 +2642,7 @@ void DebugConfigUI::paintErrors()
 		cell.group = (int)err.group;
 		cell.row = err.index;
 		cell.col = colForField((int)err.group, err.field);
-		cell.message = dcErrorText(err.code);
+		cell.message = formatErrorText(err).toLocal8Bit().toStdString();
 		m_model.addError(cell);
 	}
 
@@ -1999,7 +2694,7 @@ void DebugConfigUI::slotAddRow()
 	QString elfBaseName;
 	firstElfBaseName(cpuFullName, elfBaseName);		// 没有就算了：对话框里仍可"手工指定地址"
 
-	DcVarPickerDialog dialog(cpuFullName, elfBaseName, m_profile.points, this);
+	DcVarPickerDialog dialog(cpuFullName, elfBaseName, m_profile.points, group, this);
 	if (dialog.exec() != QDialog::Accepted)
 	{
 		return;		// 取消 → 一行都不加（不制造空行）
@@ -2054,10 +2749,18 @@ void DebugConfigUI::appendEmptyRow(int group, uint8_t ppId)
 	row.cells[kTypeColumn[group]] = DebugConfigCodec::u32ToStr((uint32_t)SIT_TYPE_U8);
 	row.cells[kWidthColumn[group]] = "1";
 
-	// 波形：频率不能为 0（会被 WAVE_FREQ_INVALID 拦），给 1
+	// 波形：默认阶跃波 + 覆盖；频率默认 0（阶跃波不使用频率参数，界面显示「—」）
 	if (group == 4)
 	{
-		row.cells[4] = "1";
+		row.cells[kWaveTypeColumn] = DebugConfigCodec::u32ToStr((uint32_t)DC_WAVE_STEP);
+		row.cells[kWaveInjectModeColumn] = DebugConfigCodec::u32ToStr((uint32_t)DC_INJECT_REPLACE);
+	}
+
+	// 写回 / 波形：起始周期默认 1，结束周期默认「一直有效」（真值 4294967295）
+	if (group == 3 || group == 4)
+	{
+		row.cells[kStartCycleColumn[group]] = "1";
+		row.cells[kEndCycleColumn[group]] = DebugConfigCodec::u32ToStr(DC_CYCLE_ALWAYS_VALID);
 	}
 
 	// 程序点由对话框选定，不再"猜一个默认点"
@@ -2080,8 +2783,12 @@ void DebugConfigUI::appendEmptyRow(int group, uint8_t ppId)
 		mp_tables[group]->scrollToBottom();
 	}
 
+	const QString cycleNote = (group == 3 || group == 4)
+		? QString::fromLocal8Bit("（起始周期默认 1，结束周期默认「一直有效」）")
+		: QString();
 	mp_statusLabel->setText(QString::fromLocal8Bit(
-		"已在程序点 %1 下新增一行（地址为空）：请填写地址、类型与宽度").arg((int)ppId));
+		"已在程序点 %1 下新增一行（地址为空）：请填写地址、类型与宽度%2")
+		.arg((int)ppId).arg(cycleNote));
 }
 
 bool DebugConfigUI::firstElfBaseName(const QString &cpuFullName, QString &elfName) const
@@ -2159,8 +2866,9 @@ bool DebugConfigUI::applyValidation()
 	// 2. 当前 CPU 有坏行：坏行已被跳过，不能拿去保存
 	if (m_parseFailed)
 	{
+		m_allValidated = false;
 		paintErrors();
-		mp_btnSave->setEnabled(false);
+		/* R5：保存按钮保持可点击（点击时自动校验） */
 		mp_statusLabel->setText(QString::fromLocal8Bit("CPU%1 有 %2 行填错（已标红），无法保存")
 			.arg(m_editingCpu).arg((int)m_cellErrors.size()));
 		return false;
@@ -2209,14 +2917,15 @@ bool DebugConfigUI::applyValidation()
 		const int showCount = (total < 3) ? total : 3;
 		for (int i = 0; i < showCount; i++)
 		{
-			text += QString::fromLocal8Bit("\n · %1").arg(QString::fromLocal8Bit(dcErrorText(m_errors[i].code)));
+			text += QString::fromLocal8Bit("\n · %1").arg(formatErrorText(m_errors[i]));
 		}
 		if (total > showCount)
 		{
 			text += QString::fromLocal8Bit("\n（其余 %1 项见红标单元格）").arg(total - showCount);
 		}
 		mp_statusLabel->setText(text);
-		mp_btnSave->setEnabled(false);
+		m_allValidated = false;
+		/* R5：保存按钮保持可点击（点击时自动校验） */
 		return false;
 	}
 
@@ -2225,6 +2934,7 @@ bool DebugConfigUI::applyValidation()
 	{
 		rebuildTable(g);
 	}
+	m_allValidated = true;
 	mp_btnSave->setEnabled(true);
 
 	m_lastGate = evaluatePlatformGates(m_profile, m_config);
@@ -2242,6 +2952,99 @@ bool DebugConfigUI::applyValidation()
 	return true;
 }
 
+bool DebugConfigUI::validateAll(QString *errorSummaryOut)
+{
+	const bool ok = applyValidation();
+	if (!ok && errorSummaryOut != nullptr)
+	{
+		QString summary = errorSummary();
+		if (summary.trimmed().isEmpty() && mp_statusLabel != nullptr)
+		{
+			summary = mp_statusLabel->text();
+		}
+		*errorSummaryOut = summary;
+	}
+	return ok;
+}
+
+bool DebugConfigUI::isValidated() const
+{
+	/* 已校验 = applyValidation() 对全部 CPU 通过 且 界面没有尚未同步的编辑。
+	   只要用户改过任何一格（itemChanged -> markDirty）或正在编辑器里改而未提交
+	   （viewHasUnsavedEdits 检测到视图与模型不一致），一律视为未校验。 */
+	return m_allValidated && !viewHasUnsavedEdits();
+}
+
+bool DebugConfigUI::viewHasUnsavedEdits() const
+{
+	for (int g = 2; g <= 4; ++g)
+	{
+		QStandardItemModel *viewModel = mp_viewModels[g];
+		if (viewModel == nullptr)
+		{
+			continue;
+		}
+		const std::vector<std::string> cols = DebugConfigTableModel::columnsForGroup(g);
+		if (viewModel->rowCount() != m_model.rowCount(g)
+			|| viewModel->columnCount() != (int)cols.size())
+		{
+			return true;
+		}
+
+		for (int r = 0; r < viewModel->rowCount(); ++r)
+		{
+			for (int c = 0; c < viewModel->columnCount(); ++c)
+			{
+				const QStandardItem *item = viewModel->item(r, c);
+				if (item == nullptr)
+				{
+					continue;
+				}
+
+				// 与 syncTableToModel() 同一套映射：显示文本可能被汉化/替换，真值在 UserRole 里
+				std::string value;
+				if (g >= 2 && c == kTypeColumn[g])
+				{
+					value = DebugConfigCodec::u32ToStr((uint32_t)item->data(kTypeValueRole).toInt());
+				}
+				else if (g == 2 && c == kSampleCpuIdColumn)
+				{
+					value = DebugConfigCodec::u32ToStr((uint32_t)item->data(kCpuValueRole).toInt());
+				}
+				else if (g == 4 && (c == kWaveTypeColumn || c == kWaveInjectModeColumn))
+				{
+					const QVariant enumValue = item->data(kEnumValueRole);
+					value = enumValue.isValid()
+						? DebugConfigCodec::u32ToStr((uint32_t)enumValue.toInt())
+						: item->text().trimmed().toStdString();
+				}
+				else if (g == 4 && (c == kWaveFreqColumn || c == kWaveFreqEndColumn))
+				{
+					const QString t = item->text().trimmed();
+					value = (t == QString::fromLocal8Bit("—")) ? std::string("0") : t.toStdString();
+				}
+				else if (g >= 3 && c == kEndCycleColumn[g])
+				{
+					const QVariant endValue = item->data(kEndCycleValueRole);
+					value = endValue.isValid()
+						? endValue.toString().toStdString()
+						: item->text().trimmed().toStdString();
+				}
+				else
+				{
+					value = item->text().toStdString();
+				}
+
+				if (value != m_model.cell(g, r, c))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
 QString DebugConfigUI::errorSummary() const
 {
 	QString text = QString::fromLocal8Bit("CPU%1：").arg(m_editingCpu);
@@ -2257,7 +3060,7 @@ QString DebugConfigUI::errorSummary() const
 			.arg(QString::fromLocal8Bit(dcGroupName(err.group)))
 			.arg(err.index)
 			.arg(QString::fromLatin1(err.field != nullptr ? err.field : ""))
-			.arg(QString::fromLocal8Bit(dcErrorText(err.code)));
+			.arg(formatErrorText(err));
 	}
 
 	for (size_t i = 0; i < m_cellErrors.size(); i++)
@@ -2276,10 +3079,14 @@ QString DebugConfigUI::errorSummary() const
 
 void DebugConfigUI::slotSave()
 {
-	// 保存前强制再校验一次：界面上可能刚改过
+	// R5：保存前自动校验一次（界面上可能刚改过）；不通过则弹窗列明错误并定位到出错 CPU/单元格
 	if (!applyValidation())
 	{
-		emit signalValidationFailed(errorSummary());
+		const QString summary = errorSummary();
+		emit signalValidationFailed(summary);
+		QMessageBox::warning(this, QString::fromLocal8Bit("保存失败"),
+			QString::fromLocal8Bit("当前调试配置未通过校验，未写入任何文件。\n已自动定位到出错 CPU 并标红单元格：\n\n%1")
+				.arg(summary));
 		return;
 	}
 
@@ -2389,10 +3196,28 @@ bool DebugConfigUI::compileForCpu(int cpuId, CompiledConfig &out, QString &error
 	// points 由引用关系重推（与保存、预览同口径；不读表格里可能残留的旧 points）
 	std::vector<DcError> deriveErrors;
 	dcApplyDerivedPoints(cfg, m_profile, deriveErrors);
+	if (!deriveErrors.empty())
+	{
+		QStringList parts;
+		for (size_t i = 0; i < deriveErrors.size() && i < 3; ++i)
+		{
+			parts << QString::fromLocal8Bit(dcErrorText(deriveErrors[i].code));
+		}
+		errorText = parts.join(QString::fromLocal8Bit("；"));
+		return false;
+	}
 
 	CompileOptions opts;
-	// 配置序号：秒级时间戳，单调递增。只用于 A/B 择优与回传 flags.bit7 的最低位校验。
-	opts.seq = uint32_t(QDateTime::currentMSecsSinceEpoch() / 1000);
+	opts.maxWaveFreqHz = waveMaxFreqHz();
+
+	// H-P2-3（TS19 R-11）：配置序号保持单调严格递增，防止同秒连点或离线时钟回退产生相同 seq
+	uint32_t seq = uint32_t(QDateTime::currentMSecsSinceEpoch() / 1000);
+	const uint32_t prevSeq = m_lastSeqByCpu.value(cpuId, 0u);
+	if (seq <= prevSeq)
+	{
+		seq = prevSeq + 1u;
+	}
+	opts.seq = seq;
 
 	std::vector<DcError> errors;
 	if (!compileDebugConfig(cfg, out, errors, opts))
@@ -2408,5 +3233,44 @@ bool DebugConfigUI::compileForCpu(int cpuId, CompiledConfig &out, QString &error
 		return false;
 	}
 
+	m_lastSeqByCpu.insert(cpuId, seq);
+	return true;
+}
+
+bool DebugConfigUI::compileEmptyForCpu(int cpuId, CompiledConfig &out, QString &errorText)
+{
+	errorText.clear();
+
+	DebugConfig cfg;
+	cfg.cpuId = (uint8_t)cpuId;
+	cfg.goMode = (uint8_t)DC_GO_AUTO;
+	cfg.autoGoCycle = 0u;
+
+	CompileOptions opts;
+	opts.maxWaveFreqHz = 50u;
+
+	uint32_t seq = uint32_t(QDateTime::currentMSecsSinceEpoch() / 1000);
+	const uint32_t prevSeq = m_lastSeqByCpu.value(cpuId, 0u);
+	if (seq <= prevSeq)
+	{
+		seq = prevSeq + 1u;
+	}
+	opts.seq = seq;
+
+	std::vector<DcError> errors;
+	if (!compileDebugConfig(cfg, out, errors, opts))
+	{
+		QStringList parts;
+		for (size_t i = 0; i < errors.size() && i < 3; ++i)
+		{
+			parts << QString::fromLocal8Bit(dcErrorText(errors[i].code));
+		}
+		errorText = parts.isEmpty()
+			? QString::fromLocal8Bit("编译空配置失败")
+			: parts.join(QString::fromLocal8Bit("；"));
+		return false;
+	}
+
+	m_lastSeqByCpu.insert(cpuId, seq);
 	return true;
 }

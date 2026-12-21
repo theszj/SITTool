@@ -128,13 +128,15 @@ const char *sitdbg_cfg_err_text(sitdbg_cfg_err_t e);
 /* ------------------------------------------------------------------
  * 初始化参数（TS19 2.10.2：内嵌于 ctx，即 ctx->init）。
  *
- * plat_user     : 平台私有句柄（PC：TsInstance*；TM：NULL）
- * cpu_id        : 协议 CPU 编号 0..5
- * bp_limit      : 调试通道上限；0 = 询问 plat_dbgreg_count()
- * spin_ms       : task_poll() 报告“无新心跳”时的休眠毫秒数
- * wait_budget_ms: 心跳超时预算（建议取控制周期的 2 倍）
- * cycle_us      : 控制周期（微秒；配置块里没有这个字段，
- *                 波形步长换算需要它，TS19 2.10.10）
+ * plat_user       : 平台私有句柄（PC：TsInstance*；TM：NULL）
+ * cpu_id          : 协议 CPU 编号 0..5
+ * bp_limit        : 调试通道上限；0 = 询问 plat_dbgreg_count()
+ * spin_ms         : task_poll() 报告“无新心跳”时的休眠毫秒数
+ * wait_budget_ms  : 心跳超时预算（建议取控制周期的 2 倍）
+ * cycle_us        : 控制周期（微秒；配置块里没有这个字段，
+ *                   波形步长换算需要它，TS19 2.10.10）
+ * allow_cfg_in_run: 0 = 严格 Q-06（真机默认，RUN/WAIT_GO 回 BUSY）；
+ *                   1 = 仿真便捷（允许 RUN/WAIT_GO 写非活跃槽，仍需重上电生效）
  * ------------------------------------------------------------------ */
 typedef struct {
     void    *plat_user;
@@ -145,6 +147,7 @@ typedef struct {
     uint32_t cycle_us;
 
     uint8_t  local_point_cnt;
+    uint8_t  allow_cfg_in_run;
     sitdbg_local_point_t local_points[SIT_PP_MAX];
 } sitdbg_init_cfg_t;
 

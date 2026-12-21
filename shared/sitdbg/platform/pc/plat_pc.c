@@ -54,8 +54,8 @@ typedef struct {
 
 typedef struct {
     /* 上位机桥；测试槽为 NULL */
-    const plat_pc_host_t *host;
-    void          *user;
+    const plat_pc_host_t * volatile host;
+    void * volatile user;
 
     /* 内置页表：仅测试槽使用，实例槽为 NULL */
     pc_page_t     *page;
@@ -80,6 +80,7 @@ typedef struct {
     uint8_t        tx_cap[1600];
     uint32_t       tx_cap_len;
     uint32_t       premap_fail;
+    uint32_t       hook_violations;
     uint32_t       fault_code;
     uint8_t        crit;
     uint8_t        time_ready;
@@ -95,8 +96,107 @@ static pc_page_t g_test_page[PC_MAX_PAGES];
 static uint8_t   g_test_ready;
 
 /* ------------------------------------------------------------------
+ * 全局槽表互斥（仅保护 bind / unbind / slot_used，绝不放进热路径 pc_slot）
+ * 多实例并发上电时若无锁，多线程会抢同一空槽并互相覆盖 user。
+ * ------------------------------------------------------------------ */
+
+#if defined(_WIN32)
+static volatile LONG g_slot_lock = 0;
+
+static void pc_slot_lock(void)
+{
+    while (InterlockedCompareExchange(&g_slot_lock, 1, 0) != 0) {
+        Sleep(0);
+    }
+}
+
+static void pc_slot_unlock(void)
+{
+    InterlockedExchange(&g_slot_lock, 0);
+}
+#else
+static void pc_slot_lock(void) { }
+static void pc_slot_unlock(void) { }
+#endif
+
+/* ------------------------------------------------------------------
+ * TLS hook_inflight 计数（Q-18：监测钩子路径违禁调用）
+ * 使用 Win32 TlsAlloc/TlsGetValue/TlsSetValue，纯 C89/C99 无扩展。
+ * ------------------------------------------------------------------ */
+
+#if defined(_WIN32)
+static volatile LONG g_hook_tls_idx = (LONG)TLS_OUT_OF_INDEXES;
+
+static DWORD pc_hook_tls_idx(void)
+{
+    LONG idx = g_hook_tls_idx;
+
+    if (idx == (LONG)TLS_OUT_OF_INDEXES) {
+        DWORD alloc = TlsAlloc();
+        if (alloc == TLS_OUT_OF_INDEXES) {
+            return TLS_OUT_OF_INDEXES;
+        }
+        if (InterlockedCompareExchange(&g_hook_tls_idx, (LONG)alloc,
+                                       (LONG)TLS_OUT_OF_INDEXES)
+            != (LONG)TLS_OUT_OF_INDEXES) {
+            TlsFree(alloc);
+        }
+        idx = g_hook_tls_idx;
+    }
+    return (DWORD)idx;
+}
+
+static size_t pc_hook_depth_get(void)
+{
+    const DWORD idx = pc_hook_tls_idx();
+
+    if (idx == TLS_OUT_OF_INDEXES) {
+        return 0u;
+    }
+    return (size_t)TlsGetValue(idx);
+}
+
+static void pc_hook_depth_set(size_t d)
+{
+    const DWORD idx = pc_hook_tls_idx();
+
+    if (idx != TLS_OUT_OF_INDEXES) {
+        (void)TlsSetValue(idx, (LPVOID)d);
+    }
+}
+#else
+static size_t g_hook_depth_fallback = 0u;
+
+static size_t pc_hook_depth_get(void)
+{
+    return g_hook_depth_fallback;
+}
+
+static void pc_hook_depth_set(size_t d)
+{
+    g_hook_depth_fallback = d;
+}
+#endif
+
+static void pc_check_hook_forbidden(pc_slot_t *s)
+{
+    if (s != NULL && pc_hook_depth_get() > 0u) {
+        ++s->hook_violations;
+    }
+}
+
+/* ------------------------------------------------------------------
  * 槽查找
  * ------------------------------------------------------------------ */
+
+static void pc_time_init(pc_slot_t *s)
+{
+#if defined(_WIN32)
+    QueryPerformanceFrequency(&s->freq);
+    QueryPerformanceCounter(&s->t0);
+#endif
+    s->time_ready = 1u;
+}
 
 static void pc_test_slot_init(void)
 {
@@ -106,6 +206,7 @@ static void pc_test_slot_init(void)
     memset(&g_slot[0], 0, sizeof(g_slot[0]));
     g_slot[0].page = g_test_page;
     g_slot[0].dbg_count = 5u;            /* 与 5 个 CPU 通道对应 */
+    pc_time_init(&g_slot[0]);
     g_test_ready = 1u;
 }
 
@@ -118,7 +219,8 @@ static pc_slot_t *pc_slot(void *u)
         return &g_slot[0];
     }
     for (i = 1u; i < (uint32_t)PC_SLOT_MAX; ++i) {
-        if (g_slot[i].user == u && g_slot[i].host != NULL) {
+        const plat_pc_host_t *h = g_slot[i].host;
+        if (h != NULL && g_slot[i].user == u) {
             return &g_slot[i];
         }
     }
@@ -136,21 +238,37 @@ int plat_pc_bind(void *u, const plat_pc_host_t *ops)
     if (u == NULL || ops == NULL) {
         return -1;                       /* 0 号槽保留给测试 */
     }
+    pc_slot_lock();
     for (i = 1u; i < (uint32_t)PC_SLOT_MAX; ++i) {
         if (g_slot[i].user == u) {
-            g_slot[i].host = ops;        /* 重新上电后重绑 */
+            /* 重新上电重绑：模拟 CPU 硬件复位，清空上一轮断点寄存器、
+             * 钩子安装态与违禁计数，但保留 dbg_count（故障面板设定）。 */
+            const uint8_t keep_cnt = g_slot[i].dbg_count;
+            g_slot[i].host = NULL;
+            plat_dmb();
+            memset(&g_slot[i], 0, sizeof(g_slot[i]));
+            g_slot[i].dbg_count = keep_cnt;
+            pc_time_init(&g_slot[i]);
+            g_slot[i].user = u;
+            plat_dmb();
+            g_slot[i].host = ops;
+            pc_slot_unlock();
             return 0;
         }
     }
     for (i = 1u; i < (uint32_t)PC_SLOT_MAX; ++i) {
         if (g_slot[i].user == NULL && g_slot[i].host == NULL) {
             memset(&g_slot[i], 0, sizeof(g_slot[i]));
-            g_slot[i].user = u;
-            g_slot[i].host = ops;
             g_slot[i].dbg_count = 5u;
+            pc_time_init(&g_slot[i]);
+            g_slot[i].user = u;
+            plat_dmb();
+            g_slot[i].host = ops;
+            pc_slot_unlock();
             return 0;
         }
     }
+    pc_slot_unlock();
     return -1;                           /* 表满：最多 7 个实例 */
 }
 
@@ -161,12 +279,19 @@ int plat_pc_unbind(void *u)
     if (u == NULL) {
         return -1;
     }
+    pc_slot_lock();
     for (i = 1u; i < (uint32_t)PC_SLOT_MAX; ++i) {
         if (g_slot[i].user == u) {
+            g_slot[i].host = NULL;
+            plat_dmb();
+            g_slot[i].user = NULL;
+            plat_dmb();
             memset(&g_slot[i], 0, sizeof(g_slot[i]));
+            pc_slot_unlock();
             return 0;
         }
     }
+    pc_slot_unlock();
     return -1;
 }
 
@@ -175,11 +300,13 @@ uint32_t plat_pc_slot_used(void)
     uint32_t i;
     uint32_t n = 0u;
 
+    pc_slot_lock();
     for (i = 1u; i < (uint32_t)PC_SLOT_MAX; ++i) {
         if (g_slot[i].user != NULL && g_slot[i].host != NULL) {
             ++n;
         }
     }
+    pc_slot_unlock();
     return n;
 }
 
@@ -191,6 +318,23 @@ int plat_pc_set_dbgreg_count_ex(void *u, uint8_t n)
         return -1;
     }
     s->dbg_count = (n > (uint8_t)PC_DBG_CH) ? (uint8_t)PC_DBG_CH : n;
+    return 0;
+}
+
+int plat_pc_is_addr_enabled(void *u, uint32_t addr)
+{
+    const pc_slot_t *s = pc_slot(u);
+    uint8_t ch;
+
+    if (s == NULL || s->hook_installed == 0u) {
+        return 0;
+    }
+    for (ch = 0u; ch < s->dbg_count && ch < (uint8_t)PC_DBG_CH; ++ch) {
+        if (s->dbg_en[ch] != 0u && s->dbg_valid[ch] != 0u
+            && s->dbg_addr[ch] == addr) {
+            return 1;
+        }
+    }
     return 0;
 }
 
@@ -245,6 +389,7 @@ void plat_pc_reset_all(void)
     g_slot[0].page = g_test_page;
     g_slot[0].page_cnt = 0u;
     g_slot[0].dbg_count = 5u;
+    pc_time_init(&g_slot[0]);
     g_test_ready = 1u;
     memset(g_test_page, 0, sizeof(g_test_page));
 }
@@ -308,6 +453,18 @@ uint32_t plat_pc_last_tx(uint8_t *out, uint32_t cap)
 uint32_t plat_pc_premap_fail(void)
 {
     return g_slot[0].premap_fail;
+}
+
+uint32_t plat_pc_hook_violations(void)
+{
+    return g_slot[0].hook_violations;
+}
+
+uint32_t plat_pc_hook_violations_ex(void *u)
+{
+    pc_slot_t *s = pc_slot(u);
+
+    return (s == NULL) ? 0u : s->hook_violations;
 }
 
 /* ------------------------------------------------------------------
@@ -483,11 +640,11 @@ int plat_hook_install(void *u, plat_hook_fn fn, void *ctx)
     return 0;
 }
 
-void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t pp)
+void plat_hook_advance_beyond_bp(void *u, void *frame, uint8_t ch)
 {
     (void)u;
     (void)frame;
-    (void)pp;
+    (void)ch;
 }
 
 uint32_t plat_exc_get_pc(void *frame)
@@ -541,7 +698,9 @@ uint32_t plat_time_us(void *u)
 
 void plat_wait_short(void *u, uint16_t ms)
 {
-    (void)u;
+    pc_slot_t *s = pc_slot(u);
+
+    pc_check_hook_forbidden(s);
 #if defined(_WIN32)
     Sleep((DWORD)ms);
 #else
@@ -556,10 +715,10 @@ void plat_wait_short(void *u, uint16_t ms)
 
 void plat_dmb(void)
 {
-#if defined(_MSC_VER)
-    _ReadWriteBarrier();
+#if defined(_WIN32)
+    MemoryBarrier();
 #elif defined(__GNUC__)
-    __asm__ __volatile__("" ::: "memory");
+    __sync_synchronize();
 #endif
 }
 
@@ -572,6 +731,7 @@ void plat_enter_critical(void *u)
 {
     pc_slot_t *s = pc_slot(u);
 
+    pc_check_hook_forbidden(s);
     if (s != NULL) {
         s->crit = 1u;
     }
@@ -599,6 +759,7 @@ int plat_nvm_read_slot(void *u, uint8_t slot, uint8_t *buf, uint32_t cap,
     if (s == NULL || slot > 1u || buf == NULL || out_len == NULL) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->nvm_read != NULL) {
         return s->host->nvm_read(s->user, slot, buf, cap, out_len);
     }
@@ -620,6 +781,7 @@ int plat_nvm_erase_slot(void *u, uint8_t slot)
     if (s == NULL || slot > 1u) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->nvm_erase != NULL) {
         return s->host->nvm_erase(s->user, slot);
     }
@@ -634,6 +796,7 @@ int plat_nvm_write_slot(void *u, uint8_t slot, const uint8_t *buf, uint32_t len)
     if (s == NULL || slot > 1u || buf == NULL) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->nvm_write != NULL) {
         return s->host->nvm_write(s->user, slot, buf, len);
     }
@@ -652,6 +815,7 @@ int plat_nvm_commit_slot(void *u, uint8_t slot)
     if (s == NULL || slot > 1u) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->nvm_commit != NULL) {
         return s->host->nvm_commit(s->user, slot);
     }
@@ -665,6 +829,7 @@ int plat_nvm_inc_boot_seq(void *u, uint32_t *out)
     if (s == NULL || out == NULL) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->nvm_boot_seq != NULL) {
         return s->host->nvm_boot_seq(s->user, out);
     }
@@ -684,6 +849,7 @@ int plat_udp_send(void *u, const uint8_t *buf, uint32_t len)
     if (s == NULL) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->udp_send != NULL) {
         return s->host->udp_send(s->user, buf, len);
     }
@@ -701,6 +867,7 @@ int plat_udp_recv(void *u, uint8_t *buf, uint32_t cap)
     if (s == NULL) {
         return -1;
     }
+    pc_check_hook_forbidden(s);
     if (s->host != NULL && s->host->udp_recv != NULL) {
         return s->host->udp_recv(s->user, buf, cap);
     }
@@ -715,18 +882,30 @@ int plat_udp_recv(void *u, uint8_t *buf, uint32_t cap)
 
 int plat_di_gse(void *u)
 {
-    (void)u;
-    return 1;                             /* 2.6.1：GSE 门未建模 */
+    pc_slot_t *s = pc_slot(u);
+
+    if (s != NULL && s->host != NULL && s->host->di_gse != NULL) {
+        return (s->host->di_gse(s->user) != 0) ? 1 : 0;
+    }
+    return 1;                             /* 测试槽或未接线默认高电平 */
 }
 
 void plat_hook_trace_enter(void *u)
 {
+    const size_t d = pc_hook_depth_get();
+
     (void)u;
+    pc_hook_depth_set(d + 1u);
 }
 
 void plat_hook_trace_exit(void *u)
 {
+    const size_t d = pc_hook_depth_get();
+
     (void)u;
+    if (d > 0u) {
+        pc_hook_depth_set(d - 1u);
+    }
 }
 
 void plat_test_pre_delay(void *u)
@@ -745,6 +924,7 @@ void plat_log(void *u, uint8_t level, const char *msg)
     if (s == NULL) {
         return;
     }
+    pc_check_hook_forbidden(s);
     ++s->log_count;
     if (s->host != NULL && s->host->log != NULL) {
         s->host->log(s->user, level, msg);
@@ -758,6 +938,7 @@ void plat_panic(void *u, const char *msg)
     if (s == NULL) {
         return;
     }
+    pc_check_hook_forbidden(s);
     ++s->log_count;
     if (s->host != NULL && s->host->log != NULL) {
         s->host->log(s->user, (uint8_t)SITDBG_LOG_ERR, msg);

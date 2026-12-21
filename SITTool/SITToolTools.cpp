@@ -2,6 +2,7 @@
 #include "data/DataManager.h"
 #include "data/PermissionGate.h"	// S13
 #include <QMessageBox>
+#include <QSettings>
 
 SITTool * gp_SITTool = nullptr;
 DataManager *gp_dataManager = nullptr;
@@ -280,4 +281,19 @@ bool createTestScriptPath()
 	QDir testFileDir;
 	QString testFile = QString("%1/%2").arg(ApplicationTools::getCurrentAppDir()).arg(QString::fromLocal8Bit("测试报告"));
 	return testFileDir.mkpath(testFile);
+}
+
+bool isBfccName(const QString &name)
+{
+	return name.trimmed().startsWith(QString::fromLatin1("BFCC"), Qt::CaseInsensitive);
+}
+
+bool isBfccVisible()
+{
+	const QString iniPath = QString::fromLatin1("%1/SITTool.ini").arg(ApplicationTools::getConfigPath());
+	QSettings s(iniPath, QSettings::IniFormat);
+#if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+	s.setIniCodec("UTF-8");
+#endif
+	return s.value(QString::fromLatin1("UI/showBFCC"), false).toBool();
 }

@@ -66,8 +66,10 @@ static void hook_dispatch(sitdbg_ctx_t *ctx, uint8_t pp)
 {
     uint32_t k;
 
+    plat_hook_trace_enter(ctx->init.plat_user);
     if (pp >= (uint8_t)SIT_PP_MAX) {
         ++ctx->r1.hook_err;                  /* 只计数，绝不碰 flags */
+        plat_hook_trace_exit(ctx->init.plat_user);
         return;
     }
 
@@ -104,6 +106,7 @@ tail:
         plat_dmb();
         SITDBG_WR(ctx->r1.cycle_done, 1u);
     }
+    plat_hook_trace_exit(ctx->init.plat_user);
 }
 
 /* ------------------------------------------------------------------
@@ -134,6 +137,7 @@ void sitdbg_hook_entry_exc(sitdbg_ctx_t *ctx, void *frame)
  * 飞行行为），也不能原地返回（会无穷重入）。
  * 关闭所有通道，锁存 FAULT，不推进 PC（Q-29）。 */
         ++ctx->r1.hook_err;
+        ctx->diag.state = (uint8_t)SITDBG_ST_FAULT;
         plat_hook_disable_all(ctx->init.plat_user);
         plat_isb();
         plat_fault_latch(ctx->init.plat_user, SITDBG_FAULT_UNKNOWN_HIT);
@@ -141,5 +145,10 @@ void sitdbg_hook_entry_exc(sitdbg_ctx_t *ctx, void *frame)
     }
 
     hook_dispatch(ctx, (uint8_t)pp);
-    plat_hook_advance_beyond_bp(ctx->init.plat_user, frame, (uint8_t)pp);
+    {
+        const int8_t ch = ctx->disp.ch_of_pp[pp];
+        if (ch >= 0) {
+            plat_hook_advance_beyond_bp(ctx->init.plat_user, frame, (uint8_t)ch);
+        }
+    }
 }

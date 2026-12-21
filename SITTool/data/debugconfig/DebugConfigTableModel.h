@@ -63,6 +63,7 @@ public:
 	void addError(const DcCellError &err);
 	const std::vector<DcCellError> &errors() const;
 	bool hasError(int group, int row, int col) const;
+	std::string errorMessage(int group, int row, int col) const;
 
 private:
 	std::vector<DcRow> m_rows[5];	// 5 组（GENERAL 不用，1~4 对应 DcGroup）

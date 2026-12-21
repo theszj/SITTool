@@ -14,9 +14,10 @@
 	  - 数值字段 → 十进制字符串（addr 用十六进制 "0x..."）
 	  - bool 字段 → "true"/"false"
 	  - slot 字段 → 十进制（编译期分配，显示用）
-	  - **写回的「目标值」按工程量显示**（f32 显示 1.5 而不是 0x3FC00000），
-	    由 writeValueToText / writeTextToValue 按 type 转位模式；
-	    以 "0x" 开头视为直接给位模式（高级兜底），不受类型解释。
+	  - **写回的「目标值」与波形的「幅值」按工程量显示**（写回 f32 显示 1.5；
+	    波形幅值按工程量与 Q16.16 定点互转，如 10 ↔ 0x000A0000），
+	    分别由 writeValueToText / writeTextToValue 与 waveAmpToText / waveTextToAmp 转换；
+	    以 "0x" 开头视为直接给位模式 / 原始 Q16.16（高级兜底），不受工程量换算影响。
 */
 
 #include <stdint.h>
@@ -66,6 +67,13 @@ public:
 
 	/* 该类型能否作为写回目标（= DebugConfig.h 的 dcWriteTypeSupported，为方便调用再导出一份） */
 	static bool writeTypeSupported(uint8_t type);
+
+	/* ---- 波形幅值：Q16.16 位模式与工程量文本互转 ----
+	   Q16.16（65536 = 1.0）：界面显示与输入工程量（如 "10" / "1.5" / "-5"），
+	   内部与字节流存有符号 32 位定点 Q16.16（范围 -32768 ~ 32767.99998）。
+	   "0x" 前缀仍按原始 32 位 Q16.16 位模式解析（兼容高级用法）。 */
+	static std::string waveAmpToText(uint32_t ampQ16);
+	static bool waveTextToAmp(const std::string &text, uint32_t &ampQ16);
 
 	/* ---- 回传槽位 → 数值（S02 绘图 / 动态分析表用） ----
 	   bits 是回传帧里的原始 4 字节（解析层已经大端转主机序），type 为 sit_var_type_t。

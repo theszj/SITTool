@@ -31,6 +31,7 @@ enum CmdType
 	CmdCfgDownload = 0x12,  //配置下发
 	CmdCfgAck = 0x13,       //配置回执
 	CmdDebugStatus = 0x14,  //调试状态
+	CmdCancelStructure = 0x15, //取消构型（U53）
 };
 QString getCmdTypeToStr(CmdType cmdType);
 /* S17：形参改 const 引用 —— 函数只读它（内部已 copy 成 name 再处理），

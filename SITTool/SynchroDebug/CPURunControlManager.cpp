@@ -133,6 +133,14 @@ void CPURunControlManager::slotOperationControlCmdAck(const CmdType &cmdType, co
 			}
 		}
 	}
+	else if (cmdType == CmdCancelStructure)	//取消构型（U53）
+	{
+		const QString recivedPayload = QString::fromLatin1(payload).trimmed();
+		const bool ok = recivedPayload.startsWith(QString::fromLatin1("ELFUnstructure:"), Qt::CaseInsensitive)
+			&& recivedPayload.contains(QString::fromLatin1("OK"), Qt::CaseInsensitive);
+		isSuccse = ok;
+		m_currentErrorStatus = ok ? RunSuccess : RunError;
+	}
 	else if (cmdType == CmdSolidify)	//固化
 	{
 		QString result(payload);
@@ -169,7 +177,8 @@ void CPURunControlManager::slotOperationControlCmdAck(const CmdType &cmdType, co
 	}
 
 	m_mutex.lock();	
-	isSuccse ? m_currentErrorStatus = RunSuccess : m_currentErrorStatus = RunError;
+	const bool ackOk = isSuccse;
+	m_currentErrorStatus = ackOk ? RunSuccess : RunError;
 	m_isWaitForReceive = false;
 	m_mutex.unlock();
 }
@@ -412,7 +421,8 @@ void CPURunControlManager::sendInstruction(const ScriptInfo &scriptInfo, ErrorSt
 		m_mutex.unlock();
 		
 	}
-	case CmdStructure:	//构型
+	case CmdStructure:		//构型
+	case CmdCancelStructure:	//取消构型（U53，共用 UTF-8 载荷与超时等待）
 	{
 		
 		QByteArray payLoad = scriptInfo.m_parameterInfo.toUtf8();
@@ -537,6 +547,12 @@ void CPURunControlManager::updateCPURunStatus(CmdType cmdType, bool isSuccess)
 		break;
 	case CmdStructure:
 		isSuccess ? m_currentCPURunStatus = CPUStructureSuccess : m_currentCPURunStatus = CPUStructureFailed;
+		break;
+	case CmdCancelStructure:
+		if (isSuccess)
+		{
+			m_currentCPURunStatus = CPUInit;
+		}
 		break;
 	case CmdSolidify:
 		isSuccess ? m_currentCPURunStatus = CPUSolidifying : m_currentCPURunStatus = CPUInit;

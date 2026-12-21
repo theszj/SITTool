@@ -274,6 +274,12 @@ void VariablePlotUI::slotVariableConfigClicked()
 						   ui.mccRadioButton->isChecked(),
 						   ui.rowSpinBox->value(),
 						   ui.colSpinBox->value());
+
+	/* R1：回放期间重新选变量后，按当前步立即刷新动态表与绘图 */
+	if (mp_parentUI != nullptr && mp_parentUI->isReplaying())
+	{
+		mp_parentUI->refreshReplayVariableView();
+	}
 }
 
 void VariablePlotUI::slotClearPlotClicked()
@@ -591,9 +597,73 @@ VarDataSource *VariablePlotUI::swapSnapshotSource(int cpuId, VarDataSource *newS
 	return old;
 }
 
+/* D5：清空全部曲线并重置时间轴（不删除图控件，保留变量列表与布局） */
+void VariablePlotUI::clearPlotData()
+{
+	for (int i = 0; i < m_elfGGGraphList.size(); ++i)
+	{
+		if (m_elfGGGraphList.at(i) != nullptr)
+		{
+			m_elfGGGraphList.at(i)->clearGraphData();
+		}
+	}
+	for (int i = 0; i < m_elfCGGraphList.size(); ++i)
+	{
+		if (m_elfCGGraphList.at(i) != nullptr)
+		{
+			m_elfCGGraphList.at(i)->clearGraphData();
+		}
+	}
+	m_snapshotBaseMs = -1;
+	m_replayTimeSec = 0.0;
+}
+
+bool VariablePlotUI::snapshotBindingVarSlots(int cpuId, QString &cpuFullName, QHash<QString, quint16> &varSlots) const
+{
+	varSlots.clear();
+	cpuFullName.clear();
+	const QMap<int, SnapshotBinding>::const_iterator it = m_snapshotBindings.constFind(cpuId);
+	if (it == m_snapshotBindings.constEnd())
+	{
+		return false;
+	}
+	cpuFullName = it->cpuFullName;
+	for (QHash<QString, VarSlot>::const_iterator vit = it->vars.constBegin(); vit != it->vars.constEnd(); ++vit)
+	{
+		varSlots.insert(vit.key(), vit.value().slot);
+	}
+	return true;
+}
+
+QString VariablePlotUI::snapshotCpuFullName(int cpuId) const
+{
+	const QMap<int, SnapshotBinding>::const_iterator it = m_snapshotBindings.constFind(cpuId);
+	if (it == m_snapshotBindings.constEnd())
+	{
+		return QString();
+	}
+	return it->cpuFullName;
+}
+
+bool VariablePlotUI::snapshotHasData(int cpuId) const
+{
+	const QMap<int, SnapshotBinding>::const_iterator it = m_snapshotBindings.constFind(cpuId);
+	if (it == m_snapshotBindings.constEnd() || it->source == nullptr)
+	{
+		return false;
+	}
+	return it->source->hasData((quint8)cpuId);
+}
+
 void VariablePlotUI::slotSnapshotPushed(int cpuId, quint32 dirtyCount)
 {
 	Q_UNUSED(dirtyCount);	// 只有脏槽位计数，不区分具体槽位 —— 全量遍历已选变量即可
+
+	/* D5：回放期间屏蔽实时快照混入，只允许回放步进（m_replayStepPushing）驱动的刷新 */
+	if (m_replayMode && (mp_parentUI == nullptr || !mp_parentUI->isReplayStepPushing()))
+	{
+		return;
+	}
 
 	const QMap<int, SnapshotBinding>::const_iterator bit = m_snapshotBindings.constFind(cpuId);
 	if (bit == m_snapshotBindings.constEnd())
@@ -730,7 +800,8 @@ void VariablePlotUI::start()
 
 	//m_runState = Running;
 	m_count = 0;
-	// S02：新一轮运行，快照时间轴重新打点（否则第二条曲线会带着上一轮的 x 偏移）
+	// U51/S02：新一轮配置下发开始，清空上一轮旧曲线并重置快照时间轴（防止 X 轴归零后重叠回折）
+	clearPlotData();
 	m_snapshotBaseMs = -1;
 	updateRunOperButtonState();
 	updateGraphContainerLayout();

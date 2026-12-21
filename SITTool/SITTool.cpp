@@ -14,7 +14,6 @@
 #include "SynchroDebug/SynchroDebugManagerUI.h"
 #include "DebugConfigUI/DebugConfigUI.h"
 #include "DebugConfigUI/DcPreviewPanel.h"
-#include "DebugConfigUI/DeviceStatusBar.h"
 #include "data/debugconfig/DebugConfigXmlIO.h"
 #include "data/debugconfig/RunParams.h"	// A-5：运行参数（超时阈值）可配
 #include "UserInUI/UserManageUI.h"	// S18 权限管理页
@@ -199,15 +198,23 @@ void SITTool::initDockWidgets()
 	mp_dockLogUIList.clear();
 	mp_actionLogUIList.clear();
 	gp_dataManager->mp_LogUIMap.clear();
-	ads::CDockAreaWidget *lastLogArea;
+	const bool showBfcc = isBfccVisible();
+	ads::CDockAreaWidget *lastLogArea = nullptr;
+	ads::CDockWidget *fcc1Dock = nullptr;
 	for (int i = 0; i < m_fccNameList.size(); ++i)
 	{
-		QString fccName = QString::fromLocal8Bit("%1控制台").arg(m_fccNameList.at(i));
+		const QString &rawFccName = m_fccNameList.at(i);
+		if (!showBfcc && isBfccName(rawFccName))
+		{
+			continue;
+		}
+
+		QString fccName = QString::fromLocal8Bit("%1控制台").arg(rawFccName);
 		ads::CDockWidget * dockLogUI = new ads::CDockWidget(fccName, nullptr);
 		dockLogUI->setIcon(gp_awesomeFont->icon("laptop", options));
 		
 		//解析出CPU名称
-		QList<MulticastPortInfo> PortInfoList = m_fccMulticastPortInfoMap[m_fccNameList.at(i)];
+		QList<MulticastPortInfo> PortInfoList = m_fccMulticastPortInfoMap[rawFccName];
 		QList<QString> cpuNameList;
 		for (auto portInfo : PortInfoList)
 		{
@@ -217,7 +224,7 @@ void SITTool::initDockWidgets()
 		dockLogUI->setWidget(new LogUI(fccName, cpuNameList));
 
 
-		if (i == 0)
+		if (lastLogArea == nullptr)
 		{
 			lastLogArea = mp_dockManager->addDockWidget(ads::DockWidgetArea::RightDockWidgetArea, dockLogUI, centralArea);
 			lastLogArea->setMinimumWidth(500);
@@ -232,7 +239,22 @@ void SITTool::initDockWidgets()
 
 		mp_actionLogUIList << actionLogUI;
 		mp_dockLogUIList << dockLogUI;
-		gp_dataManager->mp_LogUIMap.insert(QString::fromLocal8Bit("%1").arg(m_fccNameList.at(i)), (LogUI*)dockLogUI->widget());
+		gp_dataManager->mp_LogUIMap.insert(QString::fromLocal8Bit("%1").arg(rawFccName), (LogUI*)dockLogUI->widget());
+
+		if (fcc1Dock == nullptr && rawFccName.compare(QString::fromLatin1("FCC1"), Qt::CaseInsensitive) == 0)
+		{
+			fcc1Dock = dockLogUI;
+		}
+	}
+
+	/* U52：软件启动默认跳转至 FCC1 日志显示界面 */
+	if (fcc1Dock != nullptr)
+	{
+		fcc1Dock->setAsCurrentTab();
+	}
+	else if (!mp_dockLogUIList.isEmpty())
+	{
+		mp_dockLogUIList.first()->setAsCurrentTab();
 	}
 }
 
@@ -250,42 +272,7 @@ void SITTool::initMainTabWidgetUI()
 	connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalGotoDebugConfigPage, this,
 		[this]() { switchToDebugConfigPage(); });
 
-	// 00c Step 5: 配置下发状态 → 顶部状态条常驻显示（下发面板已删，不能只靠滚屏日志）
-	connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalConfigStatusChanged, this,
-		[this](const QString &status, int level) {
-			if (mp_deviceStatusBar != nullptr)
-			{
-				mp_deviceStatusBar->slotUpdateConfigStatusEx(status, level);
-			}
-		});
-
-	// S05: 在线数 / 丢包率 / 数据中断 → 顶部状态条（同步调试页 1 s 统计一次）
-	// 注意：这里的 lambda 在 1 s 后才触发，那时 mp_deviceStatusBar 已经建好（空指针兜底判过）
-	connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalOnlineCountChanged, this,
-		[this](int online, int total) {
-			if (mp_deviceStatusBar != nullptr)
-			{
-				mp_deviceStatusBar->slotUpdateOnlineCount(online, total);
-			}
-		});
-	connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalLinkStatsChanged, this,
-		[this](double lossPercent, bool rxAlive, const QString &lastOkText) {
-			if (mp_deviceStatusBar != nullptr)
-			{
-				mp_deviceStatusBar->slotUpdateLossRate(lossPercent);
-				mp_deviceStatusBar->slotUpdateRxState(rxAlive, lastOkText);
-			}
-		});
-	// S04：断点登记 k/m（0x14 状态帧）。limit<0 = 设备报"不适用（插桩）"
-	connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalBreakpointsChanged, this,
-		[this](int used, int limit) {
-			if (mp_deviceStatusBar != nullptr)
-			{
-				mp_deviceStatusBar->slotUpdateBreakpoints(used, limit);
-			}
-		});
-
-	//调试配置页（U16 配置表 + U17 状态条/下发面板）
+	//调试配置页（U16 配置表）
 	//注意：MainTabUI 的标签栏是隐藏的，只能用 Ribbon 页切换（见 slotCurrentPageChanged）
 	{
 		QWidget *page = new QWidget();
@@ -300,10 +287,6 @@ void SITTool::initMainTabWidgetUI()
 		QVBoxLayout *pageLayout = new QVBoxLayout(page);
 		pageLayout->setContentsMargins(6, 6, 6, 6);
 		pageLayout->setSpacing(6);
-
-		//顶部状态条：CPU 在线数 / 配置生效状态 / 时序拟定提示
-		mp_deviceStatusBar = new DeviceStatusBar(page);
-		pageLayout->addWidget(mp_deviceStatusBar);
 
 		//配置区：占满整页宽度（00c Step 4 调整：预览不再放右栏）
 		QFrame *leftFrame = new QFrame(page);
@@ -343,12 +326,7 @@ void SITTool::initMainTabWidgetUI()
 				cpuNameMap.insert(portInfo.m_id, QString("%1%2").arg(portInfo.m_fccName).arg(portInfo.m_cpuName));
 			}
 		}
-		m_cpuTotal = cpuNameMap.size();
 		mp_debugConfigUI->setCpuNames(cpuNameMap);
-
-		//初始状态：在线数未知（0/总数），配置未下发
-		mp_deviceStatusBar->slotUpdateOnlineCount(0, m_cpuTotal);
-		mp_deviceStatusBar->slotUpdateConfigStatus(QString::fromLocal8Bit("未下发"));
 
 
 		//—— 配置页数据源：平台配置（U08 地址门禁）+ 运行配置（U07 XML）
@@ -363,12 +341,6 @@ void SITTool::initMainTabWidgetUI()
 				parsePlatformProfile(QString::fromUtf8(profileFile.readAll()).toStdString(), profile, profileErrors);
 				profileFile.close();
 				mp_debugConfigUI->setPlatformProfile(profile);
-
-				/* C-1：控制周期只在平台表里声明（<Timing cycleUs>），
-				   原来状态条那句"时序为拟定值"没有任何数据源、也没人调用。
-				   现在按平台表的实际值显示，provisional="true" 时标注"（拟定值）"。 */
-				mp_deviceStatusBar->slotTimingInfo(profile.timing.cycleUs,
-												   profile.timing.provisional);
 			}
 		}
 		{
@@ -438,10 +410,8 @@ void SITTool::initMainTabWidgetUI()
 
 		//保存 → 每台 CPU 各写一个文件（U7 只做文本，文件 I/O 在 UI 层）
 		connect(mp_debugConfigUI, &DebugConfigUI::signalAllConfigsSaved, this,
-			[this](const QMap<int, DebugConfig> &cfgMap) {
+			[](const QMap<int, DebugConfig> &cfgMap) {
 				const QString dir = ApplicationTools::getConfigPath();
-				int okCount = 0;
-				QStringList failedCpus;
 
 				for (auto it = cfgMap.constBegin(); it != cfgMap.constEnd(); ++it)
 				{
@@ -452,26 +422,10 @@ void SITTool::initMainTabWidgetUI()
 					QFile outFile(QString("%1/DebugConfig-%2.xml").arg(dir).arg(it.key()));
 					if (!outFile.open(QIODevice::WriteOnly | QIODevice::Truncate))
 					{
-						failedCpus << QString::number(it.key());
 						continue;
 					}
 					outFile.write(QByteArray::fromStdString(debugConfigToXml(doc)));
 					outFile.close();
-					okCount++;
-				}
-
-				if (mp_deviceStatusBar != nullptr)
-				{
-					if (failedCpus.isEmpty())
-					{
-						mp_deviceStatusBar->slotUpdateConfigStatus(
-							QString::fromLocal8Bit("已保存 %1 台，待下发").arg(okCount));
-					}
-					else
-					{
-						mp_deviceStatusBar->slotUpdateConfigStatus(
-							QString::fromLocal8Bit("保存失败：CPU %1").arg(failedCpus.join(",")));
-					}
 				}
 			});
 	}
@@ -598,32 +552,32 @@ void SITTool::installToolBar()
 		RibbonGroup *group = new RibbonGroup(mp_synchroDebugPage, QString::fromLocal8Bit("数据记录"));
 		mp_synchroDebugPage->addGroup(group);
 
-		QAction *actionStartRecord = new QAction(QString::fromLocal8Bit("开始记录"));
-		setMenuAction(actionStartRecord, fa::play);
-		group->addAction(actionStartRecord, Qt::ToolButtonTextUnderIcon);
+		mp_actionStartRecord = new QAction(QString::fromLocal8Bit("开始记录"));
+		setMenuAction(mp_actionStartRecord, fa::play);
+		group->addAction(mp_actionStartRecord, Qt::ToolButtonTextUnderIcon);
 		{
-			auto *ctl = group->controlByAction(actionStartRecord);
+			auto *ctl = group->controlByAction(mp_actionStartRecord);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupLarge)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupMedium)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupSmall)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 		}
-		connect(actionStartRecord, &QAction::triggered, this, [this]() {
+		connect(mp_actionStartRecord, &QAction::triggered, this, [this]() {
 			if (mp_SynchroDebugManagerUI != nullptr)
 			{
 				mp_SynchroDebugManagerUI->startRecording();
 			}
 		});
 
-		QAction *actionStopRecord = new QAction(QString::fromLocal8Bit("停止记录"));
-		setMenuAction(actionStopRecord, fa::stop);
-		group->addAction(actionStopRecord, Qt::ToolButtonTextUnderIcon);
+		mp_actionStopRecord = new QAction(QString::fromLocal8Bit("停止记录"));
+		setMenuAction(mp_actionStopRecord, fa::stop);
+		group->addAction(mp_actionStopRecord, Qt::ToolButtonTextUnderIcon);
 		{
-			auto *ctl = group->controlByAction(actionStopRecord);
+			auto *ctl = group->controlByAction(mp_actionStopRecord);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupLarge)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupMedium)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupSmall)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
 		}
-		connect(actionStopRecord, &QAction::triggered, this, [this]() {
+		connect(mp_actionStopRecord, &QAction::triggered, this, [this]() {
 			if (mp_SynchroDebugManagerUI != nullptr)
 			{
 				mp_SynchroDebugManagerUI->stopRecording();
@@ -712,15 +666,39 @@ void SITTool::installToolBar()
 			}
 		});
 
+		/* D3：记录设置（记录根目录、停止后自动导出 CSV、历史记录列表） */
+		QAction *actionRecordSetting = new QAction(QString::fromLocal8Bit("记录设置"));
+		setMenuAction(actionRecordSetting, fa::gear);
+		group->addAction(actionRecordSetting, Qt::ToolButtonTextUnderIcon);
+		{
+			auto *ctl = group->controlByAction(actionRecordSetting);
+			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupLarge)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
+			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupMedium)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
+			ctl->sizeDefinition(RibbonControlSizeDefinition::GroupSmall)->setImageSize(RibbonControlSizeDefinition::ImageLarge);
+		}
+		connect(actionRecordSetting, &QAction::triggered, this, [this]() {
+			if (mp_SynchroDebugManagerUI != nullptr)
+			{
+				mp_SynchroDebugManagerUI->openRecordSettingDialog();
+			}
+		});
+
 		/* S13：按角色隐藏入口（越权时按钮不出现；即便被程序化触发，
 		   SynchroDebugManagerUI 内对应方法也有 permAllow 兜底并记日志）。 */
-		actionStartRecord->setVisible(permHas(CapDataRecord));
-		actionStopRecord->setVisible(permHas(CapDataRecord));
+		mp_actionStartRecord->setVisible(permHas(CapDataRecord));
+		mp_actionStopRecord->setVisible(permHas(CapDataRecord));
 		actionExportCsv->setVisible(permHas(CapDataRecord));
 		actionReplayLoad->setVisible(permHas(CapDataView));
 		actionReplayPlay->setVisible(permHas(CapDataView));
 		actionReplayStop->setVisible(permHas(CapDataView));
 		actionTimeAlign->setVisible(permHas(CapDataView));
+		actionRecordSetting->setVisible(permHas(CapDataRecord) || permHas(CapDataView));
+
+		/* D2：记录状态 → 开始/停止按钮启用联动（记录中：开始禁用/停止启用；未记录或已停止相反） */
+		connect(mp_SynchroDebugManagerUI, &SynchroDebugManagerUI::signalRecordStateChanged,
+			this, [this](int state) { updateRecordStateUi(state); });
+		updateRecordStateUi(mp_SynchroDebugManagerUI != nullptr
+			? int(mp_SynchroDebugManagerUI->recordState()) : int(SynchroDebugManagerUI::RecordIdle));
 	}
 }
 
@@ -741,3 +719,18 @@ void SITTool::slotCurrentPageChanged(RibbonPage* page)
 	
 }
 
+
+void SITTool::updateRecordStateUi(int state)
+{
+	/* D2：记录中开始记录禁用、停止记录可用；未记录/已停止相反。
+	   D3 调整：不再在界面显示状态文字（用户通过两个按钮的启用状态即可判断记录是否进行中）。 */
+	const bool recording = (state == SynchroDebugManagerUI::RecordActive);
+	if (mp_actionStartRecord != nullptr)
+	{
+		mp_actionStartRecord->setEnabled(!recording);
+	}
+	if (mp_actionStopRecord != nullptr)
+	{
+		mp_actionStopRecord->setEnabled(recording);
+	}
+}

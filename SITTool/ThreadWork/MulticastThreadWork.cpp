@@ -210,30 +210,31 @@ void MulticastThreadWork::parseProtocolFrame(const QByteArray &payload)
 	}
 	else if (head == SIT_HEAD_TX_FRAME)
 	{
-		// 路 2: 周期回传帧（U11 解析回填 + U12 数据桥）
+		// 路 2: 周期回传帧（H-P0-1：U11 校验 bit7 + 组表后同源喂给 U12 数据桥）
 		m_txFrameCount++;
 		const uint64_t nowMs = uint64_t(QDateTime::currentMSecsSinceEpoch());
 
 		if (mp_txReceiver)
 		{
+			bool acceptedForBus = false;
+			TxFrameView f;
 			mp_txReceiver->onTxFrame(
 				reinterpret_cast<const uint8_t *>(payload.constData()),
-				size_t(payload.size()), (uint8_t)m_cpuId, nowMs);
-		}
+				size_t(payload.size()), (uint8_t)m_cpuId, nowMs,
+				&acceptedForBus, &f);
 
-		// U12: 喂数据桥（合并推送源）
-		if (mp_dataBus)
-		{
-			TxFrameView f;
-			if (TxFrameReceiver::parseTxFrame(
-					reinterpret_cast<const uint8_t *>(payload.constData()),
-					size_t(payload.size()), f))
+			if (acceptedForBus && mp_dataBus)
 			{
 				mp_dataBus->onFrameReceived(
 					(uint8_t)m_cpuId, f.groupId, f.flags, f.pktSeq,
 					f.payload, f.payloadLen, nowMs);
 			}
 		}
+	}
+	else if (head == SIT_HEAD_CMD_REQ)
+	{
+		// H-P1-2：本机发出的 0x33AA 命令帧经组播回环返回，静默忽略，避免误计未知帧头
+		return;
 	}
 	else
 	{
@@ -282,6 +283,12 @@ void MulticastThreadWork::parseCmdAckFrame(const QByteArray &payload)
 		return;
 	}
 
+	/* H-P0-3：过滤非本实例 CPU 号的 0x44AA 应答，防止误投递到本机 0x13/0x14 状态机 */
+	if (int(cpuId) != m_cpuId)
+	{
+		return;
+	}
+
 	// U10b: CfgAck 路由 —— cmdType==0x13 的负载交给 ConfigTxAdapter 解析
 	if (cmdTypeNum == SIT_CMD_CFG_ACK)
 	{
@@ -306,6 +313,7 @@ void MulticastThreadWork::parseCmdAckFrame(const QByteArray &payload)
 	case CmdResetAndStop:
 	case CmdTimeElapsed:
 	case CmdStructure:
+	case CmdCancelStructure:
 	{
 		QString parseDataStr = parseDataGram;
 		bool isSuccse = false;
@@ -393,10 +401,10 @@ void MulticastThreadWork::txSendFragmentBridge(void *ctx, uint8_t cpuId, uint16_
 	if (!self || !self->mp_udpSocket)
 		return;
 
-	// 从 FragHeader 读 fragCnt / fragOff（大端，U09 口径）
+	// 从 FragHeader 读 fragCnt / fragOff（大端，U09 口径；H-P0-4 必须校验完整 16 B 头避免越界）
 	uint16_t fragCnt = 0;
 	uint32_t fragOff = 0;
-	if (len >= 12)
+	if (len >= sizeof(sit_frag_header_t))
 	{
 		fragCnt = (uint16_t(data[8]) << 8) | uint16_t(data[9]);
 		fragOff = (uint32_t(data[10]) << 24) | (uint32_t(data[11]) << 16) |
@@ -590,5 +598,14 @@ quint32 MulticastThreadWork::txConfigMismatchCount() const
 		return 0;
 	}
 	return quint32(mp_txReceiver->stats((uint8_t)m_cpuId).configMismatch);
+}
+
+bool MulticastThreadWork::txLastFrameConfigMatched() const
+{
+	if (mp_txReceiver == nullptr)
+	{
+		return true;
+	}
+	return mp_txReceiver->lastFrameConfigMatched((uint8_t)m_cpuId);
 }
 

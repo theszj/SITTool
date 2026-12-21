@@ -67,11 +67,15 @@ void cfg_recv_reset(sitdbg_ctx_t *ctx)
     ctx->task.frag_rx.frag_cnt = 0u;
     ctx->task.frag_rx.recv_mask = 0u;
     ctx->task.frag_rx.last_frag_us = 0u;
+    ctx->task.frag_rx.seq = 0u;
 }
 
 /* 当前是否允许提交下载？ */
 static int cfg_gate_open(const sitdbg_ctx_t *ctx)
 {
+    if (ctx->init.allow_cfg_in_run != 0u) {
+        return 1;                            /* U1 3A: 仿真允许运行中写非活跃槽 */
+    }
     if (ctx->cfg.loaded == 0u) {
         return 1;                            /* SAFE_MODE / WAIT_CONFIG */
     }
@@ -120,6 +124,10 @@ int cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
         ack->result = (uint8_t)SIT_CFG_ACK_TOO_LARGE;
         return SITDBG_E_PARAM;
     }
+    if (fh.total_len < (uint32_t)SIT_CFG_HEAD_LEN + 2u) {
+        ack->result = (uint8_t)SIT_CFG_ACK_CRC;
+        return SITDBG_E_PARAM;
+    }
     if (crc16_ccitt(p + FRAG_HDR_LEN, (size_t)data_len) != fh.frag_crc) {
         ack->result = (uint8_t)SIT_CFG_ACK_CRC;
         return SITDBG_E_PARAM;
@@ -143,11 +151,13 @@ int cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
     ctx->task.frag_rx.last_frag_us = now;
 
     if (fh.frag_idx == 0u) {
-        /* the fragment header carries no seq: read it from the block head */
-        ctx->task.ack_cache.seq = (fh.total_len >= (uint32_t)SIT_CFG_HEAD_LEN)
+        /* 分片头不含 seq：仅当首片从偏移 0 起覆盖完整 12 B 配置头时读入
+         * frag_rx.seq，绝不提前改写 ack_cache.seq（Q-25）。 */
+        ctx->task.frag_rx.seq =
+            (fh.frag_off == 0u && data_len >= (uint32_t)SIT_CFG_HEAD_LEN)
             ? fbe32(ctx->task.frag_rx.buf + SIT_CFG_OFF_SEQ) : 0u;
     }
-    ack->seq = ctx->task.ack_cache.seq;
+    ack->seq = ctx->task.frag_rx.seq;
     ack->result = (uint8_t)SIT_CFG_ACK_OK;
 
     {
@@ -162,15 +172,20 @@ int cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
     {
         const uint8_t *blob = ctx->task.frag_rx.buf;
         const uint32_t blen = (uint32_t)ctx->task.frag_rx.total_len;
-        const uint16_t crc = crc16_ccitt(blob, (size_t)blen - 2u);
+        const uint16_t crc = (blen >= 2u)
+            ? crc16_ccitt(blob, (size_t)blen - 2u) : 0u;
+        const uint32_t rx_seq = (blen >= (uint32_t)SIT_CFG_HEAD_LEN)
+            ? fbe32(blob + SIT_CFG_OFF_SEQ) : 0u;
         sitdbg_cfg_err_t e;
 
         ack->crc = crc;
+        ack->seq = rx_seq;
 
-        /* 幂等：长度 + CRC + seq 都相同 -> 返回缓存应答 */
+        /* 幂等：长度 + CRC + seq 均与最近一次成功提交一致 -> 返回缓存应答 */
         if (ctx->task.ack_cache.valid != 0u
             && (uint32_t)ctx->task.ack_cache.len == blen
-            && ctx->task.ack_cache.crc == crc) {
+            && ctx->task.ack_cache.crc == crc
+            && ctx->task.ack_cache.seq == rx_seq) {
             ack->result = ctx->task.ack_cache.result;
             ack->seq = ctx->task.ack_cache.seq;
             cfg_recv_reset(ctx);
@@ -190,7 +205,6 @@ int cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
         if (e != SITDBG_CFG_OK) {
             ack->result = (e == SITDBG_CFG_E_VERSION)
                 ? (uint8_t)SIT_CFG_ACK_VER : (uint8_t)SIT_CFG_ACK_CRC;
-            ctx->task.ack_cache.valid = 0u;
             cfg_recv_reset(ctx);
             return SITDBG_OK;
         }
@@ -198,13 +212,16 @@ int cfg_on_fragment(sitdbg_ctx_t *ctx, const uint8_t *p, uint32_t len,
         {
             const int r = nvm_commit_blob(ctx, blob, blen);
             ack->result = (uint8_t)r;
+            /* 仅缓存成功提交，写入失败不锁死后续重试（TS19 2.10.9 / Q-25） */
+            if (r == (int)SIT_CFG_ACK_OK) {
+                ctx->task.ack_cache.valid = 1u;
+                ctx->task.ack_cache.len = (uint16_t)blen;
+                ctx->task.ack_cache.crc = crc;
+                ctx->task.ack_cache.seq = rx_seq;
+                ctx->task.ack_cache.result = (uint8_t)r;
+            }
         }
-
-        ctx->task.ack_cache.valid = 1u;
-        ctx->task.ack_cache.len = (uint16_t)blen;
-        ctx->task.ack_cache.crc = crc;
-        ctx->task.ack_cache.result = ack->result;
-        ack->seq = ctx->task.ack_cache.seq;
+        ack->seq = rx_seq;
     }
 
     cfg_recv_reset(ctx);

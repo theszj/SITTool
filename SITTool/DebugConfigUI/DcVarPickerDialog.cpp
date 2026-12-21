@@ -49,41 +49,16 @@ QString sitTypeLabel(uint32_t t)
 	}
 }
 
-/* 平台表里的 role → 中文（左栏显示用）。role 是 ASCII，直接比。 */
-QString pointRoleText(const std::string &role)
-{
-	if (role == "inject")
-	{
-		return QString::fromLocal8Bit("注入");
-	}
-	if (role == "write")
-	{
-		return QString::fromLocal8Bit("写回");
-	}
-	if (role == "sample")
-	{
-		return QString::fromLocal8Bit("采集");
-	}
-	if (role == "observe")
-	{
-		return QString::fromLocal8Bit("观测");
-	}
-	if (role.empty())
-	{
-		return QString::fromLocal8Bit("未标注");
-	}
-	return QString::fromUtf8(role.c_str());		// role 也来自 XML（UTF-8）
-}
-
 }	// namespace
 
 DcVarPickerDialog::DcVarPickerDialog(const QString &cpuFullName, const QString &elfBaseName,
 									 const std::vector<ProfilePoint> &profilePoints,
-									 QWidget *parent)
+									 int targetGroup, QWidget *parent)
 	: QDialog(parent)
 	, m_cpuFullName(cpuFullName)
 	, m_elfBaseName(elfBaseName)
 	, m_profilePoints(profilePoints)
+	, m_targetGroup(targetGroup)
 {
 	setWindowTitle(QString::fromLocal8Bit("选择程序点与变量"));
 	resize(960, 560);		// 1366×768 的屏上留出任务栏也放得下
@@ -122,11 +97,10 @@ void DcVarPickerDialog::initUi()
 	leftLayout->addWidget(new QLabel(QString::fromLocal8Bit("① 程序点（先选，一次一个）"), leftPane));
 
 	mp_pointTable = new QTableWidget(leftPane);
-	mp_pointTable->setColumnCount(4);
+	mp_pointTable->setColumnCount(3);
 	mp_pointTable->setHorizontalHeaderLabels(QStringList()
 		<< QString::fromLocal8Bit("编号")
 		<< QString::fromLocal8Bit("地址")
-		<< QString::fromLocal8Bit("角色")
 		<< QString::fromLocal8Bit("描述"));
 	mp_pointTable->horizontalHeader()->setStretchLastSection(true);
 	mp_pointTable->verticalHeader()->setVisible(false);
@@ -135,8 +109,7 @@ void DcVarPickerDialog::initUi()
 	mp_pointTable->setSelectionMode(QAbstractItemView::SingleSelection);
 	mp_pointTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
 	mp_pointTable->setColumnWidth(0, 46);
-	mp_pointTable->setColumnWidth(1, 92);
-	mp_pointTable->setColumnWidth(2, 52);
+	mp_pointTable->setColumnWidth(1, 104);
 	leftLayout->addWidget(mp_pointTable, 1);
 
 	/* 「当前程序点」显示框：表格行高只有 24px，描述会被省略号截断；
@@ -202,6 +175,20 @@ void DcVarPickerDialog::initUi()
 	mp_list->setSelectionMode(QAbstractItemView::ExtendedSelection);
 	mp_list->setEditTriggers(QAbstractItemView::NoEditTriggers);
 	rightLayout->addWidget(mp_list, 2);
+
+	/* 点击「已选」行：若该变量下发宽度不可用，把完整中文原因显示到下方信息栏（tooltip 之外再给一处） */
+	connect(mp_list, &QTableWidget::cellClicked, this, [this](int row, int) {
+		if (row < 0 || row >= m_picked.size())
+		{
+			return;
+		}
+		QString shortReason;
+		QString fullTip;
+		if (!evaluateVarWidth(m_picked.at(row), nullptr, &shortReason, &fullTip))
+		{
+			setInfo(fullTip);
+		}
+	});
 
 	split->addWidget(rightPane);
 	split->setStretchFactor(0, 0);
@@ -294,7 +281,6 @@ void DcVarPickerDialog::initPointTable()
 		QTableWidgetItem *idItem = new QTableWidgetItem(QString::number((int)point.ppId));
 		idItem->setData(Qt::UserRole, (int)point.ppId);
 		QTableWidgetItem *addrItem = new QTableWidgetItem(addrText);
-		QTableWidgetItem *roleItem = new QTableWidgetItem(pointRoleText(point.role));
 		/* desc 来自 PlatformProfile 的 XML 属性，是 **UTF-8** 字节：
 		   解析时走的是 QString::fromUtf8(data).toStdString()，而 Qt5 的 toStdString()
 		   等于 toUtf8()（不是本地编码）。所以这里必须 fromUtf8；
@@ -314,8 +300,7 @@ void DcVarPickerDialog::initPointTable()
 
 		mp_pointTable->setItem(row, 0, idItem);
 		mp_pointTable->setItem(row, 1, addrItem);
-		mp_pointTable->setItem(row, 2, roleItem);
-		mp_pointTable->setItem(row, 3, descItem);
+		mp_pointTable->setItem(row, 2, descItem);
 	}
 
 	/* 默认选中第一行：绝大多数情况就是它，省一次点击 */
@@ -389,8 +374,8 @@ void DcVarPickerDialog::updatePointInfo()
 	const QString addrText = QString::fromLatin1("0x")
 		+ QString::number(point->addr, 16).toUpper().rightJustified(8, QLatin1Char('0'));
 
-	QString text = QString::fromLocal8Bit("当前程序点：%1    地址 %2    %3")
-		.arg((int)point->ppId).arg(addrText).arg(pointRoleText(point->role));
+	QString text = QString::fromLocal8Bit("当前程序点：%1    地址 %2")
+		.arg((int)point->ppId).arg(addrText);
 
 	/* desc 是 UTF-8（来自 XML），见 initPointTable 里的说明 */
 	const QString desc = QString::fromUtf8(point->desc.c_str());
@@ -700,6 +685,7 @@ void DcVarPickerDialog::addSelectedToList()
 	const QModelIndexList rows = mp_tree->selectionModel()->selectedRows(0);
 	QStringList rejected;
 	int added = 0;
+	const int firstNewIndex = m_picked.size();
 
 	for (int i = 0; i < rows.size(); ++i)
 	{
@@ -827,16 +813,38 @@ void DcVarPickerDialog::addSelectedToList()
 
 	refreshListTable();
 
+	/* 本次新加入里若有"下发宽度不可用"的变量（long long / 8 字节 long / 写回或注入组的 double…），
+	   在信息栏直接把完整中文原因说清楚，别只让用户看到"不可用"三个字 */
+	QStringList unusableNotes;
+	for (int i = firstNewIndex; i < m_picked.size(); ++i)
+	{
+		QString shortReason;
+		QString fullTip;
+		if (!evaluateVarWidth(m_picked.at(i), nullptr, &shortReason, &fullTip))
+		{
+			unusableNotes << fullTip;
+		}
+	}
+
+	QString message;
 	if (!rejected.isEmpty())
 	{
-		setInfo(QString::fromLocal8Bit("已加入 %1 个；以下未加入：%2")
-			.arg(added).arg(rejected.join(QString::fromLocal8Bit("，"))));
+		message = QString::fromLocal8Bit("已加入 %1 个；以下未加入：%2")
+			.arg(added).arg(rejected.join(QString::fromLocal8Bit("，")));
 	}
 	else
 	{
-		setInfo(QString::fromLocal8Bit("已加入 %1 个，共 %2 个待下发。")
-			.arg(added).arg(m_picked.size()));
+		message = QString::fromLocal8Bit("已加入 %1 个，共 %2 个待下发。")
+			.arg(added).arg(m_picked.size());
 	}
+	if (!unusableNotes.isEmpty())
+	{
+		message += QString::fromLocal8Bit(
+			"\n下发宽度不可用：%1\n（原因见「下发宽度」列与悬停提示；点「确定」时会被阻止加入主表，"
+			"请先「<< 移除」这些变量或改选合法类型）")
+			.arg(unusableNotes.join(QString::fromLocal8Bit("；")));
+	}
+	setInfo(message);
 }
 
 void DcVarPickerDialog::removeSelectedFromList()
@@ -861,6 +869,123 @@ void DcVarPickerDialog::removeSelectedFromList()
 
 	refreshListTable();
 	setInfo(QString::fromLocal8Bit("共 %1 个待下发。").arg(m_picked.size()));
+}
+
+bool DcVarPickerDialog::evaluateVarWidth(const DcPickedVar &picked, DcVarMapped *mapped,
+										 QString *shortReason, QString *fullTip) const
+{
+	if (shortReason != nullptr)
+	{
+		shortReason->clear();
+	}
+	if (fullTip != nullptr)
+	{
+		fullTip->clear();
+	}
+	if (mapped != nullptr)
+	{
+		*mapped = DcVarMapped();
+	}
+
+	DcVarSource src;
+	src.name = picked.varName.toStdString();
+	src.elfTypeInt = picked.elfTypeInt;
+	src.reportedSize = picked.reportedSize;
+	src.isArray = picked.isArray;
+	src.isStruct = picked.isStruct;
+	src.isPointer = picked.isPointer;
+	src.isBitField = picked.isBitField;
+	src.arrayCount = picked.arrayCount;
+
+	DcVarMapped local;
+	std::string why;
+	const bool ok = dcMapVarToSit(src, local, &why);
+
+	/* 常值写回 / 波形注入：协议里目标值只有 4 字节，f64（8 字节）放不下；
+	   采集组允许 f64（回传按槽位搬运，宽度 8B）。 */
+	if (ok && (m_targetGroup == 3 || m_targetGroup == 4) && !dcWriteTypeSupported(local.type))
+	{
+		if (shortReason != nullptr)
+		{
+			*shortReason = QString::fromLocal8Bit("不支持8B浮点");
+		}
+		if (fullTip != nullptr)
+		{
+			*fullTip = (m_targetGroup == 3)
+				? QString::fromLocal8Bit(
+					"%1：8 字节 double/f64 不能用于常值写回（单变量宽度上限 4 字节，"
+					"协议里写回目标值只有 4 字节）；请改选 float 或 1/2/4 字节整型")
+					.arg(picked.varName)
+				: QString::fromLocal8Bit(
+					"%1：8 字节 double/f64 不能用于波形注入（注入目标只支持 1/2/4 字节标量，"
+					"不支持 f64）；请改选 float 或 1/2/4 字节整型")
+					.arg(picked.varName);
+		}
+		return false;
+	}
+
+	if (ok)
+	{
+		if (mapped != nullptr)
+		{
+			*mapped = local;
+		}
+		return true;
+	}
+
+	const QString whyText = QString::fromLocal8Bit(why.c_str());
+	QString shortText;
+	if (picked.isPointer)
+	{
+		shortText = QString::fromLocal8Bit("指针");
+	}
+	else if (picked.isBitField)
+	{
+		shortText = QString::fromLocal8Bit("位域");
+	}
+	else if (picked.isStruct)
+	{
+		shortText = QString::fromLocal8Bit("结构体");
+	}
+	else if (picked.isArray)
+	{
+		shortText = QString::fromLocal8Bit("整块数组");
+	}
+	else if (picked.elfTypeInt >= 11 && picked.elfTypeInt <= 20)
+	{
+		/* 11~15 = long 系（目标 AArch64 LP64 占 8 字节）；16~20 = long long 系 */
+		shortText = QString::fromLocal8Bit("不支持8B整型");
+	}
+	else if (picked.elfTypeInt == 23)
+	{
+		shortText = QString::fromLocal8Bit("不支持16B浮点");
+	}
+	else if (picked.elfTypeInt == 24)
+	{
+		shortText = QString::fromLocal8Bit("void 不可取值");
+	}
+	else
+	{
+		shortText = QString::fromLocal8Bit("类型不支持");
+	}
+
+	if (shortReason != nullptr)
+	{
+		*shortReason = shortText;
+	}
+	if (fullTip != nullptr)
+	{
+		QString tip = picked.varName + QString::fromLocal8Bit("：") + whyText;
+		if ((m_targetGroup == 3 || m_targetGroup == 4)
+			&& picked.elfTypeInt >= 11 && picked.elfTypeInt <= 20)
+		{
+			tip += (m_targetGroup == 3)
+				? QString::fromLocal8Bit("；常值写回同样只支持 1/2/4 字节标量类型")
+				: QString::fromLocal8Bit("；波形注入同样只支持 1/2/4 字节标量类型");
+		}
+		*fullTip = tip;
+	}
+	return false;
 }
 
 void DcVarPickerDialog::refreshListTable()
@@ -888,21 +1013,13 @@ void DcVarPickerDialog::refreshListTable()
 		}
 		mp_list->setItem(i, 1, new QTableWidgetItem(typeText));
 
-		/* 下发宽度：直接跑一次映射，让"这个变量最终会占几字节/能不能采"在选的时候就看得见，
-		   而不是等下发前校验才报错 */
-		DcVarSource src;
-		src.name = picked.varName.toStdString();
-		src.elfTypeInt = picked.elfTypeInt;
-		src.reportedSize = picked.reportedSize;
-		src.isArray = picked.isArray;
-		src.isStruct = picked.isStruct;
-		src.isPointer = picked.isPointer;
-		src.isBitField = picked.isBitField;
-		src.arrayCount = picked.arrayCount;
-
+		/* 下发宽度：按目标组跑一次映射（采集允许 f64；常值写回/波形注入单变量只允许 ≤4 字节），
+		   让"这个变量最终会占几字节 / 能不能下发"在选的时候就看得见；
+		   不可用时列内直接显示简明原因（完整原因放 tooltip），别只写"不可用"让用户反复试。 */
 		DcVarMapped mapped;
-		std::string why;
-		const bool ok = dcMapVarToSit(src, mapped, &why);
+		QString shortReason;
+		QString fullTip;
+		const bool ok = evaluateVarWidth(picked, &mapped, &shortReason, &fullTip);
 
 		QTableWidgetItem *widthItem = nullptr;
 		if (ok)
@@ -920,10 +1037,10 @@ void DcVarPickerDialog::refreshListTable()
 		{
 			/* 数组策略（2026-11-12）：不再"自动切块"——整块数组一律不可用。
 			   想采集全部元素 → 在左侧逐个选元素（每次都输入下标），槽位归属才清楚。 */
-			widthItem = new QTableWidgetItem(QString::fromLocal8Bit("不可用"));
+			widthItem = new QTableWidgetItem(QString::fromLocal8Bit("不可用(%1)").arg(shortReason));
 			widthItem->setForeground(QBrush(QColor(200, 40, 40)));
 
-			QString tip = QString::fromLocal8Bit(why.c_str());
+			QString tip = fullTip;
 			if (picked.isArray || picked.isStruct)
 			{
 				tip += QString::fromLocal8Bit(
@@ -1083,6 +1200,30 @@ void DcVarPickerDialog::onAccept()
 		QMessageBox::information(this, QString::fromLocal8Bit("提示"),
 			QString::fromLocal8Bit("还没有选择变量。\n"
 				"如果变量在 ELF 里找不到，请用「手工指定地址」。"));
+		return;
+	}
+
+	/* 已选列表里若还有"下发宽度不可用"的变量（8 字节整型 / 写回或注入组的 double 等），
+	   直接拦住，别把必败行带回主表 */
+	QStringList unusable;
+	for (int i = 0; i < m_picked.size(); ++i)
+	{
+		QString shortReason;
+		QString fullTip;
+		if (!evaluateVarWidth(m_picked.at(i), nullptr, &shortReason, &fullTip))
+		{
+			unusable << fullTip;
+		}
+	}
+	if (!unusable.isEmpty())
+	{
+		const QString message = QString::fromLocal8Bit(
+			"以下变量的「下发宽度」不可用，不能加入主表：\n  %1\n\n"
+			"请先在「已选」中选中它们点「<< 移除」，或改选合法的标量类型"
+			"（采集不支持 8 字节整型；常值写回与波形注入只支持 1/2/4 字节标量，不支持 double/f64）。")
+			.arg(unusable.join(QString::fromLocal8Bit("\n  ")));
+		setInfo(message);
+		QMessageBox::warning(this, QString::fromLocal8Bit("下发宽度不可用"), message);
 		return;
 	}
 

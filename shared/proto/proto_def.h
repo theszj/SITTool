@@ -126,8 +126,9 @@ typedef uint16_t sit_cpuid_t;
 #define SIT_CMD_CFG_DOWNLOAD    0x12   /* 新增：配置分片下发（承制方提案）      */
 #define SIT_CMD_CFG_ACK         0x13   /* 新增：分片确认 / 整包回执            */
 #define SIT_CMD_DEBUG_STATUS    0x14   /* 新增：调试状态（主动查询/上报）       */
+#define SIT_CMD_CANCEL_STRUCTURE 0x15  /* 新增：取消构型（U53，上位机命令）     */
 
-/* 0x10～0x14 为承制方提案，取值空间是否已被飞控方占用：待确认（04 号文第九节第 6 项） */
+/* 0x10～0x15 为承制方提案，取值空间是否已被飞控方占用：待确认（04 号文第九节第 6 项） */
 #define SIT_CMD_PROPOSAL_FROZEN 0
 
 /* ==========================================================================
@@ -136,8 +137,8 @@ typedef uint16_t sit_cpuid_t;
  *    checksum 口径未冻结：0 = 负载异或（与现网一致），1 = CRC16-CCITT
  * ========================================================================== */
 
-#define SIT_TX_PAYLOAD_MAX     56
-#define SIT_TX_FRAME_LEN       (2 + 2 + 1 + 1 + SIT_TX_PAYLOAD_MAX + 2)   /* = 64   */
+#define SIT_TX_PAYLOAD_MAX     56	/*最多 14 个 u32 槽*/
+#define SIT_TX_FRAME_LEN       (2 + 2 + 1 + 1 + SIT_TX_PAYLOAD_MAX + 2)   /* = 64  head(2) + pkt_seq(2) + group(1) + flags(1) + 最多 14 个 u32 槽 + 校验(2) */
 #define SIT_TX_SLOT_BYTES      4
 #define SIT_TX_SLOTS_PER_PKT   (SIT_TX_PAYLOAD_MAX / SIT_TX_SLOT_BYTES)   /* = 14   */
 

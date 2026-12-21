@@ -35,6 +35,7 @@ public:
 	/* 实例重建后调用：把 4 台设备的当前电平推给实例（action=None）。
 	   面板是唯一输入源，实例只认它推来的值。 */
 	void notifyAll();
+	void highlightDevice(int device);	/* U1：高亮当前选中 CPU 对应的 FCC 行 */
 
 signals:
 	/* device = DISC_FCC1..DISC_BFCC；action = ts::DiAction（0 = 只有电平变化）。
@@ -48,6 +49,7 @@ private slots:
 private:
 	struct DeviceRow
 	{
+		QLabel *nameLabel;
 		QCheckBox *gse;
 		QPushButton *rst;
 		QPushButton *att;
@@ -55,7 +57,7 @@ private:
 		QCheckBox *wr;
 
 		DeviceRow()
-			: gse(NULL), rst(NULL), att(NULL), freset(NULL), wr(NULL)
+			: nameLabel(NULL), gse(NULL), rst(NULL), att(NULL), freset(NULL), wr(NULL)
 		{
 		}
 	};

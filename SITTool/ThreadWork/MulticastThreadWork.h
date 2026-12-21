@@ -156,9 +156,13 @@ public:
 	quint16 lastPktSeq() const;
 
 	/* S09：配置序号不一致的累计帧数（flags.bit7 与本次下发 seq 不符）。
-	   03 §3.4.2 硬规则 4：不一致说明设备还在跑旧配置，此时存盘会得到一张"看起来正常但完全错"的数据，
-	   所以记录前必须先问这个值。 */
+	   注意：这是进程内累计值，只增不减；记录门控已改用 0x14 生效 seq 与
+	   txLastFrameConfigMatched()，本值保留用于统计/自动记录兜底基线。 */
 	quint32 txConfigMismatchCount() const;
+
+	/* 记录门控修复：最近一帧合法回传的配置序号是否与本次下发一致（非粘滞）。
+	   接收器还没建好时返回 true（与累计计数返回 0 同口径，不拦截）。 */
+	bool txLastFrameConfigMatched() const;
 };
 
 #endif // MULTICASTTHREADWORK_H

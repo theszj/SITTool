@@ -102,6 +102,90 @@ size_t Memory::writeBytes(uint32_t addr, const uint8_t *src, size_t len)
 	return done;
 }
 
+bool Memory::readMapped(uint32_t addr, uint8_t *dst, size_t len) const
+{
+	if (dst == NULL || len == 0)
+	{
+		return false;
+	}
+
+	const uint64_t space = 0x100000000ull - (uint64_t)addr;
+	if ((uint64_t)len > space)
+	{
+		return false;
+	}
+
+	size_t done = 0;
+	while (done < len)
+	{
+		const uint32_t a = addr + (uint32_t)done;
+		const uint32_t page = a / m_pageSize;
+		const uint32_t off = a % m_pageSize;
+		size_t n = (size_t)m_pageSize - (size_t)off;
+		if (n > len - done)
+		{
+			n = len - done;
+		}
+
+		std::map<uint32_t, std::vector<uint8_t> >::const_iterator it = m_pages.find(page);
+		if (it == m_pages.end())
+		{
+			return false;
+		}
+		memcpy(dst + done, &it->second[off], n);
+		done += n;
+	}
+	return true;
+}
+
+bool Memory::writeMapped(uint32_t addr, const uint8_t *src, size_t len)
+{
+	if (src == NULL || len == 0)
+	{
+		return false;
+	}
+
+	const uint64_t space = 0x100000000ull - (uint64_t)addr;
+	if ((uint64_t)len > space)
+	{
+		return false;
+	}
+
+	/* 先校验区间内所有页均已映射，避免跨页半写；且只调用 find() 不改树结构 */
+	const uint32_t last = addr + (uint32_t)(len - 1u);
+	const uint32_t firstPage = addr / m_pageSize;
+	const uint32_t lastPage = last / m_pageSize;
+	for (uint32_t p = firstPage; ; ++p)
+	{
+		if (m_pages.find(p) == m_pages.end())
+		{
+			return false;
+		}
+		if (p == lastPage)
+		{
+			break;
+		}
+	}
+
+	size_t done = 0;
+	while (done < len)
+	{
+		const uint32_t a = addr + (uint32_t)done;
+		const uint32_t page = a / m_pageSize;
+		const uint32_t off = a % m_pageSize;
+		size_t n = (size_t)m_pageSize - (size_t)off;
+		if (n > len - done)
+		{
+			n = len - done;
+		}
+
+		std::map<uint32_t, std::vector<uint8_t> >::iterator it = m_pages.find(page);
+		memcpy(&it->second[off], src + done, n);
+		done += n;
+	}
+	return true;
+}
+
 uint8_t Memory::readU8(uint32_t addr)
 {
 	uint8_t b = 0;

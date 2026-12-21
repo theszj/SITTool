@@ -65,6 +65,7 @@ void TsDiPanel::buildUi()
 		}
 
 		DeviceRow &row = m_rows[d];
+		row.nameLabel = name;
 
 		row.gse = new QCheckBox(content);
 		row.gse->setChecked(m_bank.level((uint8_t)d, SIG_GSE));
@@ -249,6 +250,32 @@ void TsDiPanel::setStatus(const QString &text)
 	if (m_statusLabel != NULL)
 	{
 		m_statusLabel->setText(text);
+	}
+}
+
+void TsDiPanel::highlightDevice(int device)
+{
+	for (int d = 0; d < (int)ts::kDiDeviceCount; ++d)
+	{
+		QLabel *lbl = m_rows[d].nameLabel;
+		if (lbl == NULL)
+		{
+			continue;
+		}
+		const QString devName = QString::fromLatin1(ts::DiscreteBank::deviceName((uint8_t)d));
+		const QString base = (d == DISC_BFCC)
+			? (devName + QString::fromLocal8Bit("（无实例）"))
+			: devName;
+		if (d == device)
+		{
+			lbl->setText(QString(QChar(0x25B6)) + QLatin1Char(' ') + base);
+			lbl->setStyleSheet(QString::fromLatin1("color:#0078D4;font-weight:bold;"));
+		}
+		else
+		{
+			lbl->setText(base);
+			lbl->setStyleSheet(QString());
+		}
 	}
 }
 
